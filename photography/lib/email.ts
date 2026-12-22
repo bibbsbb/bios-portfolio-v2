@@ -38,13 +38,20 @@ export async function sendToBrandon(mail: { subject: string; text: string; reply
   return to ? send({ ...mail, to }) : 'not_configured';
 }
 
+// Different spellings that reach the same inbox: capitals, +tags, and dots in Gmail addresses.
+function sameInbox(email: string) {
+  const [box, rest] = email.toLowerCase().split('@');
+  const host = rest === 'googlemail.com' ? 'gmail.com' : rest;
+  const name = box.split('+')[0];
+  return `${host === 'gmail.com' ? name.replaceAll('.', '') : name}@${host}`;
+}
+
 // The automatic note a client gets. Anyone can type any address into the form, so it never
 // repeats what was typed, apart from a first name made only of letters.
 export async function confirmToClient(client: { name: string; email: string }): Promise<SendResult> {
   if (FROM === SHARED) return 'not_configured';
   // One confirmation per address a day, so the form cannot be used to flood someone else's inbox.
-  const [box, host] = client.email.toLowerCase().split('@');
-  const onceKey = `confirm-${createHash('sha256').update(`${box.split('+')[0]}@${host}`).digest('hex')}`;
+  const onceKey = `confirm-${createHash('sha256').update(sameInbox(client.email)).digest('hex')}`;
   const first = client.name.split(/\s+/)[0];
   const hello = /^[\p{L}\p{M}'’-]{2,20}$/u.test(first) ? `Hi ${first},` : 'Hi,';
   return send({
@@ -58,4 +65,5 @@ export async function confirmToClient(client: { name: string; email: string }): 
 
 export const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// One plain address only. Brackets, quotes, commas and spaces could hide a second recipient.
+export const EMAIL_PATTERN = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
