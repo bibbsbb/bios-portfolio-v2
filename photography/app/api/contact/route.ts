@@ -1,0 +1,37 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { EMAIL_PATTERN, clean, sendToBrandon } from '@/lib/email';
+import { SHOOT_TYPES } from '@/lib/shoots';
+
+export async function POST(request: NextRequest) {
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'bad_request' }, { status: 400 });
+  }
+  if (!body || typeof body !== 'object') return NextResponse.json({ error: 'bad_request' }, { status: 400 });
+
+  // Spam traps: a hidden field people never fill, and a form sent faster than a person could.
+  // The browser measures the time itself, so a visitor's wrong clock cannot drop a real message.
+  if (clean(body.website, 200) || !(Number(body.elapsed) >= 2500)) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const name = clean(body.name, 120);
+  const email = clean(body.email, 200);
+  const when = clean(body.when, 200);
+  const message = clean(body.message, 5000);
+  const type = SHOOT_TYPES.includes(String(body.type)) ? String(body.type) : 'Not specified';
+  if (!name || !EMAIL_PATTERN.test(email) || message.length < 10) {
+    return NextResponse.json({ error: 'invalid' }, { status: 422 });
+  }
+
+  const result = await sendToBrandon({
+    replyTo: email,
+    subject: `Photo inquiry: ${type}, ${name}`.replace(/[\r\n]+/g, ' '),
+    text: `${message}\n\nName: ${name}\nEmail: ${email}\nShoot: ${type}\nWhen and where: ${when || 'Not given'}\n\nSent from the form on brandonbibbins.com`,
+  });
+  if (result === 'not_configured') return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+  if (result === 'failed') return NextResponse.json({ error: 'send_failed' }, { status: 502 });
+  return NextResponse.json({ ok: true });
+}

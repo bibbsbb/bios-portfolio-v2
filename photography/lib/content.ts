@@ -1,0 +1,44 @@
+import galleriesJson from '@/content/galleries.json';
+import storiesJson from '@/content/stories.json';
+import type { Photo, PhotoSet } from '@/lib/site';
+
+// Every photo and post on the site. Import this from server components only:
+// browser components take what they need as props, so visitors never download it all.
+
+export type Block =
+  | { t: 'heading'; text: string }
+  | { t: 'text'; text: string; links: [string, string][] }
+  | { t: 'list'; items: string[] }
+  | { t: 'credits'; items: [string, string][] }
+  | { t: 'photos'; items: Photo[] };
+
+export type Story = {
+  slug: string;
+  kind: 'wedding' | 'engagement' | 'guide';
+  title: string;
+  name: string | null;
+  place: string | null;
+  description: string;
+  photoCount: number;
+  body: Block[];
+};
+
+export const galleries = galleriesJson as Record<'portraits' | 'weddings' | 'families' | 'aerials', PhotoSet[]>;
+export const stories = storiesJson as unknown as Story[];
+export const venueStories = stories.filter((s) => s.kind !== 'guide');
+export const guides = stories.filter((s) => s.kind === 'guide');
+
+export const photosOf = (story: Story) => story.body.flatMap((b) => (b.t === 'photos' ? b.items : []));
+
+/** The photo that stands for a story in lists and at the top of its page. */
+const covers: Record<string, number> = {
+  'the-adamson-house-wedding': 28,
+  'millwick-wedding-venue': 59,
+  'wayfarers-chapel-wedding': 64,
+  'quail-ranch-wedding-simi-valley': 22,
+  'the-odonnell-house-wedding-palm-springs': 10,
+  'meadowood-napa-valley-wedding': 8,
+  'vasquez-rocks-engagement': 0,
+  'angeles-forest-engagement': 9,
+};
+export const coverOf = (story: Story): Photo | undefined => photosOf(story)[covers[story.slug] ?? 0];

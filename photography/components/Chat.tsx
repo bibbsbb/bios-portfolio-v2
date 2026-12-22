@@ -1,0 +1,210 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { BOOKING, EMAIL } from '@/lib/site';
+import { SHOOT_TYPES } from '@/lib/shoots';
+
+/**
+ * The booking tab in the corner. It asks one question at a time and sends the answers the same way
+ * the Bookings page does. It is not a live chat, and says so.
+ */
+const ASK = {
+  type: 'Hi, what are we shooting?',
+  when: 'When and where? A rough idea is fine.',
+  about: 'Tell me a little about it.',
+  who: 'Where should I send my reply?',
+};
+type Step = keyof typeof ASK;
+const steps = Object.keys(ASK) as Step[];
+type Said = Partial<Record<Step, string>>;
+
+const X = () => (
+  <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+    <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
+);
+
+export default function Chat() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [away, setAway] = useState(false);
+  const [gone, setGone] = useState(false);
+  const [said, setSaid] = useState<Said>({});
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'failed'>('idle');
+  const tab = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const started = useRef(0);
+  const step = steps.find((s) => said[s] === undefined) ?? 'who';
+  const here = path.startsWith('/contact');
+
+  // The footer and the button under a place page already ask for bookings, so the tab steps aside.
+  useEffect(() => {
+    const seen = new Set<Element>();
+    const mark = (entries: IntersectionObserverEntry[]) => {
+      for (const e of entries) seen[e.isIntersecting ? 'add' : 'delete'](e.target);
+      setAway(seen.size > 0);
+    };
+    const watch = new IntersectionObserver(mark, { rootMargin: '0px 0px -35% 0px' });
+    const foot = document.querySelector('.foot');
+    if (foot) watch.observe(foot);
+    const near = new IntersectionObserver(mark);
+    const button = document.querySelector('.story-body .button');
+    if (button) near.observe(button);
+    return () => {
+      watch.disconnect();
+      near.disconnect();
+    };
+  }, [path]);
+
+  // Each new question takes the focus and stays in view.
+  useEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return;
+    (el.querySelector<HTMLElement>('[data-first]') ?? el).focus({ preventScroll: true });
+    const log = el.querySelector('.chat-log');
+    log?.scrollTo({ top: log.scrollHeight });
+  }, [open, step, state]);
+
+  if (here || gone) return null;
+
+  const show = () => {
+    started.current ||= performance.now();
+    setOpen(true);
+  };
+  const hide = () => {
+    setOpen(false);
+    requestAnimationFrame(() => tab.current?.focus({ preventScroll: true }));
+  };
+  const say = (text: string) => setSaid({ ...said, [step]: text });
+  const back = () => {
+    const now = steps.indexOf(step);
+    setState('idle');
+    setSaid(Object.fromEntries(steps.slice(0, now - 1).map((s) => [s, said[s]])));
+  };
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (step !== 'who') {
+      const text = data.answer.trim();
+      if (text) say(text);
+      return;
+    }
+    setState('sending');
+    try {
+      const res = await fetch('/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          website: data.website,
+          type: said.type,
+          when: said.when,
+          message: `${said.about}\n\n(From the booking chat)`,
+          elapsed: Math.round(performance.now() - started.current),
+        }),
+      });
+      if (res.ok) setSaid({ ...said, who: data.email });
+      setState(res.ok ? 'sent' : res.status === 422 ? 'invalid' : 'failed');
+    } catch {
+      setState('failed');
+    }
+  }
+
+  return (
+    <aside className="chat" aria-label="Booking" data-open={open} data-away={away && !open}>
+      <div className="chat-bar">
+        <button ref={tab} className="chat-tab" type="button" aria-expanded={open} aria-controls="chat" onClick={open ? hide : show}>
+          {BOOKING} <span>Book now</span>
+        </button>
+        <button className="chat-x" type="button" aria-label="Hide booking" onClick={() => setGone(true)}>
+          <X />
+        </button>
+      </div>
+      <div
+        ref={panel}
+        className="chat-panel"
+        id="chat"
+        role="dialog"
+        aria-label={BOOKING}
+        tabIndex={-1}
+        hidden={!open}
+        onKeyDown={(e) => e.key === 'Escape' && hide()}
+      >
+        <div className="chat-top">
+          <h2>{BOOKING}</h2>
+          <button className="chat-x" type="button" aria-label="Close" onClick={hide}>
+            <X />
+          </button>
+        </div>
+        <div className="chat-log" aria-live="polite">
+          {steps.slice(0, steps.indexOf(step) + 1).map((s) => (
+            <div key={s}>
+              <p className="chat-ask">{ASK[s]}</p>
+              {said[s] !== undefined && <p className="chat-said">{said[s]}</p>}
+            </div>
+          ))}
+          {state === 'sent' && <p className="chat-ask">Got it, thank you. I’ll reply by email.</p>}
+        </div>
+        {state === 'sent' ? (
+          <button data-first className="button" type="button" onClick={hide}>
+            Close
+          </button>
+        ) : step === 'type' ? (
+          <div className="chat-pick">
+            {SHOOT_TYPES.map((t, i) => (
+              <button key={t} data-first={i === 0 || undefined} type="button" onClick={() => say(t)}>
+                {t}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <form key={step} onSubmit={submit}>
+            {step === 'when' && <input data-first name="answer" aria-label={ASK.when} required maxLength={200} />}
+            {step === 'about' && <textarea data-first name="answer" aria-label={ASK.about} rows={3} required maxLength={4000} />}
+            {step === 'who' && (
+              <>
+                <label>
+                  Your name
+                  <input data-first name="name" autoComplete="name" required maxLength={120} />
+                </label>
+                <label>
+                  Email
+                  <input name="email" type="email" autoComplete="email" required maxLength={200} />
+                </label>
+                <label className="form-trap" aria-hidden="true">
+                  Website
+                  <input name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </>
+            )}
+            <p className="chat-note" role="status">
+              {state === 'invalid' && 'Check your name and email, then send again.'}
+              {state === 'failed' && (
+                <>
+                  It did not go through. Try again, or email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                </>
+              )}
+            </p>
+            <div className="chat-send">
+              <button className="button" type="submit" disabled={state === 'sending'}>
+                {step !== 'who' ? 'Next' : state === 'sending' ? 'Sending' : 'Send'}
+              </button>
+              {step === 'when' && (
+                <button type="button" onClick={() => say('Not sure yet')}>
+                  Not sure yet
+                </button>
+              )}
+              <button type="button" onClick={back}>
+                Back
+              </button>
+            </div>
+          </form>
+        )}
+        {state !== 'sent' && <p className="chat-note">This is not a live chat. I reply by email.</p>}
+      </div>
+    </aside>
+  );
+}

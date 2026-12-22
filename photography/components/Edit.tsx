@@ -1,0 +1,65 @@
+'use client';
+
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import Sheets from '@/components/Sheets';
+import type { PhotoSet } from '@/lib/site';
+
+const KINDS = [
+  ['editorial', 'Editorial'],
+  ['portraits', 'Portraits'],
+  ['branding', 'Branding'],
+  ['athletes', 'Athletes'],
+] as const;
+
+const onHash = (change: () => void) => {
+  window.addEventListener('hashchange', change);
+  return () => window.removeEventListener('hashchange', change);
+};
+
+/** The title is the filter. The address keeps the choice (#portraits), or a single shoot (#shoot-12). */
+export default function Edit({ sets }: { sets: PhotoSet[] }) {
+  const hash = useSyncExternalStore(
+    onHash,
+    () => window.location.hash.slice(1),
+    () => '',
+  );
+  const kind = sets.find((s) => s.id === hash)?.kind ?? KINDS.find(([k]) => k === hash)?.[0] ?? 'editorial';
+  const shown = useMemo(() => sets.filter((s) => s.kind === kind), [sets, kind]);
+  const label = KINDS.find(([k]) => k === kind)![1];
+
+  useEffect(() => {
+    if (hash.startsWith('shoot-')) document.getElementById(hash)?.scrollIntoView();
+  }, [hash]);
+
+  // The menu link to this page has no hash, so on its own it would leave the filter where it was.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !(e.target as Element).closest('a[href="/portrait-branding/"]')) return;
+      e.preventDefault();
+      window.location.hash = 'editorial';
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('click', onClick, true);
+    return () => window.removeEventListener('click', onClick, true);
+  }, []);
+
+  return (
+    <>
+      <header className="head">
+        <h1 className="hush">{label}</h1>
+        <nav className="kinds" aria-label="Kind of work">
+          {KINDS.map(([k, name]) => (
+            <a key={k} href={`#${k}`} aria-current={k === kind ? 'true' : undefined}>
+              {name}
+            </a>
+          ))}
+        </nav>
+        <p className="head-text">
+          I’ve photographed Martha Stewart, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas
+          and Nikki Howard.
+        </p>
+      </header>
+      <Sheets key={kind} sets={shown} subject={label} />
+    </>
+  );
+}

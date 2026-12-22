@@ -1,0 +1,43 @@
+import type { Metadata, Viewport } from 'next';
+import { Bodoni_Moda, Hanken_Grotesk } from 'next/font/google';
+import Chat from '@/components/Chat';
+import Data from '@/components/Data';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { site } from '@/lib/schema';
+import { SITE } from '@/lib/site';
+import './site.css';
+
+const display = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display' });
+const text = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-text' });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: 'Brandon Bibbins | Los Angeles Wedding & Fashion Photographer', template: '%s | Brandon Bibbins' },
+  description:
+    'Brandon Bibbins photographs weddings, families, portraits and fashion in Los Angeles and the South Bay, on film and digital. Now booking 2027.',
+  openGraph: { type: 'website', siteName: 'Brandon Bibbins Photography', locale: 'en_US', images: ['/og.jpg'] },
+  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
+};
+
+export const viewport: Viewport = { themeColor: '#ffffff' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
+      <body>
+        <noscript>
+          <style>{`.walk{height:100svh!important}.print,.line{visibility:hidden}.chat{display:none}body:has(.deck) .bar{background:#fff!important}`}</style>
+        </noscript>
+        <a className="skip" href="#main">
+          Skip to the page
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Chat />
+        <Data of={site} />
+      </body>
+    </html>
+  );
+}

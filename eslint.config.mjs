@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The brandonbibbins.com site is its own app with its own checks.
+    "photography/**",
   ]),
 ]);
 

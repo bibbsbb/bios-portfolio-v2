@@ -1,0 +1,146 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import Data from '@/components/Data';
+import Kern from '@/components/Kern';
+import Linked from '@/components/Linked';
+import MoreStories from '@/components/MoreStories';
+import Wall from '@/components/Wall';
+import type { Para } from '@/lib/places';
+import { coverOf, stories, venueStories, type Block } from '@/lib/content';
+import { crumbs, PERSON } from '@/lib/schema';
+import { photoUrl, SITE } from '@/lib/site';
+
+export const dynamicParams = false;
+
+/** News that came after a story was written. */
+const notes: Record<string, Para> = {
+  'wayfarers-chapel-wedding': [
+    'Update, December 2026: the chapel closed in February 2024 because of land movement and was taken apart that year. It is not taking weddings. See Palos Verdes for more.',
+    [
+      ['It is not taking weddings', 'https://wayfarerschapel.org/?p=30'],
+      ['Palos Verdes', '/palos-verdes-photographer/'],
+    ],
+  ],
+};
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return stories.map((s) => ({ slug: s.slug }));
+}
+
+/** Search results show about 155 characters, so keep the whole sentences that fit. */
+function brief(text: string) {
+  if (text.length <= 160) return text;
+  let whole = '';
+  for (const sentence of text.match(/[^.!?]+[.!?]+/g) ?? []) {
+    if ((whole + sentence).length > 160) break;
+    whole += sentence;
+  }
+  return whole.trim() || `${text.slice(0, 150).replace(/\s+\S*$/, '')}…`;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const story = stories.find((s) => s.slug === slug);
+  if (!story) return {};
+  const cover = coverOf(story);
+  return {
+    title: story.title,
+    description: brief(story.description),
+    alternates: { canonical: `/blog/${slug}/` },
+    openGraph: { type: 'article', title: story.title, images: cover ? [photoUrl(cover)] : ['/og.jpg'] },
+  };
+}
+
+/** "Hotel: A hotel room can" reads better with the first part in bold. */
+function Item({ text }: { text: string }) {
+  const [, lead, rest] = text.match(/^([^:.?]{3,60}[:?])\s(.+)$/) ?? [];
+  return <li>{lead ? <><strong>{lead}</strong> {rest}</> : text}</li>;
+}
+
+export default async function StoryPage({ params }: Props) {
+  const { slug } = await params;
+  const story = stories.find((s) => s.slug === slug);
+  if (!story) notFound();
+  const cover = coverOf(story);
+  const isGuide = story.kind === 'guide';
+  const at = venueStories.findIndex((s) => s.slug === slug);
+  const next = [1, 2].map((n) => venueStories[(at + n + venueStories.length) % venueStories.length]);
+  const shownBefore = (i: number) =>
+    story.body.slice(0, i).reduce((n, b) => n + (b.t === 'photos' ? b.items.length : 0), 0);
+
+  const show = (block: Block, i: number) => {
+    switch (block.t) {
+      case 'heading':
+        return (
+          <h2 key={i}>
+            <Kern>{block.text}</Kern>
+          </h2>
+        );
+      case 'text':
+        return <Linked key={i}>{[block.text, block.links]}</Linked>;
+      case 'list':
+        return (
+          <ul key={i}>
+            {block.items.map((t) => (
+              <Item key={t} text={t} />
+            ))}
+          </ul>
+        );
+      case 'credits':
+        return (
+          <dl key={i}>
+            {block.items.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        );
+      case 'photos':
+        return <Wall key={i} photos={block.items} title={story.name ?? story.title} start={shownBefore(i)} total={story.photoCount} />;
+    }
+  };
+
+  return (
+    <article className={isGuide ? 'story story-guide' : 'story'}>
+      <header className="story-head">
+        <h1>
+          <Kern>{story.name ?? story.title}</Kern>
+        </h1>
+        {story.place && (
+          <p>
+            {story.kind === 'wedding' ? 'A wedding' : 'An engagement'} in {story.place}
+          </p>
+        )}
+      </header>
+      {cover && !isGuide && (
+        <Image className="story-cover" src={photoUrl(cover)} alt={`${story.name}, ${story.place}`} width={cover.w} height={cover.h} sizes="100vw" quality={82} priority />
+      )}
+      <div className="story-body">
+        {notes[slug] && (
+          <aside className="story-note">
+            <Linked>{notes[slug]}</Linked>
+          </aside>
+        )}
+        {story.body.map(show)}
+      </div>
+      <MoreStories of={next} />
+      <Data
+        of={{
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: story.title,
+          description: story.description || undefined,
+          image: cover ? photoUrl(cover) : undefined,
+          url: `${SITE}/blog/${slug}/`,
+          author: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', url: `${SITE}/about/` },
+        }}
+      />
+      <Data of={crumbs(['Stories', '/blog/'], [story.name ?? story.title, `/blog/${slug}/`])} />
+    </article>
+  );
+}

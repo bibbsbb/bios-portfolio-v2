@@ -1,0 +1,46 @@
+# brandonbibbins.com
+
+The photography site. It lives in the same repo as brandonbibbins.io but is its own app and its own
+Vercel project, with Root Directory set to `photography`.
+
+```bash
+npm install
+npm run dev     # http://localhost:3100
+npm run lint
+npm run build
+```
+
+## Changing things
+
+- Photos and their order: `content/galleries.json`. The first shoot in each list leads its page.
+  Portrait shoots also have a `kind` (`editorial`, `portraits`, `branding` or `athletes`) for the filter.
+- Posts and wedding stories: `content/stories.json`. Cover photos are picked in `lib/content.ts`.
+- Menu, social links, press and client quotes: `lib/site.ts`.
+- The opening on the home page, and the weddings and editorial photos that come at you as you
+  scroll: `components/Walk.tsx`. The cover model is cut out of the photo at build
+  time by `lib/cutouts.ts`, which also makes the shape that turns the letters white.
+- The full-screen slides: `app/weddings/page.tsx` and `app/maternity-family/page.tsx`, one `<section>`
+  per slide. `lead` marks the photo shown on phones, `data-ink="light"` turns the menu white. The
+  movement is in `components/Deck.tsx`. Every photo is still on `/weddings/photos/` and
+  `/maternity-family/photos/`.
+- The booking tab in the corner says `BOOKING` in `lib/site.ts`. Change the year there. The panel is `components/Chat.tsx` and sends through the same form as Bookings.
+- Place pages (Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes) are in `lib/places.ts`. Each must say things that are only true of that place. Do not copy one and swap the town. Venue, permit and opening-hours facts were checked in December 2026, so check them again each year.
+- Business facts for search engines are in `lib/schema.ts`. Keep them the same as the words on the pages.
+- Links to `/contact/#wedding`, `#engagement` or `#family` open the form with that shoot picked.
+- The BB icon and name in the bar: `components/Mark.tsx`. Fonts: `app/layout.tsx` (Bodoni Moda and
+  Hanken Grotesk). Everything else you see: `app/site.css`.
+- The picture shown when a link is shared: `public/og.jpg` (1200 x 630).
+
+## Settings in Vercel
+
+| Name | What it is |
+| --- | --- |
+| `RESEND_API_KEY` | Sends the contact form. Without it the form tells people to email instead. |
+| `CONTACT_TO` | Where form messages go. |
+| `CONTACT_FROM` | Optional sender, once the domain is verified in Resend. |
+
+## Photos
+
+Photos live in the Vercel Blob store `bibbins-photos`, copied from Pixieset in December 2026 with the
+same file paths. The address is `CDN` in `lib/site.ts` and the host is in `next.config.ts`. Client
+galleries are still on Pixieset (`app/clients/page.tsx`).
