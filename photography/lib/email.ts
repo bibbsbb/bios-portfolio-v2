@@ -53,13 +53,15 @@ export async function confirmToClient(client: { name: string; email: string }): 
   // One confirmation per address a day, so the form cannot be used to flood someone else's inbox.
   const onceKey = `confirm-${createHash('sha256').update(sameInbox(client.email)).digest('hex')}`;
   const first = client.name.split(/\s+/)[0];
-  const hello = /^[\p{L}\p{M}'’-]{2,20}$/u.test(first) ? `Hi ${first},` : 'Hi,';
+  // Couples and titles get a plain "Hi," so nobody is left out or called "The".
+  const unsure = /[&+]|\sand\s/i.test(client.name) || /^(the|mr|mrs|ms|miss|mx|dr)$/i.test(first);
+  const hello = !unsure && /^[\p{L}\p{M}'’-]{2,20}$/u.test(first) ? `Hi ${first[0].toUpperCase()}${first.slice(1)},` : 'Hi,';
   return send({
     to: client.email,
     onceKey,
     replyTo: EMAIL,
-    subject: 'I got your message',
-    text: `${hello}\n\nThis is an automatic note to say your message arrived. I will read it and reply by email.\n\nIf you want to add a date, a location or anything else, just reply here.\n\nBrandon Bibbins\nBrandon Bibbins Photography\n${SITE}\n\nIf you did not write to me, you can ignore this email.`,
+    subject: 'Your message to Brandon Bibbins Photography',
+    text: `${hello}\n\nThank you for writing. This is an automatic note to let you know your message arrived. I will read it and write back to you personally.\n\nIf you think of anything to add, just reply to this email.\n\nBrandon Bibbins\n${SITE}\n\nIf you did not write to me, you can ignore this email.`,
   });
 }
 
