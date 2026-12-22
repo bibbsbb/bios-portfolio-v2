@@ -1,5 +1,5 @@
-import { NextResponse, type NextRequest } from 'next/server';
-import { EMAIL_PATTERN, clean, sendToBrandon } from '@/lib/email';
+import { NextResponse, after, type NextRequest } from 'next/server';
+import { EMAIL_PATTERN, clean, confirmToClient, sendToBrandon } from '@/lib/email';
 import { SHOOT_TYPES } from '@/lib/shoots';
 
 export async function POST(request: NextRequest) {
@@ -33,5 +33,7 @@ export async function POST(request: NextRequest) {
   });
   if (result === 'not_configured') return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   if (result === 'failed') return NextResponse.json({ error: 'send_failed' }, { status: 502 });
+  // Brandon has the message by now, so a confirmation that fails must not show the client an error.
+  after(() => confirmToClient({ name, email }));
   return NextResponse.json({ ok: true });
 }
