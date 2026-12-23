@@ -11,8 +11,9 @@ const TURNS = ['left', 'strip', 'right', 'strip'] as const;
 
 function layouts(sets: PhotoSet[]) {
   let turn = 0;
-  return sets.map(({ photos, full }) => {
+  return sets.map(({ photos, full, pairs }) => {
     if (full) return 'full';
+    if (pairs) return 'pairs';
     if (photos.length === 1) return photos[0].w > photos[0].h ? 'wide' : 'one';
     const shapes = photos.map((p) => p.w / p.h);
     const same = Math.max(...shapes) - Math.min(...shapes) < 0.1 && shapes[0] < 1.05;

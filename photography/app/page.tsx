@@ -11,10 +11,15 @@ import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
+/** The painter standing. The opening has him seated, so the page never shows one photo twice. */
+const painter = { src: 'places/shoots/artist-studio-portrait-los-angeles-746035ba31.jpg', w: 1500, h: 2249 };
+
 const shoot = (id: string) => galleries.portraits.find((s) => s.id === id)!.photos;
 
-function Plate({ id, n, alt, sizes }: { id: string; n: number; alt: string; sizes: string }) {
-  const p = shoot(id)[n];
+type PlateProps = { id: string; alt: string; sizes: string } & ({ n: number } | { photo: { src: string; w: number; h: number } });
+
+function Plate({ id, alt, sizes, ...from }: PlateProps) {
+  const p = 'photo' in from ? from.photo : shoot(id)[from.n];
   return (
     <Link href={`/portrait-branding/#${id}`}>
       <Image src={photoUrl(p)} alt={alt} width={p.w} height={p.h} sizes={`(max-width: 800px) 100vw, ${sizes}`} quality={82} />
@@ -53,9 +58,13 @@ export default function Home() {
       <Venues venues={venues} />
 
       <section className="spreads" aria-label="Editorial">
+        <div className="spread spread-pair">
+          <Plate id="shoot-31" n={0} alt="A woman in a red suit on a red velvet sofa, chin on her hand" sizes="50vw" />
+          <Plate id="shoot-31" n={1} alt="The same woman on the red sofa, smiling, hands resting on her knee" sizes="50vw" />
+        </div>
         <div className="spread spread-a">
           <Plate id="shoot-22" n={0} alt="A woman with curly hair in a rust red swimsuit, sitting on rocks among palm leaves" sizes="58vw" />
-          <Plate id="shoot-5" n={2} alt="An artist on a stool in a paint studio, the floor covered in splashes of color" sizes="30vw" />
+          <Plate id="shoot-5" photo={painter} alt="A painter in a dark scarf standing in his studio, the floor covered in splashes of color" sizes="30vw" />
         </div>
         <div className="spread spread-b">
           <Plate id="shoot-7" n={2} alt="A man in a patterned vest shouting at the camera against a yellow wall" sizes="50vw" />

@@ -29,6 +29,42 @@
    ]
   },
   {
+   "id": "shoot-31",
+   "kind": "branding",
+   "pairs": true,
+   "paper": "#c4261d",
+   "photos": [
+    {
+     "src": "places/shoots/branding-portrait-los-angeles-14783bb2bb.jpg",
+     "w": 1500,
+     "h": 1876,
+     "c": "#c29f91",
+     "alt": "A woman in a red suit sitting on a red velvet sofa, chin on her hand"
+    },
+    {
+     "src": "places/shoots/branding-portrait-los-angeles-a16b606b5c.jpg",
+     "w": 1500,
+     "h": 1876,
+     "c": "#b38d80",
+     "alt": "The same woman on the red sofa, smiling, hands resting on her knee"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer092-dbb94fb7.jpg",
+     "w": 1200,
+     "h": 1680,
+     "c": "#9ea585",
+     "alt": "A woman in a red suit with her arms crossed in a green garden"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer094-dfec40e5.jpg",
+     "w": 1200,
+     "h": 1680,
+     "c": "#dcc7ad",
+     "alt": "A woman in a red suit laughing with a book in her hands"
+    }
+   ]
+  },
+  {
    "id": "shoot-3",
    "kind": "portraits",
    "paper": "#dbcabb",
@@ -249,34 +285,6 @@
      "h": 1600,
      "c": "#676f69",
      "alt": "A woman in snakeskin boots crouching on beach rocks at sunset"
-    }
-   ]
-  },
-  {
-   "id": "shoot-31",
-   "kind": "branding",
-   "paper": "#c4261d",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer093-290ecd44.jpg",
-     "w": 1200,
-     "h": 1680,
-     "c": "#c3ad9b",
-     "alt": "A woman in a red suit sitting on a red velvet sofa"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer092-dbb94fb7.jpg",
-     "w": 1200,
-     "h": 1680,
-     "c": "#9ea585",
-     "alt": "A woman in a red suit with her arms crossed in a green garden"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer094-dfec40e5.jpg",
-     "w": 1200,
-     "h": 1680,
-     "c": "#dcc7ad",
-     "alt": "A woman in a red suit laughing with a book in her hands"
     }
    ]
   },

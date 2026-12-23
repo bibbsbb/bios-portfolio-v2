@@ -1386,9 +1386,11 @@ html[data-intro='on'] .stage {
   gap: 14vw;
   padding-right: var(--edge);
 }
-.spread-b {
+.spread-b,
+.spread-pair {
   grid-template-columns: 1fr 1fr;
 }
+.spread-pair img,
 .spread-b img,
 .spread-c img {
   aspect-ratio: 4 / 5;
@@ -1673,6 +1675,18 @@ html[data-intro='on'] .stage {
 .sheet-row :is(a, button) {
   flex: var(--r) 1 0;
 }
+/* A featured shoot: two by two, side by side on phones too. Sized so a whole pair fits on the screen. */
+.sheet-pairs {
+  grid-template-columns: 1fr 1fr;
+  width: min(100% - 2 * var(--edge), 140svh);
+  margin: 0 auto;
+}
+.sheet-pairs img {
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
 /* Three across share one height, whatever shape each photo is. */
 .sheet-strip a {
   aspect-ratio: 4 / 5;
@@ -1808,6 +1822,13 @@ html[data-intro='on'] .stage {
 [data-live] .sheet-strip :is(a, button):nth-child(2) {
   transform: translateY(calc(var(--go) * 8vh - var(--by) * 5vh));
 }
+/* Each pair closes in from the two sides. */
+[data-live] .sheet-pairs :is(a, button) {
+  transform: translateX(calc(var(--go) * -30vw));
+}
+[data-live] .sheet-pairs :is(a, button):nth-child(even) {
+  transform: translateX(calc(var(--go) * 30vw));
+}
 /* Mixed shapes swing round to face you. */
 [data-live] .sheet-row :is(a, button) {
   transform: perspective(140vh) translateY(calc(var(--go) * 18vh)) rotateY(calc(var(--go) * 48deg));
@@ -1862,17 +1883,17 @@ html[data-intro='on'] .stage {
 }
 @media (max-width: 800px) {
   /* One on top opens, the two under it close in from the sides. */
-  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):first-child {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):first-child {
     transform: none;
     clip-path: inset(calc(var(--go) * 26%) calc(var(--go) * 24%));
   }
-  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):first-child img {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):first-child img {
     transform: scale(calc(1 + var(--go) * 0.35));
   }
-  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(2) {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):nth-child(2) {
     transform: translateX(calc(var(--go) * -60vw));
   }
-  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(3) {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):nth-child(3) {
     transform: translateX(calc(var(--go) * 60vw));
   }
   [data-live] .sheet-wide img {
@@ -3076,7 +3097,7 @@ input[type='date']::-webkit-date-and-time-value {
     text-decoration: none;
   }
   /* The first photo runs edge to edge, the other two sit side by side under it. */
-  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) {
     display: grid;
     grid-template: none / 1fr 1fr;
     gap: 4px;
@@ -3084,20 +3105,24 @@ input[type='date']::-webkit-date-and-time-value {
     margin: 0;
     padding: 0;
   }
-  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button) {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button) {
     grid-area: auto;
   }
-  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):first-child,
-  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(even):last-child {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):first-child,
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):nth-child(even):last-child {
     grid-column: 1 / -1;
   }
-  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):not(:first-child) img {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):not(:first-child) img {
     height: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
   }
-  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(even):last-child img {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full, .sheet-pairs) :is(a, button):nth-child(even):last-child img {
     aspect-ratio: var(--r);
+  }
+  .sheet-pairs {
+    gap: 4px;
+    width: 100%;
   }
   .sheet-one img {
     width: 100%;
