@@ -506,31 +506,130 @@ html[data-snap] .foot {
   }
 }
 
-/* Before the opening, once a visit: the icon's letters rise on black, then the camera goes through them.
-   One unit is a hundredth of the shorter side of the screen. */
+/* Before the opening, once a visit: a wall of photos rolls up into the letters of the icon, the letters
+   turn white, then the camera goes through them. In order, in seconds from the start:
+   0 the wall drifts, 0.85 it rolls up, 1.7 the black closes in around the letters, 2.25 they turn white,
+   2.5 the camera moves, 3.65 the letters are gone.
+   One unit of the drawing is a hundredth of the shorter side of the screen. */
 .intro {
   --size: 0.13;
   --close: 9;
+  /* One row of the wall. Eight of them fill the screen. */
+  --row: 12.5lvh;
+  --wall: url('/intro/wall.webp');
+  --wall-w: calc(var(--row) * 14.2105);
+  /* How far the roll grows to fill the letters. */
+  --fit: 1.32;
   position: fixed;
   z-index: 400;
   inset: 0;
   display: none;
+  overflow: hidden;
   pointer-events: none;
-}
-html[data-intro] .intro {
-  display: block;
-  animation: intro-out 0.2s 2.15s linear both;
 }
 /* A tap ends it and does not press what lies underneath. */
 html[data-intro] .intro {
+  display: block;
   pointer-events: auto;
+}
+html[data-intro='wait'] .intro {
+  background: #000;
+}
+html[data-intro='wait'] .intro > * {
+  display: none;
+}
+html[data-intro='on'] .intro {
+  animation: intro-out 0.2s 3.6s linear both;
 }
 html[data-intro='skip'] .intro {
   opacity: 0;
-  animation: none;
   transition: opacity 0.35s;
 }
+/* The black behind the photos goes with them, once the white letters cover the holes. */
+.intro-photos {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  perspective: 130vmax;
+  animation: intro-gone 0.05s 2.5s linear both;
+}
+.intro-roll,
+.intro-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+/* The roll turns around its own middle, 1.3066 rows behind the fold at the front. It stops with a flat side forward. */
+.intro-roll {
+  top: 50%;
+  height: 0;
+  animation: intro-turn 1.7s 0.9s cubic-bezier(0.55, 0, 0.2, 1) both;
+}
+/* The outer rows bend first, so the wall curls in from the top and the bottom. */
+.intro-row {
+  --bend: -45deg;
+  top: 100%;
+  height: var(--row);
+  transform-origin: 50% 0;
+  animation: intro-bend 0.6s calc(0.85s + var(--in) * 0.04s) cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+.intro-row.up {
+  --bend: 45deg;
+  top: auto;
+  bottom: 100%;
+  transform-origin: 50% 100%;
+}
+.intro-roll > .intro-row {
+  --bend: -22.5deg;
+}
+.intro-roll > .intro-row.up {
+  --bend: 22.5deg;
+}
+/* The photos. Every other row drifts the other way. */
+.intro-row i {
+  position: absolute;
+  inset: 0 -5vw -1px;
+  background: #000 var(--wall) 50% calc(var(--row) * var(--i) * -1) / var(--wall-w) calc(var(--row) * 8) repeat-x;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation:
+    intro-show 0.4s calc(var(--i) * 0.03s) linear both,
+    intro-drift 1.6s cubic-bezier(0.2, 0, 0.3, 1) both;
+}
+@keyframes intro-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-drift {
+  from {
+    transform: translateX(calc(var(--way) * 4vw));
+  }
+}
+@keyframes intro-bend {
+  to {
+    transform: rotateX(var(--bend));
+  }
+}
+@keyframes intro-turn {
+  from {
+    transform: scale(1) rotateX(0deg) translateZ(0);
+  }
+  to {
+    transform: scale(var(--fit)) rotateX(292.5deg) translateZ(calc(var(--row) * 1.3066));
+  }
+}
+/* Opacity, because Safari keeps drawing the moving rows when only visibility changes. */
+@keyframes intro-gone {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 .intro svg {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -539,23 +638,20 @@ html[data-intro='skip'] .intro {
 /* 278 195 is the middle of the widest stroke, the point the camera goes through. 267.8 246.9 is the middle of the letters. */
 .intro path {
   transform-origin: 0 0;
-  animation: intro-through 1.2s 1.05s cubic-bezier(0.8, 0, 0.9, 0.5) both;
 }
 .intro-white {
   fill: #fff;
 }
+.intro .intro-black {
+  animation:
+    intro-through 1.2s 2.5s cubic-bezier(0.8, 0, 0.9, 0.5) both,
+    intro-fade 0.4s 1.7s ease-out backwards;
+}
 .intro .intro-white {
   animation:
-    intro-through 1.2s 1.05s cubic-bezier(0.8, 0, 0.9, 0.5) both,
-    intro-white 0.45s 1.15s linear both;
-}
-/* The rise: black over the letters that slides away. */
-.intro::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #000;
-  animation: intro-rise 0.85s cubic-bezier(0.4, 0, 0.1, 1) both;
+    intro-through 1.2s 2.5s cubic-bezier(0.8, 0, 0.9, 0.5) both,
+    intro-fade 0.22s 2.25s linear backwards,
+    intro-white 0.45s 2.6s linear forwards;
 }
 @keyframes intro-through {
   from {
@@ -565,19 +661,14 @@ html[data-intro='skip'] .intro {
     transform: translate(50px, 50px) scale(var(--close)) translate(-278px, -195px);
   }
 }
-@keyframes intro-white {
-  to {
+@keyframes intro-fade {
+  from {
     opacity: 0;
   }
 }
-/* Only as far as the letters reach, so they are seen coming up. */
-@keyframes intro-rise {
-  from {
-    clip-path: inset(0 0 30%);
-  }
+@keyframes intro-white {
   to {
-    clip-path: inset(0 0 70%);
-    visibility: hidden;
+    opacity: 0;
   }
 }
 @keyframes intro-out {
@@ -587,8 +678,11 @@ html[data-intro='skip'] .intro {
   }
 }
 /* The menu, the small line and the booking tab wait until the letters are out of the way. */
+html[data-intro='wait'] :is(.bar, .role, .chat) {
+  opacity: 0;
+}
 html[data-intro='on'] :is(.bar, .role, .chat) {
-  animation: intro-late 0.35s 2.15s linear backwards;
+  animation: intro-late 0.35s 3.6s linear backwards;
 }
 @keyframes intro-late {
   from {
@@ -600,8 +694,8 @@ html[data-intro='on'] :is(.bar, .role, .chat) {
 html[data-intro] .walk {
   overflow: clip;
 }
-html[data-intro] .stage {
-  animation: intro-arrive 1.45s 1.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+html[data-intro='on'] .stage {
+  animation: intro-arrive 1.45s 2.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes intro-arrive {
   from {
@@ -612,6 +706,9 @@ html[data-intro] .stage {
   .intro {
     --size: 0.19;
     --close: 14;
+    --wall: url('/intro/wall-phone.webp');
+    --wall-w: calc(var(--row) * 5.4348);
+    --fit: 1;
   }
 }
 
@@ -1305,6 +1402,25 @@ html[data-intro] .stage {
 }
 .guides-list .venues {
   padding-top: 0;
+}
+.venues-area {
+  padding: var(--air) var(--edge) 0;
+}
+.venues-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.8em;
+  padding: 0 var(--edge);
+}
+.venues-area {
+  scroll-margin-top: 20px;
+}
+.venues-area h2 {
+  padding-bottom: 1.2em;
+  color: var(--quiet);
+}
+.venues-area .venues {
+  padding: 0;
 }
 
 .more {

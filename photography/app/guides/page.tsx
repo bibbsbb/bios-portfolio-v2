@@ -26,7 +26,8 @@ export default function Guides() {
       <PageHead title="Guides">
         <p>
           How to plan the day, what to wear and when the light is best. Looking for a place? See the{' '}
-          <Link href="/photoshoot-locations/">photoshoot locations</Link>.
+          <Link href="/photoshoot-locations/">photoshoot locations</Link> and{' '}
+          <Link href="/wedding-venues/">wedding venues</Link>.
         </p>
       </PageHead>
       <div className="guides-list">

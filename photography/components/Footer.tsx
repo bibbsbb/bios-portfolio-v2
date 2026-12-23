@@ -22,6 +22,7 @@ export default function Footer() {
           <nav aria-label="Clients, guides and social">
             <Link href="/clients/">Client galleries</Link>
             <Link href="/guides/">Guides</Link>
+            <Link href="/wedding-venues/">Wedding venues</Link>
             <Link href="/photoshoot-locations/">Photoshoot locations</Link>
             {social.map((s) => (
               <a key={s.href} href={s.href}>

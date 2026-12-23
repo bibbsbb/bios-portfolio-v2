@@ -1,3 +1,4 @@
+import venues from '@/content/venues.json';
 import { coverOf, galleries, photosOf, stories } from '@/lib/content';
 import type { Photo } from '@/lib/site';
 
@@ -236,6 +237,17 @@ export const places: Place[] = [
         alt: 'A dancer mid-turn in front of a red brick wall, in window light',
       },
       {
+        h: 'A wedding in a brick warehouse',
+        p: [
+          [
+            'I photographed a wedding at Smoky Hollow Studios, with the ceremony in front of a glass garage door and portraits in the kitchen. The studio is listed as closed now. For the same feeling, see Millwick and SmogShoppe in Los Angeles.',
+            [['Millwick and SmogShoppe', '/blog/garden-and-warehouse-wedding-venues-los-angeles/']],
+          ],
+        ],
+        photo: venues['smoky-kitchen'],
+        alt: 'A bride and groom talking in a brick kitchen with open shelves and a big window',
+      },
+      {
         h: 'The beach',
         p: [
           [
@@ -300,8 +312,11 @@ export const places: Place[] = [
         h: 'Getting married at the Historic Library',
         p: [
           [
-            'The library stands in Veterans Park, at 309 Esplanade, above the ocean. It was the city’s main library from 1930 until 1991. Now you can rent it for an outdoor ceremony and a party of up to 320 guests. The city’s page says who to call.',
-            [['The city’s page', 'https://www.redondo.org/business_detail_T14_R122.php']],
+            'The library stands in Veterans Park, at 309 Esplanade, above the ocean. It was the city’s main library from 1930 until 1991. Now you can rent it for an outdoor ceremony and a party of up to 345 guests. I have photographed two weddings there.',
+            [
+              ['up to 345 guests', 'https://redondobeachhistoriclibrary.com/venue/'],
+              ['two weddings there', '/wedding-venues/redondo-beach-historic-library/'],
+            ],
           ],
           'For photos, the park gives you lawn and the ocean in one place. I would keep the last hour before sunset free for the two of you.',
         ],
@@ -465,13 +480,22 @@ export const places: Place[] = [
         h: 'Where to get married instead',
         p: [
           [
-            'La Venta Inn has a lawn above the whole bay, and I have a full wedding from there. I also compared four venues with an ocean view.',
+            'The Neighborhood Church has a sanctuary and a terrace right above the water. La Venta Inn has a lawn above the whole bay, and I have a full wedding from there. I also compared four venues with an ocean view.',
             [
+              ['The Neighborhood Church', '/wedding-venues/neighborhood-church-palos-verdes/'],
               ['a full wedding from there', '/blog/la-venta-inn-wedding/'],
               ['four venues with an ocean view', '/blog/ocean-view-wedding-venues-palos-verdes/'],
             ],
           ],
         ],
+        photo: venues['church-terrace'],
+        alt: 'A bride on a tiled terrace above the ocean at the Neighborhood Church',
+      },
+      {
+        h: 'Catalina View Gardens',
+        p: ['I photographed a wedding here among the vines, with the ocean behind the ceremony. It has stopped taking weddings, but the pictures show how green this side of the hill can be.'],
+        photo: venues['catalina-walk'],
+        alt: 'A bride and groom walking across a green lawn above vines and the ocean',
       },
     ],
     questions: [

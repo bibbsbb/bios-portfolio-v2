@@ -1,7 +1,8 @@
 import { photosOf } from '@/lib/content';
 import type { Guide } from '@/lib/guides';
 import { story } from '@/lib/places';
-import { LIBRARY, spotPhoto } from '@/lib/spots';
+import { spotPhoto } from '@/lib/spots';
+import { LIBRARY } from '@/lib/venues';
 
 const venta = photosOf(story('la-venta-inn-wedding'));
 const smog = photosOf(story('smogshoppe-wedding'));
@@ -56,8 +57,8 @@ export const posts: Guide[] = [
         h: 'Redondo Beach Historic Library',
         p: [
           [
-            'White walls and a tile roof in a park right above the water, for up to 320 guests. The pier is next door, so sunset portraits are a short walk.',
-            [['up to 320 guests', LIBRARY]],
+            'White walls and a tile roof in a park right above the water, for up to 345 guests. The pier is next door, so sunset portraits are a short walk. See two weddings there.',
+            [['up to 345 guests', LIBRARY], ['two weddings there', '/wedding-venues/redondo-beach-historic-library/']],
           ],
         ],
         photo: spotPhoto('redondo-sunset'),

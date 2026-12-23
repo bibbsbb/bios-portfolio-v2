@@ -23,7 +23,7 @@ const questions: Question[] = [
   {
     q: 'Where do you photograph weddings?',
     a: [
-      'Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu. I have also photographed weddings in Palm Springs and Napa Valley.',
+      'Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu. I have also photographed weddings in Pasadena, Orange County, Santa Barbara, Palm Springs and Napa Valley. See the venues.',
       [
         ['Los Angeles', '/los-angeles-photographer/'],
         ['El Segundo', '/el-segundo-photographer/'],
@@ -31,6 +31,7 @@ const questions: Question[] = [
         ['Redondo Beach', '/redondo-beach-photographer/'],
         ['Torrance', '/torrance-photographer/'],
         ['Palos Verdes', '/palos-verdes-photographer/'],
+        ['See the venues', '/wedding-venues/'],
       ],
     ],
   },
@@ -134,6 +135,9 @@ export default function Weddings() {
           </Link>
           <Link className="on" href={ALL}>
             All the wedding photos
+          </Link>
+          <Link className="on" href="/wedding-venues/">
+            Wedding venues I know
           </Link>
           <Link className="on" href="/guides/wedding-day-photo-timeline/">
             Plan your photo timeline

@@ -27,8 +27,10 @@ npm run build
 - Place pages (Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes) are in `lib/places.ts`. Each must say things that are only true of that place. Do not copy one and swap the town. Venue, permit and opening-hours facts were checked in December 2026, so check them again each year.
 - Photoshoot locations: `lib/spots.ts`, with their photos in `content/spots.json`. Only places Brandon has photographed, with photos taken there. Check permits, fees and closures each year; Leo Carrillo was closed in December 2026.
 - Blog posts that are not a wedding or engagement: `lib/posts.ts`.
+- Wedding venues: `lib/venues.ts`, with their photos in `content/venues.json`. Only venues Brandon has photographed. Guest numbers, times and rules come from each venue's own site; check them each year.
 - Guides: `lib/guides.ts`. Permit and airspace facts link to the official pages; check them each year. Sunset times are worked out in `lib/sun.ts`.
 - What people see and get after booking, by kind of shoot: `lib/shoots.ts`. The screen is `components/Finish.tsx`.
+- The opening: `components/Intro.tsx`, timed in `app/site.css` and started in `lib/intro.ts`. Its wall of photos is made by `node scripts/intro-wall.mjs`; run that again when the galleries change.
 - How the emails look: `lib/email-design.ts`, with pictures in `public/email`. `scripts/reply-email.mjs` writes the letterhead the inquiry assistant uses for reply drafts.
 - Business facts for search engines are in `lib/schema.ts`. Keep them the same as the words on the pages.
 - Links to `/contact/#wedding`, `#engagement`, `#family`, `#portrait`, `#fashion` or `#aerial` open the form with that shoot picked.

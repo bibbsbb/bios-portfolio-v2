@@ -3,6 +3,7 @@ import type { Guide } from '@/lib/guides';
 import { photosOf } from '@/lib/content';
 import { BEACH_PHOTOS, EL_SEGUNDO_FILM, from, story } from '@/lib/places';
 import type { Photo } from '@/lib/site';
+import { venuePhoto } from '@/lib/venues';
 
 /** `city` is the page that links here, and `near` picks the two places shown at the end. */
 export type Spot = Guide & { title: string; city: string; near: [string, string] };
@@ -14,6 +15,8 @@ export const RPV_PARK = 'https://www.rpvca.gov/1178/Abalone-Cove-Shoreline-Park-
 export const RPV_TRAILS = 'https://rpvca.gov/1007/Trail-Conditions-Alerts';
 export const RPV_FILM = 'https://rpvca.gov/1785/Film-Permits';
 export const PVE_PERMITS = 'https://www.pvestates.org/services/recreation/special-event-film-banner-block-party-permits-and-applications';
+export const PV_LIBRARY = 'https://www.pvld.org/weddings';
+export const PV_LIBRARY_STORY = 'https://www.pvld.org/about/pvldhistory';
 export const PASADENA_FILM = 'https://www.cityofpasadena.net/planning/arts-and-cultural-affairs/film-office/';
 export const STATE_PARKS = 'https://www.parks.ca.gov/?page_id=30305';
 /** Says that paying a photographer makes it commercial, engagements and weddings included. */
@@ -27,7 +30,6 @@ export const FOREST = 'https://www.fs.usda.gov/r05/angeles';
 export const FOREST_PASS = 'https://www.fs.usda.gov/r05/angeles/passes';
 export const DUNES = 'https://www.blm.gov/visit/imperial-sand-dunes';
 export const FILMLA_CITY = 'https://filmla.com/?p=18683';
-export const LIBRARY = 'https://www.redondo.org/business_detail_T14_R122.php';
 
 const published = '2026-12-22';
 const ask = { label: 'Ask about this place', href: '/contact/#engagement' };
@@ -96,7 +98,77 @@ export const spots: Spot[] = [
       { q: 'Is Malaga Cove good for maternity photos?', a: 'Yes. Pick the plaza or the sand and skip the stones, which are hard to walk on.' },
       { q: 'When is the hill green?', a: 'Usually late winter into spring, and it depends on the rain that year.' },
     ],
-    near: ['palos-verdes-cliffs', 'redondo-beach-harbor'],
+    near: ['malaga-cove-library', 'palos-verdes-cliffs'],
+    gallery: { label: 'More about photos in Palos Verdes', href: '/palos-verdes-photographer/' },
+    ask,
+  },
+  {
+    slug: 'malaga-cove-library',
+    city: 'palos-verdes-photographer',
+    name: 'Malaga Cove Library',
+    title: 'Malaga Cove Library Photos in Palos Verdes Estates',
+    line: 'Stone steps and a curved wall under old trees',
+    description:
+      'Maternity, proposal and engagement photos at Malaga Cove Library in Palos Verdes Estates: the stone steps, the curved wall, the light and who to ask first.',
+    cover: venuePhoto('malaga-spin'),
+    at: '50% 60%',
+    alt: 'A man spinning an expecting mother in a yellow dress in front of a curved stone wall at Malaga Cove Library',
+    published,
+    parts: [
+      {
+        p: [
+          [
+            'This is the 1929 library on the hill in Palos Verdes Estates, designed by Myron Hunt. The pale stone around it makes a clean background.',
+            [['the 1929 library', PV_LIBRARY_STORY]],
+          ],
+        ],
+      },
+      {
+        h: 'The curved wall',
+        p: ['Low walls of pale stone step up in a half circle, with trees above them. It is level and open. The stone is uneven, so bring flat shoes to walk in and change when we get there.'],
+        photo: venuePhoto('malaga-terrace'),
+        alt: 'A couple kissing in front of the curved stone walls, one of them in a yellow dress',
+      },
+      {
+        h: 'The steps',
+        p: ['The stairs beside the wall get sun through the leaves. Stand a few steps up and the stone fills the whole frame. If you are expecting, use the handrail and take your time.'],
+        photo: venuePhoto('malaga-steps'),
+        alt: 'An expecting couple standing close on stone steps, hands on the bump',
+      },
+      {
+        h: 'A good place to propose',
+        p: ['The wall works like a small stage. You stand in the middle, I stay back by the trees with a long lens, and there is one clear way to face. The couple here had red petals on the ground, and nothing else was needed.'],
+        photo: venuePhoto('malaga-yes'),
+        alt: 'A couple in black hugging in front of the stone wall, with red petals on the ground',
+      },
+      {
+        h: 'Weddings at the library',
+        p: [
+          [
+            'The library also rents its Olmsted Garden and Art Gallery for weddings. A garden ceremony can have up to 100 guests, and up to 85 can sit for dinner across the two. Outdoor music ends at 8pm.',
+            [['for weddings', PV_LIBRARY]],
+          ],
+        ],
+      },
+      {
+        h: 'Before you go',
+        list: ['Come late in the afternoon. The stone is very bright at noon.', 'Wear a strong color. Yellow, red and black all stand out against it.', 'The plaza and the beach are close, so you can do two places in one session.'],
+      },
+      {
+        h: 'Permits',
+        p: [
+          [
+            'The park next to the library belongs to the city, and Palos Verdes Estates has its own photo permits and group rules. We check with the library and the city before setting a date.',
+            [['its own photo permits', PVE_PERMITS]],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      { q: 'Is it good for maternity photos?', a: 'Yes. It is level by the wall and there are low walls to sit on. Wear flat shoes, because the stone is uneven.' },
+      { q: 'Can we add the ocean?', a: ['Yes. Malaga Cove beach is close by, and we can finish there at sunset.', [['Malaga Cove beach', '/photoshoot-locations/malaga-cove/']]] },
+    ],
+    near: ['malaga-cove', 'palos-verdes-cliffs'],
     gallery: { label: 'More about photos in Palos Verdes', href: '/palos-verdes-photographer/' },
     ask,
   },
@@ -199,7 +271,7 @@ export const spots: Spot[] = [
             'On the sand, FilmLA lists Redondo as a beach that needs a permit from both FilmLA and the city for a paid shoot. If you get married at the library, ask the venue what your rental covers.',
             [
               ['FilmLA lists Redondo', BEACH_PHOTOS],
-              ['the library', LIBRARY],
+              ['the library', '/wedding-venues/redondo-beach-historic-library/'],
             ],
           ],
         ],
