@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { coverOf, galleries, maternity, stories } from '@/lib/content';
+import { coverOf, film, galleries, maternity, stories } from '@/lib/content';
 import { newGuides } from '@/lib/guides';
 import { places } from '@/lib/places';
 import { posts } from '@/lib/posts';
@@ -16,6 +16,7 @@ const sheets: [string, PhotoSet[]][] = [
   ['maternity/photos/', maternity],
   ['maternity-family/photos/', galleries.families],
   ['aerials/', galleries.aerials],
+  ['film/', film],
 ];
 
 const entry = (path: string, photos: Photo[] = [], published?: string) => ({

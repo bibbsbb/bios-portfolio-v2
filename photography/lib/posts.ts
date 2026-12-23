@@ -183,7 +183,7 @@ export const posts: Guide[] = [
     ],
     questions: [
       { q: 'Can you make digital look like film?', a: 'Close, in color and grain. The difference is mostly in the highlights and in the slower way you work with film.' },
-      { q: 'Should we ask for film?', a: 'If you love how it looks and most of your portraits are outdoors, yes. Tell me early so it goes in the quote.' },
+      { q: 'Should we ask for film?', a: ['If you love how it looks and most of your portraits are outdoors, yes. Tell me early so it goes in the quote. You can see some of my film contact sheets first.', [['film contact sheets', '/film/']]] },
     ],
     more: ['vasquez-rocks-engagement', 'virginia-country-club-wedding'],
     ask: { label: 'Ask about film', href: '/contact/' },

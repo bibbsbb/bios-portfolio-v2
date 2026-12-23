@@ -214,12 +214,12 @@ body:has(.walk) .bar:not([data-open='true']) {
 }
 /* Weddings and Maternity open on a dark photo, so there the menu is white. */
 html[data-ink='light'] body .bar:not([data-open='true']),
-html:not([data-walk]) body:has(.aisle, .window) .bar:not([data-open='true']) {
+html:not([data-walk]) body:has(.aisle, .window, .rolls) .bar:not([data-open='true']) {
   background: linear-gradient(#0009, #0000);
   color: #fff;
 }
 html[data-ink='light'] .bar:not([data-open='true']) .bar-name path,
-html:not([data-walk]) body:has(.aisle, .window) .bar:not([data-open='true']) .bar-name path {
+html:not([data-walk]) body:has(.aisle, .window, .rolls) .bar:not([data-open='true']) .bar-name path {
   fill: #000;
 }
 html[data-walk='off'] body .bar:not([data-open='true']) {
@@ -605,6 +605,13 @@ html[data-intro='on'] .stage {
   /* Keeps the edges smooth while the print is tilted. */
   outline: 1px solid transparent;
 }
+/* On the home page a photo is gone before it covers the next one or the closing line. */
+.walk:has(.model) .print {
+  opacity: min(clamp(0, (2.05 - var(--d)) * 1.7, 1), clamp(0, (var(--d) - 0.5) * 7, 1));
+}
+.walk:has(.model) .line {
+  opacity: clamp(0, (1.4 - var(--d)) * 4, 1);
+}
 .line {
   display: grid;
   place-content: center;
@@ -645,6 +652,10 @@ html[data-intro='on'] .stage {
     left: calc(50% + var(--x) * 34%);
     height: min(calc(var(--tall) * 78svh), calc(var(--tall) * 150vw));
     transform: translate(-50%, -50%) perspective(150vh) rotateY(calc(var(--turn) * 0.4deg));
+  }
+  /* Photos cross the middle of a phone, so the next one waits for the last to leave. */
+  .walk:has(.model) .print + .print {
+    opacity: min(clamp(0, (1.15 - var(--d)) * 5, 1), clamp(0, (var(--d) - 0.36) * 5, 1));
   }
   /* The last photo is straight ahead here, so the closing line waits until it has passed. */
   .line {
@@ -1008,6 +1019,236 @@ html[data-intro='on'] .stage {
   }
 }
 
+/* Film: contact sheets, one per screen, that slide sideways. --at is the slide in view, --off how far a slide is from it. */
+.rolls {
+  height: calc(100svh + var(--n) * 105svh);
+  background: #000;
+  color: #fff;
+}
+.rolls-stage {
+  --at: 0;
+  --step: min(76vw, (100svh - 278px) * 1.42 + 90px);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+/* The first slide fills the screen. The sheets are narrower, so the next one shows at the edge. */
+.reel {
+  display: flex;
+  height: 100%;
+  transform: translate3d(calc(min(var(--at), 1) * (var(--step) + 100vw) / -2 - max(var(--at) - 1, 0) * var(--step)), 0, 0);
+}
+.slide {
+  counter-reset: frame;
+  --off: 0;
+  --lip: 22px;
+  --neg: min((var(--step) - 50px) / var(--sum), (100svh - 190px - var(--lip) * 4) / 2);
+  position: relative;
+  flex: 0 0 var(--step);
+  display: grid;
+  place-items: center;
+  padding: 72px 0 104px;
+}
+.slide-cover {
+  flex-basis: 100vw;
+}
+.slide h2 {
+  position: absolute;
+  bottom: 38px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1;
+  opacity: calc(1 - 3 * max(var(--off), -1 * var(--off)));
+}
+.contact-sheet {
+  display: grid;
+  gap: 14px;
+}
+/* The strips were laid down by hand, so none is quite straight, and they settle at their own pace. */
+.film-strip {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  padding: 0 8px;
+  background: #29221d;
+  transform: translate3d(calc(var(--off) * 4vw), 0, 0) rotate(-0.35deg);
+}
+.film-strip + .film-strip {
+  transform: translate3d(calc(var(--off) * 14vw), 0, 0) rotate(0.3deg);
+}
+.neg {
+  counter-increment: frame;
+  position: relative;
+  display: block;
+  padding: var(--lip) 0;
+  border: 0;
+  background: none;
+  color: #f2b45c;
+  cursor: zoom-in;
+}
+.neg img {
+  width: calc(var(--neg) * var(--r));
+  height: var(--neg);
+}
+.neg::before,
+.neg::after {
+  position: absolute;
+  left: 14%;
+  font: 600 11px / var(--lip) var(--text);
+}
+.neg[data-no]::before {
+  content: counter(frame);
+  top: 0;
+}
+.neg[data-no]::after {
+  content: '\25B6\2002' counter(frame) 'A';
+  bottom: 0;
+  left: 62%;
+}
+.neg:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* The frame to print, circled in red wax pencil. */
+.wax {
+  position: absolute;
+  top: calc(var(--lip) - 8px);
+  left: calc(50% - (var(--neg) + 16px) * var(--r) / 2);
+  width: calc((var(--neg) + 16px) * var(--r));
+  height: calc(var(--neg) + 16px);
+  overflow: visible;
+  fill: none;
+  stroke: #e5261c;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+[data-live] .wax path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 0.9s 0.15s var(--slow);
+}
+[data-live] .slide[data-on] .wax path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+/* The photo starts between the l and the m, so no letter is cut by its edge. */
+.slide-cover {
+  --word: min(30vw, 62svh);
+}
+.cover-frame {
+  position: absolute;
+  top: 72px;
+  left: calc(var(--edge) + var(--word) * 0.985);
+  width: calc(100vw - var(--edge) * 2 - var(--word) * 0.985);
+  height: calc(100svh - 180px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 60% 30%;
+}
+.film-word {
+  position: absolute;
+  bottom: 132px;
+  left: calc(var(--edge) - 0.04em);
+  font: 400 var(--word) / 0.8 var(--display);
+  letter-spacing: -0.035em;
+  mix-blend-mode: difference;
+}
+.rolls .scene-ask p {
+  max-width: 21em;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+/* A photo opened from a sheet stays on black. */
+.rolls .box {
+  background: #000;
+  color: #fff;
+}
+.rolls .box button {
+  outline-color: #fff;
+  color: #fff;
+}
+.rolls .scene-ask .button {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+.rolls .scene-ask .button:hover {
+  background: #000;
+  color: #fff;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .slide {
+    --lip: 17px;
+    --neg: min((100vw - 32px) / 1.78, (100svh - 214px - var(--lip) * 6) / 3);
+    padding: 60px 0 136px;
+  }
+  .rolls-stage {
+    --step: 100vw;
+  }
+  .slide h2 {
+    bottom: 92px;
+  }
+  /* Three strips: two uprights, or one frame lying down. */
+  .contact-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 0;
+    width: calc(var(--neg) * 1.78 + 24px);
+  }
+  .film-strip {
+    display: contents;
+  }
+  .neg {
+    padding: var(--lip) 4px;
+    background: #29221d;
+  }
+  .neg[data-wide] {
+    display: none;
+  }
+  .cover-frame {
+    top: 64px;
+    left: 0;
+    width: 100vw;
+    height: calc(100svh - 64px - 232px);
+    max-width: none;
+    object-position: 74% 50%;
+  }
+  .rolls .scene-ask {
+    right: var(--edge);
+    bottom: 84px;
+    gap: 14px;
+  }
+  .rolls .scene-ask .button {
+    padding-inline: 20px;
+  }
+  .rolls .scene-ask p {
+    max-width: 12.5em;
+    font-size: 0.9375rem;
+  }
+  .film-word {
+    bottom: 178px;
+    font-size: min(46vw, 34svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rolls {
+    height: 100svh;
+  }
+  .rolls-stage {
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+  }
+  .slide {
+    scroll-snap-align: start;
+  }
+}
+
 /* Boudoir: the same studio. Two pictures share the cover and the word crosses both. */
 .leads {
   --tall: min(100svh - 230px, 47vw);
@@ -1153,6 +1394,9 @@ html[data-intro='on'] .stage {
   grid-template-columns: repeat(3, 1fr);
 }
 .spreads > .on,
+.sitters > .button {
+  margin: clamp(32px, 4vw, 64px) var(--edge) 0;
+}
 .sitters > .on {
   margin: clamp(36px, 5vw, 80px) var(--edge) 0;
 }

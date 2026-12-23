@@ -1,3 +1,4 @@
+import filmJson from '@/content/film.json';
 import galleriesJson from '@/content/galleries.json';
 import storiesJson from '@/content/stories.json';
 import type { Photo, PhotoSet } from '@/lib/site';
@@ -24,6 +25,9 @@ export type Story = {
 };
 
 export const galleries = galleriesJson as Record<'portraits' | 'weddings' | 'families' | 'maternity' | 'aerials', PhotoSet[]>;
+
+/** The contact sheets on the Film page, one set per sheet. */
+export const film: PhotoSet[] = filmJson.map((r) => ({ id: r.id, paper: '#000', photos: r.rows.flat() }));
 
 const expecting = [...galleries.maternity, ...galleries.families];
 /** The maternity gallery, in page order. Some shoots are in the family gallery too. */

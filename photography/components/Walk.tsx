@@ -5,14 +5,14 @@ import { at } from '@/lib/studio';
 
 /** The home page opening: the name is woven around the cover model. */
 
-/** Weddings and editorial take turns. */
+/** Fashion and brides take turns. */
 const prints: Print[] = [
-  { href: '/weddings/photos/#set-30', src: 'places/shoots/millwick-wedding-los-angeles-c677322df9.jpg', w: 1500, h: 2250, alt: 'A groom in a long pale green silk robe in front of tropical plants' },
-  { href: '/portrait-branding/#shoot-64', src: 'places/shoots/editorial-fashion-los-angeles-e9b0646ce9.jpg', w: 1500, h: 2250, alt: 'A woman in a red dress lying among red roses, red velvet curtains behind her' },
-  { href: '/weddings/photos/#set-27', src: 'elementfield/111157622/los-angeles-wedding-photographer-82-ff54fce9.jpg', w: 1200, h: 1679, alt: 'A bride in a lace dress and veil, head bowed, against a bright window, in black and white' },
+  { href: '/portrait-branding/#shoot-68', src: 'places/shoots/editorial-fashion-los-angeles-f6a3cf3aa7.jpg', w: 1500, h: 2249, alt: 'A woman in a turquoise draped top, its hem flying behind her, against a black wall' },
+  { href: '/film/#studio', src: 'film/medium-format-film-wedding-los-angeles-a89d4d6446.jpg', w: 1500, h: 1955, alt: 'A bride in a satin gown seen from behind in an empty concrete room, in black and white' },
   { href: '/portrait-branding/#shoot-8', src: 'elementfield/90671422/los-angeles-portrait-photographer023-f9533d0f.jpg', w: 1200, h: 1600, alt: 'A woman striding across a rooftop in a striped silk two-piece under a deep blue sky' },
-  { href: '/weddings/photos/#set-28', src: 'elementfield/111157622/los-angeles-wedding-photographer-85-50d32656.jpg', w: 1200, h: 1800, alt: 'A groom carrying his bride along the shore at sunset' },
-  { href: '/portrait-branding/#shoot-19', src: 'elementfield/90671422/los-angeles-portrait-photographer058-40a5f689.jpg', w: 1200, h: 1500, alt: 'A woman with a shaved head and hoop earrings, chin on her hand, in black and white' },
+  { href: '/film/#hacienda', src: 'film/medium-format-film-wedding-los-angeles-f5c17bca45.jpg', w: 1500, h: 1955, alt: 'A bride in a tulle gown standing in a dark hotel room, her train across the floor, a wide window behind her' },
+  { href: '/portrait-branding/#shoot-69', src: 'places/shoots/editorial-fashion-los-angeles-d471736298.jpg', w: 1500, h: 1875, alt: 'A woman in a green velvet suit leaning back on a yellow chair, a hand on her head, against a yellow backdrop' },
+  { href: '/film/#loft', src: 'film/film-bridal-portrait-los-angeles-bb7f10edcf.jpg', w: 1500, h: 1879, alt: 'A bride sitting between two mirrors in a long sheer skirt, in black and white' },
 ].map((p) => ({ ...p, src: photoUrl(p) }));
 
 /** The camera steps right to let the cover model pass, then settles back between the prints. */

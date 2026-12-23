@@ -169,6 +169,55 @@
    ]
   },
   {
+   "id": "shoot-68",
+   "kind": "editorial",
+   "paper": "#586767",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-f6a3cf3aa7.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#586767",
+     "alt": "A woman in a turquoise draped top, its hem flying behind her, against a black wall"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-ca3cb131b0.jpg",
+     "w": 1600,
+     "h": 1067,
+     "c": "#a69c87",
+     "alt": "A woman in a black dress with a yellow collar mid-stride in front of a roller door"
+    }
+   ]
+  },
+  {
+   "id": "shoot-69",
+   "kind": "editorial",
+   "paper": "#c2ab69",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-d471736298.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#c2ab69",
+     "alt": "A woman in a green velvet suit leaning back on a yellow chair, a hand on her head, against a yellow backdrop"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-e841a75697.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#8f854a",
+     "alt": "A woman opening a green velvet jacket against a yellow backdrop, looking to the side"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-0b8f8cb107.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#938e57",
+     "alt": "A woman in a green velvet suit and silver necklace leaning toward the camera on a yellow chair"
+    }
+   ]
+  },
+  {
    "id": "shoot-28",
    "kind": "editorial",
    "paper": "#b9744a",

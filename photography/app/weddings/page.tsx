@@ -41,7 +41,10 @@ const questions: Question[] = [
     q: 'How much does it cost?',
     a: ['Every wedding gets its own quote. Send me the date, the place and the hours you need.', [['Send me the date', BOOK]]],
   },
-  { q: 'Do you shoot film?', a: 'Yes. Medium format film, 35mm film and digital, whichever suits the picture.' },
+  {
+    q: 'Do you shoot film?',
+    a: ['Yes. Medium format film, 35mm film and digital, whichever suits the picture. See the film contact sheets.', [['See the film contact sheets', '/film/']]],
+  },
   {
     q: 'When should we take engagement photos?',
     a: [

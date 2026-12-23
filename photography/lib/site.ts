@@ -35,6 +35,7 @@ export const photoUrl = (p: Pick<Photo, 'src'>) => CDN + p.src;
 export const nav = [
   { href: '/portrait-branding/', label: 'Editorial' },
   { href: '/weddings/', label: 'Weddings' },
+  { href: '/film/', label: 'Film' },
   { href: '/maternity-family/', label: 'Families' },
   { href: '/aerials/', label: 'Aerials' },
   { href: '/blog/', label: 'Stories' },

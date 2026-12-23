@@ -62,6 +62,9 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
             I also shoot <Link href="/boudoir/">boudoir and bridal boudoir</Link>, kept private.
           </span>
           <span>
+            Some of it is on <Link href="/film/">medium format film</Link>.
+          </span>
+          <span>
             Planning a shoot? Here is <Link href="/guides/how-to-brief-a-fashion-shoot/">how to brief it</Link>.
           </span>
         </p>

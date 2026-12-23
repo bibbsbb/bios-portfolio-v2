@@ -1,0 +1,310 @@
+[
+ {
+  "id": "hacienda",
+  "name": "Weddings",
+  "rows": [
+   [
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-f5c17bca45.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#616059",
+     "alt": "A bride in a tulle gown standing in a dark hotel room, her train across the floor, a wide window behind her",
+     "pick": true
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-e91f48a826.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#605c4e",
+     "alt": "A bride and groom laughing on a window seat under a painted arch"
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-c671aed45f.jpg",
+     "w": 1600,
+     "h": 1228,
+     "c": "#656565",
+     "alt": "A bride walking down a stone aisle on the arm of a man in a tuxedo, guests on both sides, in black and white",
+     "wide": true
+    }
+   ],
+   [
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-cc743d116b.jpg",
+     "w": 1600,
+     "h": 1228,
+     "c": "#5b5b5b",
+     "alt": "A bride and groom kissing on a path under trees, a white orchid bouquet in his hand, in black and white"
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-350822661f.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#6b6a61",
+     "alt": "A bride having her lace gown fastened against a deep teal wall"
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-7346a430f9.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#727165",
+     "alt": "A bride and groom standing side by side on wooden steps under trees"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "mustang",
+  "name": "Editorial",
+  "rows": [
+   [
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-d8ef7e9d5b.jpg",
+     "w": 1600,
+     "h": 1252,
+     "c": "#828986",
+     "alt": "A woman in a pale denim jacket in the back seat of a dark blue vintage car",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-ab6143dc47.jpg",
+     "w": 1600,
+     "h": 1312,
+     "c": "#6a6c64",
+     "alt": "A woman leaning out of the window of a dark blue vintage car, on Kodak Portra 160 film",
+     "own": true,
+     "pick": true
+    }
+   ],
+   [
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-93076bccf6.jpg",
+     "w": 1600,
+     "h": 1289,
+     "c": "#bdb9a3",
+     "alt": "A woman in pale denim sitting on a concrete ledge, a hand in her hair, on Kodak Portra 400 film",
+     "own": true,
+     "wide": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-d361028698.jpg",
+     "w": 1600,
+     "h": 1366,
+     "c": "#79766a",
+     "alt": "A woman holding the collar of a sherpa denim jacket in front of a vintage car, on Kodak Portra 160 film",
+     "own": true
+    }
+   ]
+  ]
+ },
+ {
+  "id": "studio",
+  "name": "Weddings",
+  "rows": [
+   [
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-a89d4d6446.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#636363",
+     "alt": "A bride in a satin gown seen from behind in an empty concrete room, in black and white",
+     "pick": true
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-77de430402.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#5b5b5b",
+     "alt": "A bride in satin having her gown fastened by a woman in a long black dress, in black and white"
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-5c6d69541a.jpg",
+     "w": 1600,
+     "h": 1228,
+     "c": "#a8aa9c",
+     "alt": "A bride in a lace robe against a pale green wall",
+     "wide": true
+    }
+   ],
+   [
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-58afd1e11e.jpg",
+     "w": 1600,
+     "h": 1228,
+     "c": "#8a8a8a",
+     "alt": "A bride and groom kissing in outline under her veil, in black and white",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-fe6d4f7173.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#5a6057",
+     "alt": "A groom in a black vest arranging his bride’s veil beside a tall mirror"
+    },
+    {
+     "src": "film/medium-format-film-wedding-los-angeles-0fad62e832.jpg",
+     "w": 1500,
+     "h": 1955,
+     "c": "#8d8b86",
+     "alt": "A bride in a strapless satin gown with a cowl neckline"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "shore",
+  "name": "Editorial",
+  "rows": [
+   [
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-c7fc22f965.jpg",
+     "w": 1600,
+     "h": 1373,
+     "c": "#a5978d",
+     "alt": "A woman in snakeskin boots walking across a beach path at sunset, on Kodak Ektar 100 film",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-e15520e742.jpg",
+     "w": 1500,
+     "h": 1838,
+     "c": "#686868",
+     "alt": "A woman in a hat and long checked coat on a railing outside a building, in black and white",
+     "own": true,
+     "pick": true
+    }
+   ],
+   [
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-d65fd3b3cf.jpg",
+     "w": 1500,
+     "h": 1769,
+     "c": "#89827e",
+     "alt": "A woman in snakeskin boots on a beach path under a blue evening sky, on Kodak Ektar 100 film",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-84f5f6381b.jpg",
+     "w": 1600,
+     "h": 1293,
+     "c": "#8c8c8c",
+     "alt": "A woman in a wide hat and checked coat looking down at the camera, in black and white"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "loft",
+  "name": "Bridal",
+  "rows": [
+   [
+    {
+     "src": "film/film-bridal-portrait-los-angeles-bb7f10edcf.jpg",
+     "w": 1500,
+     "h": 1879,
+     "c": "#b6b6b6",
+     "alt": "A bride sitting between two mirrors in a long sheer skirt, in black and white",
+     "pick": true
+    },
+    {
+     "src": "film/film-bridal-portrait-los-angeles-8a570f2d10.jpg",
+     "w": 1500,
+     "h": 1879,
+     "c": "#adadad",
+     "alt": "A bride reflected in an arched mirror behind palm leaves, in black and white"
+    },
+    {
+     "src": "film/film-bridal-portrait-los-angeles-dfb33d5039.jpg",
+     "w": 1500,
+     "h": 1879,
+     "c": "#a2a2a2",
+     "alt": "A bride seen past her own shoulder in an arched mirror, in black and white"
+    }
+   ],
+   [
+    {
+     "src": "film/film-bridal-portrait-los-angeles-4ac51c8279.jpg",
+     "w": 1500,
+     "h": 1879,
+     "c": "#c6c0b7",
+     "alt": "A bride in a lace gown and pearl earrings looking out of a tall window"
+    },
+    {
+     "src": "film/film-bridal-portrait-los-angeles-cf1d8be6eb.jpg",
+     "w": 1500,
+     "h": 1879,
+     "c": "#cbc9be",
+     "alt": "A bride in sheer sleeves standing by a window, one arm raised"
+    },
+    {
+     "src": "film/film-bridal-portrait-los-angeles-5e8352f334.jpg",
+     "w": 1500,
+     "h": 1879,
+     "c": "#c3c2b6",
+     "alt": "A bride in sheer white sleeves holding out her skirt by a window"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "garden",
+  "name": "Editorial",
+  "rows": [
+   [
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-1af256f68e.jpg",
+     "w": 1500,
+     "h": 1857,
+     "c": "#868065",
+     "alt": "A woman in a long terracotta dress, arms out, holding sheer white fabric in a garden, on Kodak Portra 400 film",
+     "own": true,
+     "pick": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-e272b2ffef.jpg",
+     "w": 1500,
+     "h": 1734,
+     "c": "#9d967b",
+     "alt": "A woman with curly hair half hidden behind sheer white fabric, on Kodak Portra 400 film",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-5e4b6a4c9a.jpg",
+     "w": 1600,
+     "h": 1355,
+     "c": "#6a6042",
+     "alt": "A woman sitting cross-legged under a thatched roof among palms, on Kodak Portra 400 film",
+     "own": true
+    }
+   ],
+   [
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-d0fecdfb67.jpg",
+     "w": 1500,
+     "h": 1793,
+     "c": "#6c624e",
+     "alt": "A woman in black with her palms pressed together under a thatched roof, on Kodak Portra 400 film",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-fb2829448e.jpg",
+     "w": 1500,
+     "h": 1734,
+     "c": "#7c6d58",
+     "alt": "A woman in a red swimsuit among palm leaves in purple light, on Kodak Portra 400 film",
+     "own": true
+    },
+    {
+     "src": "film/medium-format-film-editorial-los-angeles-63c28c0677.jpg",
+     "w": 1500,
+     "h": 1734,
+     "c": "#7b7a57",
+     "alt": "A woman in a red swimsuit looking over her shoulder through leaves, on Kodak Portra 400 film",
+     "own": true,
+     "wide": true
+    }
+   ]
+  ]
+ }
+]
