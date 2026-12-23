@@ -28,15 +28,25 @@ const prints: Print[] = [
 const LAST = 7.2;
 const END = LAST - 1;
 /** The camera steps right to let the cover model pass, then settles back between the prints. */
-const path: [number, number][] = [
+const between: [number, number][] = [
   [0, 0],
   [0.62, 0.46],
   [1.5, 0.02],
   [END, 0],
 ];
 
+/** A phone is too narrow to pass between them, so there the camera turns to face each print, one after the other. */
+const facing: [number, number][] = [
+  [0, 0],
+  ...prints.flatMap((p): [number, number][] => [
+    [p.z - 1.1, p.x * 0.68],
+    [p.z - 0.55, p.x * 0.68],
+  ]),
+  [END, 0],
+];
+
 const ease = (t: number) => t * t * (3 - 2 * t);
-function sideways(cam: number) {
+function sideways(cam: number, path: [number, number][]) {
   for (let i = 1; i < path.length; i++) {
     const [z0, x0] = path[i - 1];
     const [z1, x1] = path[i];
@@ -60,6 +70,7 @@ export default function Walk() {
       node,
       z: Number(node.style.getPropertyValue('--z')),
     }));
+    const narrow = window.matchMedia('(max-aspect-ratio: 4 / 5)');
     const hover = window.matchMedia('(hover: hover)').matches;
     let frame = 0;
     let cam = -1;
@@ -77,7 +88,7 @@ export default function Walk() {
       look = look.map((v, i) => v + (lookAt[i] - v) * 0.08);
       if (Math.abs(want - cam) < 0.0005) cam = want;
       stage.style.setProperty('--cam', cam.toFixed(4));
-      stage.style.setProperty('--side', (sideways(cam) + look[0] * 0.05).toFixed(4));
+      stage.style.setProperty('--side', (sideways(cam, narrow.matches ? facing : between) + look[0] * 0.05).toFixed(4));
       stage.style.setProperty('--up', (look[1] * 0.025).toFixed(4));
       for (const { node, z } of things) {
         const d = z - cam;

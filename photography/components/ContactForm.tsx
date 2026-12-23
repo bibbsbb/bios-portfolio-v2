@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import DateInput from '@/components/DateInput';
+import Finish, { type Sent } from '@/components/Finish';
 import { EMAIL } from '@/lib/site';
 import { SHOOT_TYPES } from '@/lib/shoots';
 
@@ -12,6 +13,7 @@ export type BookingPhoto = { url: string; w: number; h: number; alt: string };
 /** The Bookings page: a photo that follows the kind of shoot you pick, and the form beside it. */
 export default function ContactForm({ photos, children }: { photos: Record<string, BookingPhoto>; children: React.ReactNode }) {
   const [state, setState] = useState<State>('idle');
+  const [sent, setSent] = useState<Sent | null>(null);
   const [undecided, setUndecided] = useState(false);
   // Only photos someone has asked for are loaded. The old one stays until the new one is ready.
   const [asked, setAsked] = useState([SHOOT_TYPES[0]]);
@@ -34,8 +36,10 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
     }
   }, []);
   useEffect(() => {
-    if (state === 'sent') done.current?.focus();
-  }, [state]);
+    if (!sent) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    done.current?.focus({ preventScroll: true });
+  }, [sent]);
 
   const pick = (type: string) => setAsked((was) => [...was.filter((t) => t !== type), type]);
 
@@ -49,6 +53,7 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, undecided, elapsed: Math.round(performance.now() - started.current) }),
       });
+      if (res.ok) setSent({ type: String(data.type), date: String(data.date ?? ''), name: String(data.name) });
       setState(res.ok ? 'sent' : res.status === 422 ? 'invalid' : 'failed');
     } catch {
       setState('failed');
@@ -56,7 +61,7 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
   }
 
   return (
-    <div className="contact">
+    <div className="contact" data-sent={!!sent || undefined}>
       <div className="contact-photo">
         {SHOOT_TYPES.filter((t) => asked.includes(t)).map((t) => {
           const { url, w, h, alt } = photos[t];
@@ -77,11 +82,10 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
         })}
       </div>
       <div className="contact-side">
-        {children}
-        {state === 'sent' ? (
-          <div className="form-done" ref={done} tabIndex={-1}>
-            <h2>Message sent</h2>
-            <p className="big">I’ll reply to the email address you gave.</p>
+        {!sent && children}
+        {sent ? (
+          <div className="finish" ref={done} tabIndex={-1}>
+            <Finish sent={sent} />
           </div>
         ) : (
           <form className="form" onSubmit={send}>

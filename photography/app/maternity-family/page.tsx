@@ -32,7 +32,7 @@ const questions: Question[] = [
       ],
     ],
   },
-  { q: 'What should we wear?', a: 'Solid colors that go together, and shoes the kids can run in. Busy patterns pull the eye away from faces.' },
+  { q: 'What should we wear?', a: ['Solid colors that go together, and shoes the kids can run in. The family guide and maternity guide have more.', [['family guide', '/guides/what-to-wear-for-family-photos/'], ['maternity guide', '/guides/maternity-photo-guide/']]] },
   { q: 'What time of day is best?', a: 'Outdoors, about an hour and a half before sunset, when the light is soft and warm.' },
   { q: 'What if the weather is bad?', a: 'We move the session to a better day.' },
 ];
@@ -45,7 +45,7 @@ export default function Families() {
   return (
     <Deck>
       <section className="slide slide-split" aria-label="Families">
-        <Shot id="set-1" n={0} lead first at="50% 88%" alt="An expecting couple sitting close in warm window light, both laughing" />
+        <Shot id="set-1" n={0} lead first at="60% 88%" alt="An expecting couple sitting close in warm window light, both laughing" />
         <Shot id="set-1" n={1} first at="50% 10%" alt="The same couple standing by a curtain, a kiss on the forehead" />
         <Opening title="Families" ask="Book a session" href={BOOK} where="Los Angeles and the South Bay" />
       </section>

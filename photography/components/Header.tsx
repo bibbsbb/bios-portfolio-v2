@@ -7,6 +7,14 @@ import Kern from '@/components/Kern';
 import Mark from '@/components/Mark';
 import { nav } from '@/lib/site';
 
+/** What a phone shows when Menu is pressed. */
+const menu: { href: string; label: string; small?: boolean }[] = [
+  ...nav,
+  { href: '/contact/', label: 'Bookings' },
+  { href: '/guides/', label: 'Guides', small: true },
+  { href: '/clients/', label: 'Client galleries', small: true },
+];
+
 /**
  * Steps out of the way on the way down and comes back on the way up. During the
  * home page opening it stays put. On full-screen slides it also takes the color that reads on the photo.
@@ -70,17 +78,18 @@ export default function Header() {
         {open ? 'Close' : 'Menu'}
       </button>
       <nav className="menu" id="menu" aria-label="Menu" inert={!open}>
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} aria-current={here(n.href)} onClick={close}>
-            <Kern>{n.label}</Kern>
+        {menu.map(({ href, label, small }, i) => (
+          <Link
+            key={href}
+            className={small ? 'menu-small' : undefined}
+            href={href}
+            aria-current={here(href)}
+            onClick={close}
+            style={{ '--n': i } as React.CSSProperties}
+          >
+            {small ? label : <Kern>{label}</Kern>}
           </Link>
         ))}
-        <Link href="/contact/" onClick={close}>
-          Bookings
-        </Link>
-        <Link className="menu-small" href="/clients/" onClick={close}>
-          Client galleries
-        </Link>
       </nav>
     </header>
   );

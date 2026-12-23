@@ -20,7 +20,6 @@ export const nav = [
 ];
 
 export const social = [
-  { href: 'https://www.instagram.com/flashbibbs/', label: 'Instagram' },
   { href: 'https://www.facebook.com/bibbsphoto', label: 'Facebook' },
   { href: 'https://www.pinterest.com/brandonbibbins/', label: 'Pinterest' },
 ];

@@ -222,7 +222,7 @@ html[data-ink='invert'] .bar:not([data-open='true']) .bar-name path {
 }
 /* Over the opening the photos pass under a haze the color of the studio. */
 body:has(.walk) .bar:not([data-open='true']) {
-  background: linear-gradient(#dfdedc 50%, #dfdedc00);
+  background: linear-gradient(#dfdedc 72%, #dfdedc00);
 }
 html[data-walk='off'] body .bar:not([data-open='true']) {
   background: var(--page);
@@ -243,15 +243,31 @@ html[data-walk='cover'] .bar:not([data-open='true']) .bar-name:not(:focus-visibl
   color: var(--ink);
   font: 400 clamp(2.4rem, 12vw, 4rem) / 1.2 var(--display);
   letter-spacing: -0.02em;
-  opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s, visibility 0s 0.35s;
+  clip-path: inset(0 0 100%);
+  transition: clip-path 0.45s var(--slow), visibility 0s 0.45s;
   overflow: auto;
 }
 .bar[data-open='true'] .menu {
-  opacity: 1;
   visibility: visible;
-  transition-delay: 0s;
+  clip-path: inset(0);
+  transition: clip-path 0.6s var(--slow), visibility 0s;
+}
+/* The page comes down like a blind and each line rises into its place. */
+.menu a {
+  align-self: start;
+  clip-path: inset(0 0 100%);
+  transform: translateY(100%);
+  transition: transform 0s 0.45s, clip-path 0s 0.45s;
+}
+.bar[data-open='true'] .menu a {
+  clip-path: inset(-10% -10% -20%);
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.18s + var(--n, 0) * 0.045s);
+}
+.menu :not(.menu-small) + .menu-small {
+  margin-top: 20px;
 }
 .menu a[aria-current] {
   text-decoration: underline;
@@ -259,7 +275,7 @@ html[data-walk='cover'] .bar:not([data-open='true']) .bar-name:not(:focus-visibl
   text-underline-offset: 0.14em;
 }
 .menu .menu-small {
-  margin-top: 28px;
+  padding: 8px 0;
   font: 400 1rem/1.4 var(--text);
   letter-spacing: 0;
 }
@@ -734,6 +750,15 @@ html[data-intro] .stage {
   .print img {
     left: calc(50% + var(--x) * 34%);
     height: min(calc(var(--tall) * 78svh), calc(var(--tall) * 150vw));
+    transform: translate(-50%, -50%) perspective(150vh) rotateY(calc(var(--turn) * 0.4deg));
+  }
+  /* The last photo is straight ahead here, so the closing line waits until it has passed. */
+  .line {
+    opacity: clamp(0, (1.4 - var(--d)) * 4, 1);
+  }
+  /* The bride stands left of the middle of the picture. */
+  .veil img {
+    object-position: 38% 50%;
   }
 }
 /* Without motion the opening is simply the cover. */
@@ -1265,6 +1290,23 @@ html[data-intro] .stage {
   color: var(--quiet);
 }
 
+.story-body dl.rows {
+  gap: 0;
+  margin-top: 1.2em;
+}
+.story-body dl.rows div {
+  padding: 10px 0 11px;
+  border-bottom: 1px solid #c9c9c9;
+}
+.story-body dl.rows + img,
+.story-body ul + img,
+.story-body .light-finder + img {
+  margin-top: 2.4em;
+}
+.guides-list .venues {
+  padding-top: 0;
+}
+
 .more {
   padding: var(--air) var(--edge) 0;
 }
@@ -1528,20 +1570,240 @@ input[type='date']::-webkit-date-and-time-value {
 .form-send p:not(:empty) {
   margin-top: 14px;
 }
-.form-done {
-  margin-top: clamp(48px, 5vw, 84px);
-  /* Sending moves the page here; the bar must not cover the heading. */
-  scroll-margin-top: 130px;
+/* A booking is sent: the form side falls to black, the thank-you rises and the sun goes down. */
+.contact[data-sent] {
+  background: #000;
+  color: #fff;
 }
-.form-done h2 {
-  font-size: clamp(2.4rem, 4.6vw, 5rem);
-  line-height: 1.05;
+.contact[data-sent] .contact-photo::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 45%, #000 98%);
+  animation: finish-fade 1s both;
 }
-.form-done p {
-  margin-top: 0.8em;
+.contact[data-sent] .contact-side {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-left: 0;
 }
-.form-done:focus {
+.finish {
+  position: relative;
+  z-index: 3;
+}
+.finish:focus {
   outline: none;
+}
+.contact[data-sent] .contact-side,
+.chat-panel[data-sent] {
+  animation: finish-black 0.8s var(--slow) both;
+}
+@keyframes finish-black {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(-100vh 0 0 -100vw);
+  }
+}
+@keyframes finish-fade {
+  from {
+    opacity: 0;
+  }
+}
+.contact .finish-title {
+  margin: 0 0 0.32em;
+  font-size: clamp(3.4rem, 8.4vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: auto;
+}
+.contact .finish-title::after {
+  content: none;
+}
+/* Each line has room for the tails of its letters, and hides them until it rises. */
+.contact .finish-line,
+.finish-line {
+  display: block;
+  margin-bottom: -0.22em;
+  padding: 0 0.1em 0.24em 0.04em;
+  overflow: clip;
+  mix-blend-mode: normal;
+}
+.contact .finish-line > span,
+.finish-line > span {
+  display: block;
+  font-size: calc(var(--fit, 1) * 1em);
+  mix-blend-mode: normal;
+  animation: finish-rise 1s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.finish-line + .finish-line > span {
+  animation-delay: 0.7s;
+}
+@keyframes finish-rise {
+  from {
+    transform: translateY(125%);
+  }
+}
+.finish > :not(.finish-title) {
+  animation: finish-fade 0.7s 1.1s both;
+}
+.finish .light {
+  margin-top: clamp(32px, 5svh, 64px);
+}
+.finish-next {
+  margin-top: clamp(32px, 5svh, 64px);
+}
+.finish-next h2 {
+  color: #a8a8a8;
+  font: 400 1rem/1.62 var(--text);
+  letter-spacing: 0;
+}
+.finish-next li {
+  padding: 12px 0 13px;
+  border-bottom: 1px solid #4a4a4a;
+}
+.finish-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.finish .button {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+.finish .button:hover {
+  background: #000;
+  color: #fff;
+}
+.finish :focus-visible {
+  outline-color: #fff;
+}
+.chat-panel[data-sent] {
+  border-color: #fff;
+  background: #000;
+  color: #fff;
+}
+.chat-panel[data-sent] :focus-visible {
+  outline-color: #fff;
+}
+.chat-panel[data-sent] .finish-title {
+  margin-bottom: 0.4em;
+  font-size: 3.1rem;
+  line-height: 1;
+}
+.chat-panel[data-sent] .finish .button {
+  width: 100%;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* The sun going down on one day, against the clock. */
+.light svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.light path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.light-sea {
+  opacity: 0.4;
+}
+.light .light-path {
+  stroke-dasharray: 1;
+  animation: light-draw 2.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes light-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* It stops where the curve meets the water. */
+.light-sun {
+  fill: currentColor;
+  offset-path: path('M8 14Q375 74 750 215');
+  offset-rotate: 0deg;
+  offset-distance: 65.8%;
+  animation: light-sun 2.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes light-sun {
+  from {
+    offset-distance: 0%;
+  }
+}
+.finish .light :is(path, circle) {
+  animation-delay: 1.2s;
+}
+.light dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 10px;
+}
+.light dt {
+  opacity: 0.66;
+  font-size: 0.9375rem;
+}
+.light dd {
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.light figcaption {
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+.story-body .light dl {
+  gap: 0;
+}
+.story-body .light dl div {
+  display: block;
+}
+/* Already grey here. */
+.story-body .light dt {
+  opacity: 1;
+}
+.chat .light dt {
+  color: inherit;
+  font-size: 0.875rem;
+}
+.chat .light dl > div {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.chat .light dd {
+  font-size: 1rem;
+}
+.story-body > .light-finder {
+  width: min(38rem, 100% - 2 * var(--edge));
+  margin: 2.2em auto 2.6em;
+}
+.light-finder label {
+  display: grid;
+  max-width: 17rem;
+  margin-bottom: 1.8em;
+  color: var(--quiet);
+}
+.light-finder input {
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid #767676;
+  border-radius: 0;
+  background: none;
+  color: #000;
+  font-size: 1.1875rem;
 }
 
 /* Booking tab and chat */
@@ -1956,6 +2218,20 @@ main:has(.deck[data-live]) + .foot {
     margin: -0.82em 0 0.3em -0.05em;
     font-size: 23.6vw;
   }
+  .contact[data-sent] .contact-photo {
+    height: 48svh;
+  }
+  .contact[data-sent] .contact-photo::after {
+    background: linear-gradient(transparent, #000 90%);
+  }
+  .contact[data-sent] .contact-side {
+    min-height: 0;
+    padding: 0 var(--edge) 72px;
+  }
+  .contact .finish-title {
+    margin: -0.72em 0 0.3em -0.04em;
+    font-size: 18vw;
+  }
 }
 
 /* Phones */
@@ -1973,12 +2249,6 @@ main:has(.deck[data-live]) + .foot {
   .spread-a {
     gap: 56px;
     padding-right: 0;
-  }
-  .spread-a a:first-child {
-    margin-right: var(--edge);
-  }
-  .spread-a a:last-child {
-    margin-left: 34vw;
   }
   .spread-c {
     grid-template-columns: 1fr 1fr;
@@ -2293,6 +2563,8 @@ main:has(.deck[data-live]) + .foot {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }

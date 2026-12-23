@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto';
+import { longDate } from '@/lib/dates';
+import { confirmationEmail } from '@/lib/email-design';
+import { firstName } from '@/lib/names';
+import { AFTER } from '@/lib/shoots';
 import { EMAIL, SITE } from '@/lib/site';
+import { lightOn } from '@/lib/sun';
 
 // Sends form messages to Brandon through Resend. Needs RESEND_API_KEY and CONTACT_TO in the
 // Vercel project. Until the domain is verified in Resend, mail goes out from Resend's shared
@@ -10,7 +15,7 @@ const FROM = process.env.CONTACT_FROM || SHARED;
 
 export type SendResult = 'sent' | 'not_configured' | 'failed';
 
-async function send(mail: { to: string; subject: string; text: string; replyTo: string; onceKey?: string }): Promise<SendResult> {
+async function send(mail: { to: string; subject: string; text: string; html: string; replyTo: string; onceKey?: string }): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return 'not_configured';
 
@@ -22,7 +27,7 @@ async function send(mail: { to: string; subject: string; text: string; replyTo: 
         'Content-Type': 'application/json',
         ...(mail.onceKey && { 'Idempotency-Key': mail.onceKey }),
       },
-      body: JSON.stringify({ from: FROM, to: [mail.to], reply_to: mail.replyTo, subject: mail.subject, text: mail.text }),
+      body: JSON.stringify({ from: FROM, to: [mail.to], reply_to: mail.replyTo, subject: mail.subject, text: mail.text, html: mail.html }),
     });
     // 409 means this key was already used in the last 24 hours, so the email went out before.
     if (res.ok || (mail.onceKey && res.status === 409)) return 'sent';
@@ -33,7 +38,7 @@ async function send(mail: { to: string; subject: string; text: string; replyTo: 
   return 'failed';
 }
 
-export async function sendToBrandon(mail: { subject: string; text: string; replyTo: string }): Promise<SendResult> {
+export async function sendToBrandon(mail: { subject: string; text: string; html: string; replyTo: string }): Promise<SendResult> {
   const to = process.env.CONTACT_TO;
   return to ? send({ ...mail, to }) : 'not_configured';
 }
@@ -46,22 +51,25 @@ function sameInbox(email: string) {
   return `${host === 'gmail.com' ? name.replaceAll('.', '') : name}@${host}`;
 }
 
-// The automatic note a client gets. Anyone can type any address into the form, so it never
-// repeats what was typed, apart from a first name made only of letters.
-export async function confirmToClient(client: { name: string; email: string }): Promise<SendResult> {
+// The automatic note a client gets. Anyone can type any address into the form, so it never repeats what was
+// typed, apart from a first name made only of letters and a date that is a real day.
+export async function confirmToClient(client: { name: string; email: string; type: string; day: string }): Promise<SendResult> {
   if (FROM === SHARED) return 'not_configured';
   // One confirmation per address a day, so the form cannot be used to flood someone else's inbox.
   const onceKey = `confirm-${createHash('sha256').update(sameInbox(client.email)).digest('hex')}`;
-  const first = client.name.split(/\s+/)[0];
-  // Couples and titles get a plain "Hi," so nobody is left out or called "The".
-  const unsure = /[&+]|\sand\s/i.test(client.name) || /^(the|mr|mrs|ms|miss|mx|dr)$/i.test(first);
-  const hello = !unsure && /^[\p{L}\p{M}'’-]{2,20}$/u.test(first) ? `Hi ${first[0].toUpperCase()}${first.slice(1)},` : 'Hi,';
+  const first = firstName(client.name);
+  const after = AFTER[client.type] ?? AFTER['Something else'];
+  const guides = after.also ? [after.guide, after.also] : [after.guide];
+  const date = longDate(client.day);
+  const light = date && after.light ? lightOn(client.day) : null;
+  const sun = light ? `The light in Los Angeles on ${date}: soft from ${light.start}, golden from ${light.golden}, sunset at ${light.sunset}. ${after.light}\n\n` : '';
   return send({
     to: client.email,
     onceKey,
     replyTo: EMAIL,
     subject: 'Your message to Brandon Bibbins Photography',
-    text: `${hello}\n\nThank you for writing. This is an automatic note to let you know your message arrived. I will read it and write back to you personally.\n\nIf you think of anything to add, just reply to this email.\n\nBrandon Bibbins\n${SITE}\n\nIf you did not write to me, you can ignore this email.`,
+    text: `${first ? `Hi ${first},` : 'Hi,'}\n\nThank you for writing. This is an automatic note to let you know your message arrived. I will read it and write back to you personally.\n\n${sun}While you wait:\n${after.todo.map((t) => `- ${t}`).join('\n')}\n\n${guides.map((g) => `${g.label}: ${SITE}${g.href}`).join('\n')}\n\nIf you think of anything to add, just reply to this email.\n\nBrandon Bibbins\n${SITE}\n\nIf you did not write to me, you can ignore this email.`,
+    html: confirmationEmail({ first, key: after.key, date, light, note: after.light, todo: after.todo, guides }),
   });
 }
 

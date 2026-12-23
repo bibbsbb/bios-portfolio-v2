@@ -25,8 +25,11 @@ npm run build
   `/maternity-family/photos/`.
 - The booking tab in the corner says `BOOKING` in `lib/site.ts`. Change the year there. The panel is `components/Chat.tsx` and sends through the same form as Bookings.
 - Place pages (Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes) are in `lib/places.ts`. Each must say things that are only true of that place. Do not copy one and swap the town. Venue, permit and opening-hours facts were checked in December 2026, so check them again each year.
+- Guides: `lib/guides.ts`. Permit and airspace facts link to the official pages; check them each year. Sunset times are worked out in `lib/sun.ts`.
+- What people see and get after booking, by kind of shoot: `lib/shoots.ts`. The screen is `components/Finish.tsx`.
+- How the emails look: `lib/email-design.ts`, with pictures in `public/email`. `scripts/reply-email.mjs` writes the letterhead the inquiry assistant uses for reply drafts.
 - Business facts for search engines are in `lib/schema.ts`. Keep them the same as the words on the pages.
-- Links to `/contact/#wedding`, `#engagement` or `#family` open the form with that shoot picked.
+- Links to `/contact/#wedding`, `#engagement`, `#family`, `#portrait`, `#fashion` or `#aerial` open the form with that shoot picked.
 - The BB icon and name in the bar: `components/Mark.tsx`. Fonts: `app/layout.tsx` (Bodoni Moda and
   Hanken Grotesk). Everything else you see: `app/site.css`.
 - The picture shown when a link is shared: `public/og.jpg` (1200 x 630).

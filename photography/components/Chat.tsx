@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import DateInput from '@/components/DateInput';
+import Finish from '@/components/Finish';
 import { longDate } from '@/lib/dates';
 import { BOOKING, EMAIL } from '@/lib/site';
 import { SHOOT_TYPES } from '@/lib/shoots';
@@ -36,6 +37,7 @@ export default function Chat() {
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
   const [gone, setGone] = useState(false);
+  const [name, setName] = useState('');
   const [said, setSaid] = useState<Said>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'failed'>('idle');
   const tab = useRef<HTMLButtonElement>(null);
@@ -44,7 +46,7 @@ export default function Chat() {
   const step = steps.find((s) => said[s] === undefined) ?? 'who';
   const here = path.startsWith('/contact');
 
-  // The footer and the button under a place page already ask for bookings, so the tab steps aside.
+  // The footer, the wedding photo on the home page and the button under a place page already ask for bookings, so the tab steps aside.
   useEffect(() => {
     const seen = new Set<Element>();
     const mark = (entries: IntersectionObserverEntry[]) => {
@@ -55,8 +57,7 @@ export default function Chat() {
     const foot = document.querySelector('.foot');
     if (foot) watch.observe(foot);
     const near = new IntersectionObserver(mark);
-    const button = document.querySelector('.story-body .button');
-    if (button) near.observe(button);
+    for (const button of document.querySelectorAll('.story-body .button, .veil-ask')) near.observe(button);
     return () => {
       watch.disconnect();
       near.disconnect();
@@ -69,7 +70,7 @@ export default function Chat() {
     if (!open || !el) return;
     (el.querySelector<HTMLElement>('[data-first]') ?? el).focus({ preventScroll: true });
     const log = el.querySelector('.chat-log');
-    log?.scrollTo({ top: log.scrollHeight });
+    log?.scrollTo({ top: state === 'sent' ? 0 : log.scrollHeight });
   }, [open, step, state]);
 
   if (here || gone) return null;
@@ -114,7 +115,7 @@ export default function Chat() {
           elapsed: Math.round(performance.now() - started.current),
         }),
       });
-      if (res.ok) setSaid({ ...said, who: data.email });
+      if (res.ok) setName(data.name);
       setState(res.ok ? 'sent' : res.status === 422 ? 'invalid' : 'failed');
     } catch {
       setState('failed');
@@ -138,17 +139,23 @@ export default function Chat() {
         role="dialog"
         aria-label={BOOKING}
         tabIndex={-1}
+        data-sent={state === 'sent' || undefined}
         hidden={!open}
         onKeyDown={(e) => e.key === 'Escape' && hide()}
       >
         <div className="chat-top">
-          <h2>{BOOKING}</h2>
+          {state === 'sent' ? <span /> : <h2>{BOOKING}</h2>}
           <button className="chat-x" type="button" aria-label="Close" onClick={hide}>
             <X />
           </button>
         </div>
         <div className="chat-log" aria-live="polite">
-          <dl>
+          {state === 'sent' && (
+            <div className="finish" data-first tabIndex={-1}>
+              <Finish small sent={{ type: said.type ?? '', date: said.date ?? '', name }} />
+            </div>
+          )}
+          <dl hidden={state === 'sent'}>
             {steps.map(
               (s) =>
                 said[s] !== undefined && (
@@ -160,13 +167,8 @@ export default function Chat() {
             )}
           </dl>
           {state !== 'sent' && <p className="chat-ask">{ASK[step]}</p>}
-          {state === 'sent' && <p className="chat-ask">Got it, thank you. I’ll reply by email.</p>}
         </div>
-        {state === 'sent' ? (
-          <button data-first className="button" type="button" onClick={hide}>
-            Close
-          </button>
-        ) : step === 'type' ? (
+        {state === 'sent' ? null : step === 'type' ? (
           <div className="chat-pick">
             {SHOOT_TYPES.map((t) => (
               <button key={t} type="button" onClick={() => say(t)}>
@@ -218,7 +220,7 @@ export default function Chat() {
             </div>
           </form>
         )}
-        {step === 'type' && <p className="chat-note">This is not a live chat. I reply by email.</p>}
+        {state !== 'sent' && step === 'type' && <p className="chat-note">This is not a live chat. I reply by email.</p>}
       </div>
     </aside>
   );

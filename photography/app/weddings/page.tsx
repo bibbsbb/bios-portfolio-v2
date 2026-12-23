@@ -92,7 +92,7 @@ export default function Weddings() {
       </section>
 
       <section className="slide slide-window" aria-label="The two of you">
-        <Scene slug="millwick-wedding-venue" n={59} at="50% 60%" alt="A bride and groom walking away hand in hand up a wide concrete ramp, in black and white" />
+        <Scene slug="millwick-wedding-venue" n={59} at="53.5% 60%" alt="A bride and groom walking away hand in hand up a wide concrete ramp, in black and white" />
       </section>
 
       <section className="slide slide-rise" aria-label="Portraits of the day">
@@ -106,7 +106,7 @@ export default function Weddings() {
       </section>
 
       <section className="slide slide-window" data-ink="light" aria-label="Your friends">
-        <Scene slug="the-adamson-house-wedding" n={25} at="50% 50%" alt="A bride and her bridesmaids in bright dresses walking beside a pool under a tiled roof" />
+        <Scene slug="the-adamson-house-wedding" n={25} at="48.5% 50%" alt="A bride and her bridesmaids in bright dresses walking beside a pool under a tiled roof" />
       </section>
 
       <section className="slide slide-split" aria-label="By the ocean">
@@ -115,7 +115,7 @@ export default function Weddings() {
       </section>
 
       <section className="slide slide-window" data-ink="light" aria-label="After dark">
-        <Scene slug="millwick-wedding-venue" n={77} at="50% 60%" alt="A bride and groom kissing on two armchairs in front of a large lit mirror" />
+        <Scene slug="millwick-wedding-venue" n={77} at="55.5% 60%" alt="A bride and groom kissing on two armchairs in front of a large lit mirror" />
       </section>
 
       <section className="slide slide-sheet credits words" aria-label="Questions">
@@ -133,6 +133,9 @@ export default function Weddings() {
           </Link>
           <Link className="on" href={ALL}>
             All the wedding photos
+          </Link>
+          <Link className="on" href="/guides/wedding-day-photo-timeline/">
+            Plan your photo timeline
           </Link>
         </p>
       </section>

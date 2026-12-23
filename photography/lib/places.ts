@@ -4,7 +4,7 @@ import type { Photo } from '@/lib/site';
 /** Text with links laid over some of its words: ['Read the guide', [['guide', '/blog/…/']]] */
 export type Para = string | [string, [string, string][]];
 export type Question = { q: string; a: Para };
-type Part = { h?: string; p: Para[]; photo?: Photo; alt?: string };
+export type Part = { h?: string; p: Para[]; photo?: Photo; alt?: string };
 export type Place = {
   slug: string;
   name: string;
@@ -19,16 +19,16 @@ export type Place = {
   more: [string, string];
 };
 
-const story = (slug: string) => stories.find((s) => s.slug === slug)!;
-const from = (set: 'weddings' | 'families' | 'aerials' | 'portraits', id: string, n: number) =>
+export const story = (slug: string) => stories.find((s) => s.slug === slug)!;
+export const from = (set: 'weddings' | 'families' | 'aerials' | 'portraits', id: string, n: number) =>
   galleries[set].find((s) => s.id === id)!.photos[n];
 const wayfarers = photosOf(story('wayfarers-chapel-wedding'));
 
-const BEACH_WEDDINGS = 'https://beaches.lacounty.gov/la-county-beach-wedding-permits/';
-const BEACH_RULES = 'https://beaches.lacounty.gov/la-county-beach-rules/';
-const BEACH_PHOTOS = 'https://info.filmla.com/filming-requirements/filming-at-area-beaches';
-const EL_SEGUNDO_FILM = 'https://www.elsegundo.gov/government/departments/finance/business-services/film-permits';
-const GUIDE = '/blog/an-engagement-session-guide-for-couples-from-outfits-to-poses/';
+export const BEACH_WEDDINGS = 'https://beaches.lacounty.gov/la-county-beach-wedding-permits/';
+export const BEACH_RULES = 'https://beaches.lacounty.gov/la-county-beach-rules/';
+export const BEACH_PHOTOS = 'https://info.filmla.com/filming-requirements/filming-at-area-beaches';
+export const EL_SEGUNDO_FILM = 'https://www.elsegundo.gov/government/departments/finance/business-services/film-permits';
+export const GUIDE = '/blog/an-engagement-session-guide-for-couples-from-outfits-to-poses/';
 
 // Each page says only what is true of that place. Local facts were checked on the linked official
 // pages in December 2026. Do not copy a page and swap the town: search engines treat that as spam.

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Kern from '@/components/Kern';
 import PageHead from '@/components/PageHead';
 import { coverOf, guides, venueStories } from '@/lib/content';
+import { newGuides } from '@/lib/guides';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -40,6 +41,13 @@ export default function Stories() {
       <section className="guides">
         <h2>Guides</h2>
         <ul>
+          {newGuides.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guides/${g.slug}/`}>
+                <Kern>{g.name}</Kern>
+              </Link>
+            </li>
+          ))}
           {guides.map((g) => (
             <li key={g.slug}>
               <Link href={`/blog/${g.slug}/`}>
