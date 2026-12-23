@@ -20,9 +20,9 @@ const light = still('maternity-photographer-los-angeles-studio-window-light', 20
 const dark = still('maternity-studio-window-light-black-and-white', 2000, 1335, 'The same mother looking into the camera, one hand on her head, in black and white');
 
 export const metadata: Metadata = {
-  title: 'Los Angeles Maternity Photographer',
+  title: { absolute: 'South Bay & Los Angeles Maternity Photographer' },
   description:
-    'Maternity photos in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes: in a window-lit studio, at home or on the beach.',
+    'Maternity photographer in Manhattan Beach, El Segundo, Redondo Beach, Torrance and Los Angeles. In a window-lit studio, at home or on the beach.',
   alternates: { canonical: '/maternity/' },
   openGraph: share({ ...light, c: '' }, light.alt),
 };
@@ -49,6 +49,7 @@ const roll = [
 const questions: Question[] = [
   { q: 'When should I book?', a: ['Early, for a date between 28 and 34 weeks. With twins, plan sooner. The maternity guide has more.', [['maternity guide', GUIDE]]] },
   { q: 'Can my partner and kids be in the photos?', a: 'Yes. We can do some with everyone and some of you alone.' },
+  { q: 'Do we need a permit for the beach?', a: 'A paid shoot on the sand can need one, and it depends on the beach. Ask me early and we will sort it out before the date is set.' },
   { q: 'What if the baby comes early?', a: 'Look after yourselves first. We can move the date, or photograph the baby when you are ready.' },
 ];
 
@@ -137,16 +138,22 @@ export default function Maternity() {
         </section>
         <section>
           <h2>Where we shoot</h2>
+          <ul>
+            <li>In a studio, by the window.</li>
+            <li>At your home, in the rooms you already love.</li>
+            <li>On the beach, starting about an hour and a half before sunset.</li>
+          </ul>
           <Linked>
             {[
-              'In the studio, at your home or on the beach, around Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes.',
+              'I work in Manhattan Beach, El Segundo, Redondo Beach, Torrance, Palos Verdes and across Los Angeles. The South Bay guide has the best hour for every month.',
               [
-                ['Los Angeles', '/los-angeles-photographer/'],
-                ['El Segundo', '/el-segundo-photographer/'],
                 ['Manhattan Beach', '/manhattan-beach-photographer/'],
+                ['El Segundo', '/el-segundo-photographer/'],
                 ['Redondo Beach', '/redondo-beach-photographer/'],
                 ['Torrance', '/torrance-photographer/'],
                 ['Palos Verdes', '/palos-verdes-photographer/'],
+                ['Los Angeles', '/los-angeles-photographer/'],
+                ['South Bay guide', '/guides/south-bay-beach-photos/'],
               ],
             ]}
           </Linked>

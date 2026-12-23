@@ -55,7 +55,7 @@ export default async function PlacePage({ params }: Props) {
             <Image key={photo.src} src={photoUrl(photo)} alt={alt!} width={photo.w} height={photo.h} sizes="(max-width: 700px) 94vw, 640px" />
           ),
         ])}
-        {near.length > 0 && (
+        {near.length > 1 && (
           <>
             <h2>Where I’ve taken photos</h2>
             <dl className="rows">

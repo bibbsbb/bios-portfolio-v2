@@ -1,3 +1,4 @@
+import spots from '@/content/spots.json';
 import venues from '@/content/venues.json';
 import { coverOf, galleries, photosOf, stories } from '@/lib/content';
 import type { Photo } from '@/lib/site';
@@ -27,6 +28,7 @@ const wayfarers = photosOf(story('wayfarers-chapel-wedding'));
 
 export const BEACH_WEDDINGS = 'https://beaches.lacounty.gov/la-county-beach-wedding-permits/';
 export const BEACH_RULES = 'https://beaches.lacounty.gov/la-county-beach-rules/';
+const WILDERNESS = 'https://redondo.org/business_detail_T14_R120.php';
 export const BEACH_PHOTOS = 'https://info.filmla.com/filming-requirements/filming-at-area-beaches';
 export const EL_SEGUNDO_FILM = 'https://www.elsegundo.gov/government/departments/finance/business-services/film-permits';
 export const GUIDE = '/blog/an-engagement-session-guide-for-couples-from-outfits-to-poses/';
@@ -129,16 +131,76 @@ export const places: Place[] = [
   {
     slug: 'manhattan-beach-photographer',
     name: 'Manhattan Beach',
-    title: 'Manhattan Beach photographer',
-    line: 'Families, portraits, engagements, weddings and drone work by the pier',
+    title: 'Manhattan Beach wedding and family photographer',
+    line: 'Weddings, engagements, families, maternity and portraits by the pier',
     description:
-      'Manhattan Beach photographer for families, portraits, engagements, weddings and drone work around the pier, Bruce’s Beach and Sand Dune Park.',
+      'Manhattan Beach photographer for weddings, engagements, families, maternity and portraits. Where to shoot, when the light is best, and what needs a permit.',
     cover: from('aerials', 'view-1', 0),
     alt: 'The Manhattan Beach Pier and coastline from the air at golden hour',
     parts: [
       {
         p: [
-          'I photograph families, couples and brands in Manhattan Beach, on the ground and from the air. Whether you want a beach session, a family portrait or an engagement shoot, these are the places I know well.',
+          'I photograph families, couples and brands in Manhattan Beach, on the ground and from the air. Whether you want a beach session, a family portrait or an engagement shoot, these are the places I know well. I also meet clients here, by appointment.',
+        ],
+      },
+      {
+        h: 'Weddings',
+        p: [
+          [
+            'I have photographed weddings a short drive south, at the Redondo Beach Historic Library, the Neighborhood Church and La Venta Inn. All three are close to the ocean, so you can step outside for portraits before the sun goes down. The couple below married at the library.',
+            [
+              ['Redondo Beach Historic Library', '/wedding-venues/redondo-beach-historic-library/'],
+              ['the Neighborhood Church', '/wedding-venues/neighborhood-church-palos-verdes/'],
+              ['La Venta Inn', '/blog/la-venta-inn-wedding/'],
+            ],
+          ],
+          'In and around town, the Shade Hotel, Verandas Beach House and Ayres Hotel are all worth a look.',
+        ],
+        photo: venues['library-sunset'],
+        alt: 'A bride and groom in silhouette at sunset by the Redondo Beach pier',
+      },
+      {
+        h: 'Engagements',
+        p: [
+          [
+            'Start a few minutes’ walk north or south of the pier, so it sits small behind you. Up close it turns into a crowd. My page on the pier has more, and the South Bay guide gives the best hour for your date.',
+            [
+              ['page on the pier', '/photoshoot-locations/manhattan-beach-pier/'],
+              ['the South Bay guide', '/guides/south-bay-beach-photos/'],
+            ],
+          ],
+        ],
+        photo: from('aerials', 'view-3', 0),
+        alt: 'Surfers waiting for a wave off Manhattan Beach in orange sunset light, from the air',
+      },
+      {
+        h: 'Families and maternity',
+        p: [
+          [
+            'Families can use the beach, a park or their own yard. Small children do better a little way from the pier, where there is room to run. Bring a towel and a change of clothes. If you would rather have trees than sand, Wilderness Park in Redondo Beach is a short drive away. The photo below is from there.',
+            [
+              ['Families', '/maternity-family/'],
+              ['Wilderness Park in Redondo Beach', '/redondo-beach-photographer/'],
+            ],
+          ],
+          [
+            'Maternity photos work well here at the end of the day, when the light is low and warm. A long, light dress moves in the wind and photographs well from every side.',
+            [['Maternity photos', '/maternity/']],
+          ],
+        ],
+        photo: from('families', 'woods-2', 0),
+        alt: 'Parents swinging their baby between them on the grass at Wilderness Park in Redondo Beach',
+      },
+      {
+        h: 'Portraits and brands',
+        p: [
+          [
+            'For portraits and branding, the beach gives you a plain, bright background. For brick and hard shapes, El Segundo is next door.',
+            [
+              ['portraits and branding', '/portrait-branding/'],
+              ['El Segundo', '/el-segundo-photographer/'],
+            ],
+          ],
         ],
       },
       {
@@ -153,7 +215,7 @@ export const places: Place[] = [
       {
         h: 'The pier',
         p: [
-          'The red-roofed roundhouse and turquoise railing make the pier the most photographed spot in town. It is 928 feet long, the oldest concrete pier on the West Coast, and was restored in the 1990s. I often shoot drone photos and video here.',
+          'The red-roofed roundhouse and turquoise railing make the pier the most photographed spot in town. It is 928 feet long, the oldest concrete pier on the West Coast, and was restored in the 1990s. I often shoot drone photos and video here. Drones are not allowed on the county’s sand, so ask me early and I will find out what is possible.',
         ],
         photo: from('aerials', 'view-4', 0),
         alt: 'The Manhattan Beach Pier and its red-roofed roundhouse seen from straight above',
@@ -170,12 +232,6 @@ export const places: Place[] = [
           'I like to work out here. The dune is a hard climb, there are steps if you would rather, and the view of the city from the top is worth it.',
         ],
       },
-      {
-        h: 'Wedding venues',
-        p: [
-          'The Shade Hotel, Verandas Beach House and Ayres Hotel are all worth a look if you are getting married in Manhattan Beach.',
-        ],
-      },
     ],
     questions: [
       {
@@ -188,7 +244,7 @@ export const places: Place[] = [
       {
         q: 'Do we need a permit on the beach?',
         a: [
-          'For a wedding, yes: a Special Event Use Permit from Los Angeles County. You apply between 90 days and three weeks before the date. A paid photo shoot can need one from FilmLA and one from the city, so ask me early.',
+          'For a wedding, yes: a Special Event Use Permit from Los Angeles County. You apply between 90 days and three weeks before the date. A paid photo shoot on the sand needs one from FilmLA and one from the city. Ask me early and we will sort it out before the date is set.',
           [
             ['Special Event Use Permit', BEACH_WEDDINGS],
             ['FilmLA', BEACH_PHOTOS],
@@ -196,21 +252,21 @@ export const places: Place[] = [
         ],
       },
       {
-        q: 'Do you photograph families as well as weddings here?',
-        a: ['Yes. Family, maternity, engagement and wedding shoots, and portraits for people and brands.', [['Family', '/maternity-family/'], ['maternity', '/maternity/'], ['wedding', '/weddings/']]],
+        q: 'How do I book?',
+        a: ['Send the date, the place and what you have in mind through the booking page, and I will reply by email.', [['the booking page', '/contact/']]],
       },
     ],
-    more: ['wayfarers-chapel-wedding', 'the-odonnell-house-wedding-palm-springs'],
+    more: ['la-venta-inn-wedding', 'wayfarers-chapel-wedding'],
   },
   {
     slug: 'el-segundo-photographer',
     name: 'El Segundo',
-    title: 'El Segundo photographer',
-    line: 'Weddings, families and portraits between the airport and the beach',
+    title: 'El Segundo wedding and family photographer',
+    line: 'Weddings, families, maternity and portraits between the airport and the beach',
     description:
-      'El Segundo photographer for weddings, engagements, families, maternity and portraits. Where to shoot, and what the city and the county ask for on permits.',
-    cover: from('families', 'set-3', 0),
-    alt: 'An expecting mother in a long white dress standing in shallow water at golden hour',
+      'El Segundo photographer for weddings, families, maternity and portraits, with photos from a Smoky Hollow wedding and a shoot on the rocks at the beach.',
+    cover: venues['smoky-kitchen'],
+    alt: 'A bride and groom talking in the brick kitchen at Smoky Hollow Studios in El Segundo',
     parts: [
       {
         p: [
@@ -226,41 +282,78 @@ export const places: Place[] = [
         ],
       },
       {
-        h: 'Three settings in one small city',
+        h: 'A wedding in Smoky Hollow',
         p: [
+          'Smoky Hollow is the old industrial part of town: brick, block walls and big metal windows. I photographed a wedding at Smoky Hollow Studios, with the ceremony in front of a glass garage door and portraits in the kitchen. The bride got dressed beside a wide metal window, with her bridesmaids in green around her.',
           [
-            'The city’s own pitch to film crews is small-town charm, beaches and industrial settings. That is a useful list for photos too: quiet streets for a family, sand for a couple, and plain walls and hard shapes for a brand or an editorial portrait.',
-            [['The city’s own pitch', EL_SEGUNDO_FILM]],
+            'The studio is listed as closed now. For the same brick and daylight, look at Millwick and SmogShoppe in Los Angeles. I have photographed weddings at both, and I compared them for you.',
+            [
+              ['Millwick', '/blog/millwick-wedding-venue/'],
+              ['SmogShoppe', '/blog/smogshoppe-wedding/'],
+              ['compared them', '/blog/garden-and-warehouse-wedding-venues-los-angeles/'],
+            ],
           ],
         ],
-        photo: from('portraits', 'shoot-11', 0),
-        alt: 'A dancer mid-turn in front of a red brick wall, in window light',
+        photo: spots['smoky-hollow'],
+        alt: 'Bridesmaids in green helping a bride with her dress by a metal window at Smoky Hollow Studios',
       },
       {
-        h: 'A wedding in a brick warehouse',
+        h: 'The beach and the rocks',
         p: [
           [
-            'I photographed a wedding at Smoky Hollow Studios, with the ceremony in front of a glass garage door and portraits in the kitchen. The studio is listed as closed now. For the same feeling, see Millwick and SmogShoppe in Los Angeles.',
-            [['Millwick and SmogShoppe', '/blog/garden-and-warehouse-wedding-venues-los-angeles/']],
+            'I photographed an athlete here late in the day, on the rocks and running along the edge of the water. The rocks turn gold when the sun is low, and there are fewer people on the sand than at the beaches next door. My El Segundo photo spots page shows more of that shoot.',
+            [['El Segundo photo spots', '/photoshoot-locations/el-segundo-beach/']],
           ],
         ],
-        photo: venues['smoky-kitchen'],
-        alt: 'A bride and groom talking in a brick kitchen with open shelves and a big window',
+        photo: spots['el-segundo-run'],
+        alt: 'A woman in black running clothes sprinting along the water at El Segundo beach',
       },
       {
-        h: 'The beach',
+        photo: from('portraits', 'shoot-27', 0),
+        alt: 'An athlete leaping over the rocks at El Segundo beach against a clear blue sky',
         p: [
           [
-            'The sand here faces west, so the last hour and a half before sunset is the time to come. The county looks after the beach. A wedding on it needs a Special Event Use Permit, which you apply for between 90 days and three weeks before the date.',
-            [['Special Event Use Permit', BEACH_WEDDINGS]],
+            'The sand faces west, so the last hour and a half before sunset is the time to come. The South Bay guide gives the exact hour for your date.',
+            [['The South Bay guide', '/guides/south-bay-beach-photos/']],
           ],
         ],
-        photo: from('aerials', 'view-4', 1),
-        alt: 'An orange sunset over a dark, still ocean, from the air',
       },
       {
-        h: 'Streets and parks',
+        h: 'Families and maternity',
         p: [
+          [
+            'For family photos I would start with your own house and yard, a quiet street or the sand. Children relax in a place they already know. If you want tall trees, Wilderness Park is a short drive south in Redondo Beach. The family guide covers clothes and timing.',
+            [
+              ['family photos', '/maternity-family/'],
+              ['Wilderness Park', '/redondo-beach-photographer/'],
+              ['The family guide', '/guides/what-to-wear-for-family-photos/'],
+            ],
+          ],
+          ['For maternity photos, we can use the beach at the end of the day, your home, or a studio.', [['maternity photos', '/maternity/']]],
+        ],
+      },
+      {
+        h: 'Portraits and brands',
+        p: [
+          [
+            'The city’s own pitch to film crews is small-town charm, beaches and industrial settings. For a brand that means brick walls and open water in one day. The prep guide helps you plan it.',
+            [
+              ['The city’s own pitch', EL_SEGUNDO_FILM],
+              ['The prep guide', '/guides/portrait-and-branding-shoot-prep/'],
+            ],
+          ],
+        ],
+      },
+      {
+        h: 'Permits',
+        p: [
+          [
+            'The sand here is Dockweiler State Beach, and the county looks after it. A wedding on it needs a Special Event Use Permit, which you apply for between 90 days and three weeks before the date. Permits for paid photo shoots go through FilmLA.',
+            [
+              ['Special Event Use Permit', BEACH_WEDDINGS],
+              ['FilmLA', BEACH_PHOTOS],
+            ],
+          ],
           [
             'The city likes ten business days’ notice to hold a park for a shoot. If you want photos on a public street or in a park, ask me early, so there is time to find out what the city needs. Your own house and yard are simpler.',
             [['ten business days’ notice', EL_SEGUNDO_FILM]],
@@ -269,23 +362,17 @@ export const places: Place[] = [
       },
     ],
     questions: [
-      {
-        q: 'Do you photograph weddings in El Segundo?',
-        a: ['Yes, and Manhattan Beach is next door if you want the pier in your photos.', [['Manhattan Beach', '/manhattan-beach-photographer/']]],
-      },
-      {
-        q: 'Do we need a permit for photos on the beach?',
-        a: [
-          'A paid shoot on a county beach can need one. FilmLA handles those for Dockweiler, the long state beach along this stretch of coast.',
-          [['FilmLA', BEACH_PHOTOS]],
-        ],
-      },
+      { q: 'Are the planes a problem?', a: 'Not for photos. Planes from LAX go over all day, so plan for the noise if you want video with sound or vows outdoors.' },
       {
         q: 'Can you fly a drone here?',
-        a: 'Not from the sand. Los Angeles County does not allow drones on its beaches, and the airport is next door. Ask me about aerial photos farther down the coast.',
+        a: 'Not from the sand. Los Angeles County does not allow drones on its beaches, and the airport is next door. Ask me about aerial photos somewhere else.',
+      },
+      {
+        q: 'How do I book?',
+        a: ['Send the date, the place and what you have in mind through the booking page, and I will reply by email.', [['the booking page', '/contact/']]],
       },
     ],
-    more: ['millwick-wedding-venue', 'vasquez-rocks-engagement'],
+    more: ['millwick-wedding-venue', 'smogshoppe-wedding'],
   },
   {
     slug: 'redondo-beach-photographer',
@@ -336,7 +423,22 @@ export const places: Place[] = [
         alt: 'A groom spinning a bride at the edge of the ocean at sunset',
       },
       {
-        h: 'Families and couples',
+        h: 'Families at Wilderness Park',
+        p: [
+          [
+            'Hopkins Wilderness Park, at 1102 Camino Real, is 11 acres of trees, meadow and a pond in the middle of the city. I have photographed families here under the tall trees, with room for the kids to run.',
+            [
+              ['Hopkins Wilderness Park', WILDERNESS],
+              ['families here', '/maternity-family/'],
+            ],
+          ],
+          'Families get in free. The park is closed on Wednesdays, and from Labor Day to Memorial Day the gates close at 4:30 PM, so we plan the session around that and not around sunset. No dogs, I’m afraid. Ask me before you pick a date and I will check what the city needs for a paid shoot.',
+        ],
+        photo: from('families', 'woods-1', 0),
+        alt: 'A boy running ahead of his parents under tall trees at Wilderness Park in Redondo Beach',
+      },
+      {
+        h: 'Families and couples on the beach',
         p: [
           [
             'Come in the late afternoon, wear solid colors and expect to get your feet wet. If you want photos on the pier or the beach, ask me about permits early: FilmLA lists Redondo as a beach where a paid shoot can need one from both FilmLA and the city.',
@@ -350,7 +452,7 @@ export const places: Place[] = [
     questions: [
       {
         q: 'Where can you get married in Redondo Beach?',
-        a: 'The Historic Library in Veterans Park takes outdoor ceremonies and parties of up to 320 guests. You can also get married on the beach with a county permit.',
+        a: 'The Historic Library in Veterans Park takes outdoor ceremonies and parties of up to 345 guests. You can also get married on the beach with a county permit.',
       },
       {
         q: 'How long is an engagement session?',
