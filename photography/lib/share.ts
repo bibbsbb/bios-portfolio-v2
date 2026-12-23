@@ -9,6 +9,9 @@ const CROPS: Record<string, string> = {
   'los-angeles-portrait-photographer083': '/images/share/los-angeles-fashion-photographer-sunset-sky.jpg',
 };
 
+/** Share settings for a page whose picture is a ready-made crop in public/images/share. */
+export const shareCrop = (name: string, alt: string) => ({ ...OG, images: [{ url: `/images/share/${name}.jpg`, width: 1200, height: 630, alt }] });
+
 /** Share settings for a page with its own picture. The title and description come from the page. */
 export function share(p: Photo, alt: string) {
   const crop = Object.keys(CROPS).find((name) => p.src.includes(name));

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Data from '@/components/Data';
 import { Press, Quotes } from '@/components/Words';
 import { crumbs, PERSON } from '@/lib/schema';
+import { shareCrop } from '@/lib/share';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description:
     'Brandon Bibbins grew up in the South Bay and photographs weddings, families, fashion, portraits and commercial work in Los Angeles, on film and digital.',
   alternates: { canonical: '/about/' },
+  openGraph: shareCrop('brandon-bibbins-photographer-beach-camera', 'Brandon crouched on the beach, looking through a camera'),
 };
 
 export default function About() {

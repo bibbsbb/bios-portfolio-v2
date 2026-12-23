@@ -13,7 +13,7 @@ import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { located } from '@/lib/geo';
 import { crumbs, PERSON } from '@/lib/schema';
-import { share } from '@/lib/share';
+import { share, shareCrop } from '@/lib/share';
 import { pageTitle, photoUrl, SITE } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -57,7 +57,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageTitle(story.title),
     description: brief(story.description),
     alternates: { canonical: `/blog/${slug}/` },
-    ...(cover && { openGraph: { ...share(cover, cover.alt ?? story.title), type: 'article' } }),
+    // The one post without photos borrows a portrait.
+    openGraph: { ...(cover ? share(cover, cover.alt ?? story.title) : shareCrop('los-angeles-portrait-photographer-painter-studio', 'A painter in a dark scarf standing in his studio')), type: 'article' },
   };
 }
 

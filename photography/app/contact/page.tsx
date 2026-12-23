@@ -3,12 +3,14 @@ import ContactForm, { type BookingPhoto } from '@/components/ContactForm';
 import { work } from '@/lib/commercial';
 import { galleries, photosOf } from '@/lib/content';
 import { story } from '@/lib/places';
+import { shareCrop } from '@/lib/share';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Book a Los Angeles Photographer',
   description: 'Ask about dates and prices for weddings, families, portraits, fashion, events, products or aerial work in Los Angeles and the South Bay. Now booking 2027.',
   alternates: { canonical: '/contact/' },
+  openGraph: shareCrop('book-los-angeles-wedding-photographer-bride-veil', 'A bride in a veil, in profile against a bright window, in black and white'),
 };
 
 const from = (set: keyof typeof galleries, id: string, n: number, alt: string): BookingPhoto => {

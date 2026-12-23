@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHead from '@/components/PageHead';
+import { shareCrop } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: 'Client galleries',
   description: 'View, download and print the photos from your shoot with Brandon Bibbins.',
   alternates: { canonical: '/clients/' },
+  openGraph: shareCrop('los-angeles-wedding-photo-gallery-veil', 'A bride under a veil lifted wide by the wind, in black and white'),
 };
 
 export default function Clients() {
