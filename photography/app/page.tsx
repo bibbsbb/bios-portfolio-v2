@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import Intro from '@/components/Intro';
 import Kern from '@/components/Kern';
 import Venues from '@/components/Venues';
 import Walk from '@/components/Walk';
@@ -35,6 +36,7 @@ export default function Home() {
 
   return (
     <>
+      <Intro />
       <Walk />
 
       <section className="veil">

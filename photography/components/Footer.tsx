@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { Letters } from '@/components/Mark';
 import { places } from '@/lib/places';
-import { EMAIL, social } from '@/lib/site';
+import { social } from '@/lib/site';
 
 export default function Footer() {
   return (
     <footer className="foot">
       <Letters />
       <div className="foot-in">
-        <a className="foot-mail" href={`mailto:${EMAIL}`}>
-          {EMAIL}
-        </a>
+        <Link className="foot-name" href="/" aria-label="Brandon Bibbins, home">
+          <span>BRANDON</span> <span>BIBBINS</span>
+        </Link>
         <div className="foot-links">
           <nav aria-label="Places">
             {places.map((p) => (

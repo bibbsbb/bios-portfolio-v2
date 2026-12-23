@@ -4,6 +4,7 @@ import Chat from '@/components/Chat';
 import Data from '@/components/Data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { INTRO_SCRIPT } from '@/lib/intro';
 import { site } from '@/lib/schema';
 import { SITE } from '@/lib/site';
 import './site.css';
@@ -24,8 +25,10 @@ export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    // The script below marks this element before React starts.
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <noscript>
           <style>{`.walk{height:100svh!important}.print,.line{visibility:hidden}.chat{display:none}body:has(.deck) .bar{background:#fff!important}`}</style>
         </noscript>
