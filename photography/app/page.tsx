@@ -31,7 +31,7 @@ export default function Home() {
 
   const others = [
     { href: '/maternity-family/', name: 'Families', photo: galleries.families[0].photos[0], alt: 'An expecting couple sitting close in warm window light, both laughing' },
-    { href: '/aerials/', name: 'Aerials', photo: galleries.aerials[0].photos[0], alt: 'The Manhattan Beach Pier and coastline from the air at sunset' },
+    { href: '/aerials/', name: 'Aerials', photo: galleries.aerials.find((s) => s.id === 'view-4')!.photos[0], alt: 'Manhattan Beach Pier from straight above, waves breaking on both sides' },
   ];
 
   return (
@@ -54,17 +54,17 @@ export default function Home() {
 
       <section className="spreads" aria-label="Editorial">
         <div className="spread spread-a">
-          <Plate id="shoot-24" n={1} alt="A woman on tiptoe in white jeans against a studio backdrop, in black and white" sizes="58vw" />
-          <Plate id="shoot-60" n={0} alt="An artist on a stool in a paint studio, the floor covered in splashes of color" sizes="30vw" />
+          <Plate id="shoot-22" n={0} alt="A woman with curly hair in a rust red swimsuit, sitting on rocks among palm leaves" sizes="58vw" />
+          <Plate id="shoot-5" n={2} alt="An artist on a stool in a paint studio, the floor covered in splashes of color" sizes="30vw" />
         </div>
         <div className="spread spread-b">
-          <Plate id="shoot-7" n={0} alt="A man in an open patchwork vest, seated against a yellow backdrop" sizes="50vw" />
+          <Plate id="shoot-7" n={2} alt="A man in a patterned vest shouting at the camera against a yellow wall" sizes="50vw" />
           <Plate id="shoot-38" n={0} alt="A woman in a black turtleneck, chin on her hand, against a yellow backdrop" sizes="50vw" />
         </div>
         <div className="spread spread-c">
-          <Plate id="shoot-2" n={0} alt="A white-haired woman in profile in a leopard jacquard blazer, on white" sizes="33vw" />
-          <Plate id="shoot-2" n={2} alt="The same woman facing the camera, one hand on her hip" sizes="33vw" />
+          <Plate id="shoot-21" n={1} alt="A basketball player in the air taking a jump shot, in black and white" sizes="33vw" />
           <Plate id="shoot-26" n={1} alt="A dancer balancing on her hands on a stack of black boxes, on white" sizes="33vw" />
+          <Plate id="shoot-27" n={0} alt="An athlete leaping over beach rocks against a clear sky" sizes="33vw" />
         </div>
         <Link className="on" href="/portrait-branding/">
           All the editorial work

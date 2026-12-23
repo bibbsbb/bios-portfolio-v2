@@ -64,7 +64,7 @@ export const places: Place[] = [
             [['Karen and Jason’s wedding', '/blog/millwick-wedding-venue/']],
           ],
         ],
-        photo: coverOf(story('millwick-wedding-venue')),
+        photo: photosOf(story('millwick-wedding-venue'))[59],
         alt: 'A bride and groom walking up a wide concrete ramp downtown, in black and white',
       },
       {

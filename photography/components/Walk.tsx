@@ -7,12 +7,12 @@ import { at } from '@/lib/studio';
 
 /** Weddings and editorial take turns. */
 const prints: Print[] = [
+  { href: '/weddings/photos/#set-30', src: 'places/shoots/millwick-wedding-los-angeles-c677322df9.jpg', w: 1500, h: 2250, alt: 'A groom in a long pale green silk robe in front of tropical plants' },
+  { href: '/portrait-branding/#shoot-64', src: 'places/shoots/editorial-fashion-los-angeles-e9b0646ce9.jpg', w: 1500, h: 2250, alt: 'A woman in a red dress lying among red roses, red velvet curtains behind her' },
   { href: '/weddings/photos/#set-27', src: 'elementfield/111157622/los-angeles-wedding-photographer-82-ff54fce9.jpg', w: 1200, h: 1679, alt: 'A bride in a lace dress and veil, head bowed, against a bright window, in black and white' },
   { href: '/portrait-branding/#shoot-8', src: 'elementfield/90671422/los-angeles-portrait-photographer023-f9533d0f.jpg', w: 1200, h: 1600, alt: 'A woman striding across a rooftop in a striped silk two-piece under a deep blue sky' },
+  { href: '/weddings/photos/#set-28', src: 'elementfield/111157622/los-angeles-wedding-photographer-85-50d32656.jpg', w: 1200, h: 1800, alt: 'A groom carrying his bride along the shore at sunset' },
   { href: '/portrait-branding/#shoot-19', src: 'elementfield/90671422/los-angeles-portrait-photographer058-40a5f689.jpg', w: 1200, h: 1500, alt: 'A woman with a shaved head and hoop earrings, chin on her hand, in black and white' },
-  { href: '/weddings/photos/#set-1', src: 'elementfield/111157622/los-angeles-wedding-photographer-03-5fc5d749.jpg', w: 1200, h: 1800, alt: 'A bride and groom holding hands in front of a wall of pink bougainvillea' },
-  { href: '/portrait-branding/#shoot-9', src: 'elementfield/90671422/los-angeles-portrait-photographer028-20daf4f0.jpg', w: 1200, h: 1500, alt: 'A woman in an oversized grey blazer, her hair falling over her face, in black and white' },
-  { href: '/weddings/photos/#set-3', src: 'elementfield/111157622/los-angeles-wedding-photographer-13-3251d477.jpg', w: 1200, h: 1500, alt: 'A groom lifting his bride for a kiss in a garden above the hills at sunset' },
 ].map((p) => ({ ...p, src: photoUrl(p) }));
 
 /** The camera steps right to let the cover model pass, then settles back between the prints. */

@@ -1144,14 +1144,13 @@ html[data-intro='on'] .stage {
 .spread-b {
   grid-template-columns: 1fr 1fr;
 }
-.spread-b img {
+.spread-b img,
+.spread-c img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
 .spread-c {
-  grid-template-columns: 1fr 1fr 1.15fr;
-  align-items: end;
-  padding: 0 var(--edge);
+  grid-template-columns: repeat(3, 1fr);
 }
 .spreads > .on,
 .sitters > .on {
@@ -1250,7 +1249,7 @@ html[data-intro='on'] .stage {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 62% 50%;
+  object-position: 50% 22%;
 }
 .pair h2 {
   margin-top: 0.22em;
@@ -2797,7 +2796,6 @@ input[type='date']::-webkit-date-and-time-value {
   }
   .spread-c {
     grid-template-columns: 1fr 1fr;
-    padding: 0;
   }
   .spread-c a:last-child {
     grid-column: 1 / -1;

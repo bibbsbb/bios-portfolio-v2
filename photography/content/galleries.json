@@ -29,23 +29,86 @@
    ]
   },
   {
-   "id": "shoot-60",
-   "kind": "editorial",
-   "paper": "#2b5a8c",
+   "id": "shoot-3",
+   "kind": "portraits",
+   "paper": "#dbcabb",
    "photos": [
     {
-     "src": "places/shoots/artist-studio-portrait-los-angeles-dc86512edb.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#a89f94",
-     "alt": "A painter on a stool in his studio, the floor covered in bright paint"
+     "src": "elementfield/90671422/los-angeles-portrait-photographer008-b260a2e5.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d5cbbe",
+     "alt": "A man in workout clothes kneeling on a mat, smiling"
     },
     {
-     "src": "places/shoots/artist-studio-portrait-los-angeles-0e2598b055.jpg",
-     "w": 1600,
-     "h": 1372,
-     "c": "#6a6a6a",
-     "alt": "A painter in a dark scarf sitting in his studio, in black and white"
+     "src": "elementfield/90671422/los-angeles-portrait-photographer009-f7cae112.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#dbd3c5",
+     "alt": "A man in workout clothes with one foot on a weight bench"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer010-560fa702.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#dbcabb",
+     "alt": "A man sitting on an exercise mat, laughing, one hand on his head"
+    }
+   ]
+  },
+  {
+   "id": "shoot-16",
+   "kind": "portraits",
+   "paper": "#b98a78",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer047-9a2c34b3.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#978375",
+     "alt": "A woman smiling with her chin on her hands in a bright office"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer048-689bb640.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#baa48f",
+     "alt": "A woman in black with a white cape jacket, standing in a bright office"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer049-74e3bf68.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#b29988",
+     "alt": "A woman on a leather sofa in a bright office, one hand at her chin"
+    }
+   ]
+  },
+  {
+   "id": "shoot-10",
+   "kind": "portraits",
+   "paper": "#4d2b1a",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer029-811fb2e0.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#515049",
+     "alt": "A man in a navy shirt leaning on a loft window"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer030-73a83013.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#623a24",
+     "alt": "A man in a navy shirt sitting in front of a brick wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer031-c3943fc0.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#4d2b1a",
+     "alt": "A close portrait of a man in a navy shirt, his hand at his chin"
     }
    ]
   },
@@ -74,6 +137,34 @@
      "h": 1500,
      "c": "#141414",
      "alt": "A model bent forward in an oversized blazer, hair over her face, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-5",
+   "kind": "portraits",
+   "paper": "#eee9e0",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer014-08fc230a.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#ccc4b1",
+     "alt": "A man in a light blue blazer beside a white curved staircase"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer016-2d2f7e5b.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#eee9e0",
+     "alt": "A man in a navy suit jacket in front of open wooden stairs"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer015-df98fca8.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#d1c5b1",
+     "alt": "A painter sitting in his studio with one hand in his pocket, bright paint across the floor"
     }
    ]
   },
@@ -340,13 +431,6 @@
      "h": 1200,
      "c": "#849fa7",
      "alt": "An athlete with long braids sitting on beach rocks in late sun"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer082-17e80a99.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#849ca3",
-     "alt": "An athlete sitting on a rock with the ocean behind her"
     }
    ]
   },
@@ -663,13 +747,6 @@
      "h": 1600,
      "c": "#dbd4cb",
      "alt": "A man in a black T-shirt leaning on a balcony rail, the city behind him"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer052-5130e239.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#ddd7cd",
-     "alt": "A man in a black T-shirt smiling on a city balcony"
     }
    ]
   },
@@ -714,11 +791,11 @@
      "alt": "A woman with long blond hair in a bright patterned kimono against pale blue"
     },
     {
-     "src": "places/shoots/editorial-fashion-los-angeles-58f38abc99.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#7686a0",
-     "alt": "A woman laughing in a bright patterned kimono against pale blue"
+     "src": "elementfield/90671422/los-angeles-portrait-photographer102-cfef8a49.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f6c001",
+     "alt": "A woman in an open white shirt smiling, against yellow"
     },
     {
      "src": "places/shoots/editorial-fashion-los-angeles-4210969614.jpg",
@@ -796,13 +873,6 @@
      "h": 1875,
      "c": "#8a6a28",
      "alt": "A man in a black tank top sitting in golden light, chin on his hand"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-2374176a7e.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#5c5c5c",
-     "alt": "A man in a dark shirt leaning on a loft window, in black and white"
     }
    ]
   },
@@ -1045,34 +1115,6 @@
    ]
   },
   {
-   "id": "shoot-16",
-   "kind": "portraits",
-   "paper": "#b98a78",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer047-9a2c34b3.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#978375",
-     "alt": "A woman smiling with her chin on her hands in a bright office"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer048-689bb640.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#baa48f",
-     "alt": "A woman in black with a white cape jacket, standing in a bright office"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer049-74e3bf68.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#b29988",
-     "alt": "A woman on a leather sofa in a bright office, one hand at her chin"
-    }
-   ]
-  },
-  {
    "id": "shoot-4",
    "kind": "editorial",
    "paper": "#f8f7f5",
@@ -1157,34 +1199,6 @@
    ]
   },
   {
-   "id": "shoot-3",
-   "kind": "portraits",
-   "paper": "#dbcabb",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer008-b260a2e5.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#d5cbbe",
-     "alt": "A man in workout clothes kneeling on a mat, smiling"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer009-f7cae112.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#dbd3c5",
-     "alt": "A man in workout clothes with one foot on a weight bench"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer010-560fa702.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#dbcabb",
-     "alt": "A man sitting on an exercise mat, laughing, one hand on his head"
-    }
-   ]
-  },
-  {
    "id": "shoot-26",
    "kind": "editorial",
    "paper": "#fefefe",
@@ -1209,34 +1223,6 @@
      "h": 1600,
      "c": "#fefefe",
      "alt": "A dancer’s legs and pointed feet reaching up, in black and white"
-    }
-   ]
-  },
-  {
-   "id": "shoot-5",
-   "kind": "portraits",
-   "paper": "#eee9e0",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer014-08fc230a.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#ccc4b1",
-     "alt": "A man in a light blue blazer beside a white curved staircase"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer016-2d2f7e5b.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#eee9e0",
-     "alt": "A man in a navy suit jacket in front of open wooden stairs"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer015-df98fca8.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#d1c5b1",
-     "alt": "A painter sitting in his studio with one hand in his pocket, bright paint across the floor"
     }
    ]
   },
@@ -1342,13 +1328,6 @@
      "h": 1600,
      "c": "#fec72a",
      "alt": "A woman in a black turtleneck looking over her shoulder, against yellow"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer115-c31f48ae.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#fec115",
-     "alt": "A woman in a black turtleneck and gold earrings in front of a yellow wall"
     }
    ]
   },
@@ -1381,34 +1360,6 @@
    ]
   },
   {
-   "id": "shoot-34",
-   "kind": "branding",
-   "paper": "#f6c001",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer101-3d5808ba.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a0dfee",
-     "alt": "A woman laughing behind her hair in a patterned poncho, against blue"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer102-cfef8a49.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f6c001",
-     "alt": "A woman in an open white shirt smiling, against yellow"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer103-c1ad16e6.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a0dfee",
-     "alt": "A woman in a patterned poncho, both hands at her face, against blue"
-    }
-   ]
-  },
-  {
    "id": "shoot-6",
    "kind": "portraits",
    "paper": "#a7bdd0",
@@ -1433,34 +1384,6 @@
      "h": 1500,
      "c": "#d6d2c9",
      "alt": "A woman in denim overalls leaning back on a table, smiling"
-    }
-   ]
-  },
-  {
-   "id": "shoot-10",
-   "kind": "portraits",
-   "paper": "#4d2b1a",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer029-811fb2e0.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#515049",
-     "alt": "A man in a navy shirt leaning on a loft window"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer030-73a83013.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#623a24",
-     "alt": "A man in a navy shirt sitting in front of a brick wall"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer031-c3943fc0.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#4d2b1a",
-     "alt": "A close portrait of a man in a navy shirt, his hand at his chin"
     }
    ]
   },
