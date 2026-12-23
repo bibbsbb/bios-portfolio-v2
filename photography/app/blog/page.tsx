@@ -2,15 +2,17 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Kern from '@/components/Kern';
+import { More } from '@/components/MoreStories';
 import PageHead from '@/components/PageHead';
 import { coverOf, guides, venueStories } from '@/lib/content';
 import { newGuides } from '@/lib/guides';
+import { posts } from '@/lib/posts';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Wedding & Engagement Stories',
   description:
-    'Weddings and engagements in Malibu, Los Angeles, Palos Verdes, Palm Springs and Napa Valley, plus guides to pricing, outfits and posing.',
+    'Weddings and engagements in Malibu, Los Angeles, Palos Verdes, Long Beach, Palm Springs and Napa Valley, plus posts on venues, weather, film and pricing.',
   alternates: { canonical: '/blog/' },
 };
 
@@ -38,6 +40,7 @@ export default function Stories() {
           );
         })}
       </ul>
+      <More title="Venues, weather and film" of={posts.map((p) => ({ href: `/blog/${p.slug}/`, name: p.name, cover: p.cover }))} />
       <section className="guides">
         <h2>Guides</h2>
         <ul>

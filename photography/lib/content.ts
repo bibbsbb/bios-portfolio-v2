@@ -33,9 +33,12 @@ export const photosOf = (story: Story) => story.body.flatMap((b) => (b.t === 'ph
 /** The photo that stands for a story in lists and at the top of its page. */
 const covers: Record<string, number> = {
   'the-adamson-house-wedding': 28,
+  'la-venta-inn-wedding': 15,
   'millwick-wedding-venue': 59,
+  'smogshoppe-wedding': 24,
   'wayfarers-chapel-wedding': 64,
   'quail-ranch-wedding-simi-valley': 22,
+  'virginia-country-club-wedding': 29,
   'the-odonnell-house-wedding-palm-springs': 10,
   'meadowood-napa-valley-wedding': 8,
   'vasquez-rocks-engagement': 0,

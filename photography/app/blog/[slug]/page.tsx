@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import Article from '@/components/Article';
 import Data from '@/components/Data';
 import Kern from '@/components/Kern';
 import Linked from '@/components/Linked';
@@ -8,6 +9,8 @@ import MoreStories from '@/components/MoreStories';
 import Wall from '@/components/Wall';
 import type { Para } from '@/lib/places';
 import { coverOf, stories, venueStories, type Block } from '@/lib/content';
+import { articleMeta } from '@/lib/guides';
+import { posts } from '@/lib/posts';
 import { crumbs, PERSON } from '@/lib/schema';
 import { photoUrl, SITE } from '@/lib/site';
 
@@ -27,7 +30,7 @@ const notes: Record<string, Para> = {
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return stories.map((s) => ({ slug: s.slug }));
+  return [...posts, ...stories].map((s) => ({ slug: s.slug }));
 }
 
 /** Search results show about 155 characters, so keep the whole sentences that fit. */
@@ -43,6 +46,8 @@ function brief(text: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
+  if (post) return articleMeta(post, '/blog/');
   const story = stories.find((s) => s.slug === slug);
   if (!story) return {};
   const cover = coverOf(story);
@@ -62,6 +67,8 @@ function Item({ text }: { text: string }) {
 
 export default async function StoryPage({ params }: Props) {
   const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
+  if (post) return <Article page={post} list={['Stories', '/blog/', 'All the stories']} />;
   const story = stories.find((s) => s.slug === slug);
   if (!story) notFound();
   const cover = coverOf(story);

@@ -12,6 +12,7 @@ const menu: { href: string; label: string; small?: boolean }[] = [
   ...nav,
   { href: '/contact/', label: 'Bookings' },
   { href: '/guides/', label: 'Guides', small: true },
+  { href: '/photoshoot-locations/', label: 'Photoshoot locations', small: true },
   { href: '/clients/', label: 'Client galleries', small: true },
 ];
 

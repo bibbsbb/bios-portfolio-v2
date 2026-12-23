@@ -2,28 +2,30 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Kern from '@/components/Kern';
 import { coverOf, type Story } from '@/lib/content';
-import { photoUrl } from '@/lib/site';
+import { photoUrl, type Photo } from '@/lib/site';
 
-/** Two stories side by side, at the end of a story or a place. */
-export default function MoreStories({ of }: { of: Story[] }) {
+/** Two photos side by side, each a link, at the end of a page. */
+export function More({ title, of }: { title: string; of: { href: string; name: string; cover: Photo }[] }) {
   return (
-    <nav className="more" aria-label="More stories">
-      <h2>More stories</h2>
+    <nav className="more" aria-label={title}>
+      <h2>{title}</h2>
       <ul>
-        {of.map((s) => {
-          const c = coverOf(s)!;
-          return (
-            <li key={s.slug}>
-              <Link href={`/blog/${s.slug}/`}>
-                <Image src={photoUrl(c)} alt="" width={c.w} height={c.h} sizes="(max-width: 700px) 94vw, 46vw" />
-                <span>
-                  <Kern>{s.name!}</Kern>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
+        {of.map(({ href, name, cover: c }) => (
+          <li key={href}>
+            <Link href={href}>
+              <Image src={photoUrl(c)} alt="" width={c.w} height={c.h} sizes="(max-width: 700px) 94vw, 46vw" />
+              <span>
+                <Kern>{name}</Kern>
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );
+}
+
+/** Two stories, at the end of a story, a place or a guide. */
+export default function MoreStories({ of }: { of: Story[] }) {
+  return <More title="More stories" of={of.map((s) => ({ href: `/blog/${s.slug}/`, name: s.name!, cover: coverOf(s)! }))} />;
 }

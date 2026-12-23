@@ -25,6 +25,8 @@ npm run build
   `/maternity-family/photos/`.
 - The booking tab in the corner says `BOOKING` in `lib/site.ts`. Change the year there. The panel is `components/Chat.tsx` and sends through the same form as Bookings.
 - Place pages (Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes) are in `lib/places.ts`. Each must say things that are only true of that place. Do not copy one and swap the town. Venue, permit and opening-hours facts were checked in December 2026, so check them again each year.
+- Photoshoot locations: `lib/spots.ts`, with their photos in `content/spots.json`. Only places Brandon has photographed, with photos taken there. Check permits, fees and closures each year; Leo Carrillo was closed in December 2026.
+- Blog posts that are not a wedding or engagement: `lib/posts.ts`.
 - Guides: `lib/guides.ts`. Permit and airspace facts link to the official pages; check them each year. Sunset times are worked out in `lib/sun.ts`.
 - What people see and get after booking, by kind of shoot: `lib/shoots.ts`. The screen is `components/Finish.tsx`.
 - How the emails look: `lib/email-design.ts`, with pictures in `public/email`. `scripts/reply-email.mjs` writes the letterhead the inquiry assistant uses for reply drafts.
@@ -45,5 +47,5 @@ npm run build
 ## Photos
 
 Photos live in the Vercel Blob store `bibbins-photos`, copied from Pixieset in December 2026 with the
-same file paths. The address is `CDN` in `lib/site.ts` and the host is in `next.config.ts`. Client
+same file paths. Photos added since then are under `places/`. The address is `CDN` in `lib/site.ts` and the host is in `next.config.ts`. Client
 galleries are still on Pixieset (`app/clients/page.tsx`).

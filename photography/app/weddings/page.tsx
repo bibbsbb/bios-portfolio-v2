@@ -59,7 +59,8 @@ const Scene = ({ slug, n, ...look }: Look & { slug: string; n: number }) => (
 );
 
 export default function Weddings() {
-  const venues = venueStories.flatMap((s) => {
+  // Full weddings only, so the list fits on one screen.
+  const venues = venueStories.filter((s) => s.kind === 'wedding' && s.photoCount > 20).flatMap((s) => {
     const cover = coverOf(s);
     return cover && s.name && s.place ? [{ slug: s.slug, name: s.name, place: s.place, cover }] : [];
   });

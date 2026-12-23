@@ -1,0 +1,260 @@
+{
+  "malaga-plaza": {
+    "src": "places/spots/malaga-plaza-e50c720d.jpg",
+    "w": 1067,
+    "h": 1600,
+    "c": "#c5aa92"
+  },
+  "malaga-surf": {
+    "src": "places/spots/malaga-surf-d00961b6.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#eee7e5"
+  },
+  "malaga-stairs": {
+    "src": "places/spots/malaga-stairs-5a72eccd.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#c2c3bb"
+  },
+  "malaga-cliffs": {
+    "src": "places/spots/malaga-cliffs-0a271184.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#fceed6"
+  },
+  "malaga-stones": {
+    "src": "places/spots/malaga-stones-12567d58.jpg",
+    "w": 2000,
+    "h": 1333,
+    "c": "#dbc09d"
+  },
+  "malaga-stones-wide": {
+    "src": "places/spots/malaga-stones-wide-9a8f48d7.jpg",
+    "w": 2000,
+    "h": 1333,
+    "c": "#e3d4bb"
+  },
+  "malaga-green": {
+    "src": "places/spots/malaga-green-1b844793.jpg",
+    "w": 2000,
+    "h": 1333,
+    "c": "#cbc499"
+  },
+  "malaga-lift": {
+    "src": "places/spots/malaga-lift-6e428e16.jpg",
+    "w": 1333,
+    "h": 2000,
+    "c": "#a99878"
+  },
+  "rpv-abalone": {
+    "src": "places/spots/rpv-abalone-d909c3b2.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#a4947d"
+  },
+  "rpv-vicente": {
+    "src": "places/spots/rpv-vicente-3551939b.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#b69570"
+  },
+  "san-pedro-trail": {
+    "src": "places/spots/san-pedro-trail-8d371dc2.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#bdba88"
+  },
+  "redondo-library": {
+    "src": "places/spots/redondo-library-b804c517.jpg",
+    "w": 1067,
+    "h": 1600,
+    "c": "#bbb094"
+  },
+  "redondo-sunset": {
+    "src": "places/spots/redondo-sunset-577e9949.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#c8b293"
+  },
+  "redondo-harbor": {
+    "src": "places/spots/redondo-harbor-7565b041.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#b5b8b2"
+  },
+  "redondo-groom": {
+    "src": "places/spots/redondo-groom-d8c1d3ea.jpg",
+    "w": 1760,
+    "h": 2200,
+    "c": "#332d22"
+  },
+  "hermosa-air": {
+    "src": "places/spots/hermosa-air-1a06449f.jpg",
+    "w": 2048,
+    "h": 1150,
+    "c": "#179fb2"
+  },
+  "el-segundo-run": {
+    "src": "places/spots/el-segundo-run-72ef0b30.jpg",
+    "w": 2200,
+    "h": 1760,
+    "c": "#cebba5"
+  },
+  "el-segundo-rocks": {
+    "src": "places/spots/el-segundo-rocks-95c83408.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#798f96"
+  },
+  "el-segundo-seated": {
+    "src": "places/spots/el-segundo-seated-eecff5b6.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#494032"
+  },
+  "smoky-hollow": {
+    "src": "places/spots/smoky-hollow-b7abee16.jpg",
+    "w": 880,
+    "h": 1100,
+    "c": "#897e6e"
+  },
+  "dtla-seaton": {
+    "src": "places/spots/dtla-seaton-a86a7fc4.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#8b877b"
+  },
+  "dtla-biltmore": {
+    "src": "places/spots/dtla-biltmore-d2aa14e5.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#979993"
+  },
+  "dtla-bridge": {
+    "src": "places/spots/dtla-bridge-ce8c5ccf.jpg",
+    "w": 2200,
+    "h": 1760,
+    "c": "#baa485"
+  },
+  "dtla-crossing": {
+    "src": "places/spots/dtla-crossing-edbf8709.jpg",
+    "w": 1600,
+    "h": 1067,
+    "c": "#b2bab2"
+  },
+  "dtla-air": {
+    "src": "places/spots/dtla-air-01a50257.jpg",
+    "w": 2048,
+    "h": 1366,
+    "c": "#a99a77"
+  },
+  "pasadena-steps": {
+    "src": "places/spots/pasadena-steps-0a47d9b1.jpg",
+    "w": 1000,
+    "h": 668,
+    "c": "#cecbbb"
+  },
+  "creek-grass": {
+    "src": "places/spots/creek-grass-e007d5db.jpg",
+    "w": 1750,
+    "h": 1167,
+    "c": "#ead3a6"
+  },
+  "creek-lane": {
+    "src": "places/spots/creek-lane-deba87dd.jpg",
+    "w": 1750,
+    "h": 1167,
+    "c": "#d9ccad"
+  },
+  "creek-close": {
+    "src": "places/spots/creek-close-dea9f3ec.jpg",
+    "w": 1750,
+    "h": 1167,
+    "c": "#ddd6c2"
+  },
+  "vasquez-wind": {
+    "src": "places/spots/vasquez-wind-40552837.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#8d7f69"
+  },
+  "vasquez-film": {
+    "src": "places/spots/vasquez-film-51c26f4b.jpg",
+    "w": 1279,
+    "h": 1600,
+    "c": "#665b4a"
+  },
+  "forest-pines": {
+    "src": "places/spots/forest-pines-6c91f06c.jpg",
+    "w": 1500,
+    "h": 1000,
+    "c": "#8d8065"
+  },
+  "dunes-walk": {
+    "src": "places/spots/dunes-walk-e022361e.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#dbbc7e"
+  },
+  "dunes-close": {
+    "src": "places/spots/dunes-close-f0fb678d.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#e0cda3"
+  },
+  "los-verdes-dress": {
+    "src": "places/spots/los-verdes-dress-6fd9e632.jpg",
+    "w": 2200,
+    "h": 1467,
+    "c": "#b7a083"
+  },
+  "fig-house": {
+    "src": "places/spots/fig-house-84c169bf.jpg",
+    "w": 1067,
+    "h": 1600,
+    "c": "#5f8696"
+  },
+  "adamson-mariachi": {
+    "src": "places/spots/adamson-mariachi-35a93019.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#beb7a3"
+  },
+  "pasadena-bride": {
+    "src": "places/spots/pasadena-bride-b9fba4b1.jpg",
+    "w": 1248,
+    "h": 1561,
+    "c": "#ded0b7"
+  },
+  "pasadena-bridesmaids": {
+    "src": "places/spots/pasadena-bridesmaids-aad58b3d.jpg",
+    "w": 1248,
+    "h": 1561,
+    "c": "#e0cbba"
+  },
+  "leo-rocks-far": {
+    "src": "places/spots/leo-rocks-far-003a3789.jpg",
+    "w": 1247,
+    "h": 1870,
+    "c": "#8d8371"
+  },
+  "leo-path-front": {
+    "src": "places/spots/leo-path-front-47b2b389.jpg",
+    "w": 1248,
+    "h": 1872,
+    "c": "#edc499"
+  },
+  "creek-oak-wide": {
+    "src": "places/spots/creek-oak-wide-87efdf60.jpg",
+    "w": 1724,
+    "h": 1149,
+    "c": "#b0a778"
+  },
+  "malibu-tide": {
+    "src": "places/spots/malibu-tide-c5d71af9.jpg",
+    "w": 2200,
+    "h": 1468,
+    "c": "#e5cba9"
+  }
+}

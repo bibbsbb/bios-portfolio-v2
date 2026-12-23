@@ -10,6 +10,7 @@ import { stories } from '@/lib/content';
 import { places } from '@/lib/places';
 import { crumbs } from '@/lib/schema';
 import { photoUrl } from '@/lib/site';
+import { spotHref, spots } from '@/lib/spots';
 
 export const dynamicParams = false;
 
@@ -36,6 +37,7 @@ export default async function PlacePage({ params }: Props) {
   const page = places.find((p) => p.slug === place);
   if (!page) notFound();
   const { cover } = page;
+  const near = spots.filter((s) => s.city === page.slug);
 
   return (
     <article className="story">
@@ -52,6 +54,21 @@ export default async function PlacePage({ params }: Props) {
             <Image key={photo.src} src={photoUrl(photo)} alt={alt!} width={photo.w} height={photo.h} sizes="(max-width: 700px) 94vw, 640px" />
           ),
         ])}
+        {near.length > 0 && (
+          <>
+            <h2>Where I’ve taken photos</h2>
+            <dl className="rows">
+              {near.map((s) => (
+                <div key={s.slug}>
+                  <dt>
+                    <Link href={spotHref(s.slug)}>{s.name}</Link>
+                  </dt>
+                  <dd>{s.line}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
         <h2>Questions</h2>
         <Questions of={page.questions} />
         <p>

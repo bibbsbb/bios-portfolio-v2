@@ -1,6 +1,10 @@
 import { photosOf } from '@/lib/content';
+import type { Metadata } from 'next';
 import { BEACH_PHOTOS, BEACH_RULES, BEACH_WEDDINGS, EL_SEGUNDO_FILM, GUIDE, from, story, type Para, type Question } from '@/lib/places';
-import type { Photo } from '@/lib/site';
+import { photoUrl, type Photo } from '@/lib/site';
+import {
+  COUNTY_PARKS, DUNES, FOREST_FILM, MALIBU_CREEK, PASADENA_FILM, PVE_PERMITS, RPV_FILM, STATE_PAID, STATE_PARKS, spotPhoto,
+} from '@/lib/spots';
 import { lightOn } from '@/lib/sun';
 
 export type GuidePart = {
@@ -31,6 +35,13 @@ export type Guide = {
   gallery?: { label: string; href: string };
   ask: { label: string; href: string };
 };
+
+export const articleMeta = (page: Guide, base: string): Metadata => ({
+  title: page.name,
+  description: page.description,
+  alternates: { canonical: `${base}${page.slug}/` },
+  openGraph: { type: 'article', title: page.name, description: page.description, images: [photoUrl(page.cover)] },
+});
 
 const adamson = photosOf(story('the-adamson-house-wedding'));
 const millwick = photosOf(story('millwick-wedding-venue'));
@@ -452,7 +463,7 @@ export const newGuides: Guide[] = [
           ['El Segundo', 'FilmLA, for Dockweiler State Beach'],
           ['Manhattan Beach', 'FilmLA and the city'],
           ['Redondo Beach', 'FilmLA and the city'],
-          ['Torrance', 'Can need one. We check before you book the date'],
+          ['Torrance', 'FilmLA and the city'],
         ],
       },
       { h: 'Bring', list: ['A towel and a change of clothes.', 'A warm layer. It cools down fast after sunset.', 'Something to clip your hair back.', 'Bare feet, or shoes that can get wet.'] },
@@ -464,5 +475,241 @@ export const newGuides: Guide[] = [
     ],
     more: ['the-adamson-house-wedding', 'wayfarers-chapel-wedding'],
     ask: { label: 'Ask about your date', href: '/contact/' },
+  },
+  {
+    slug: 'beach-wedding-los-angeles',
+    name: 'Getting married on the beach',
+    line: 'Permits, tides and timing for a small beach wedding in Los Angeles County',
+    description:
+      'How to plan a beach wedding in Los Angeles County: the permit and when to apply, what the rules don’t allow, tides, wind, sound and the best time for photos.',
+    cover: from('weddings', 'set-28', 0),
+    at: '50% 30%',
+    alt: 'A couple in white holding each other on the beach at sunset',
+    published: '2026-12-22',
+    parts: [
+      { p: ['A beach wedding is simple once you accept what the beach won’t let you do. Keep the ceremony short, keep the party somewhere else, and choose the time for the light.'] },
+      {
+        h: 'Get the permit',
+        p: [
+          ['County beaches need a Special Event Use Permit for a wedding, even a small one. You can apply from 90 days before the date and no later than three weeks before. Applying doesn’t hold the date, so have a second one ready.', [['Special Event Use Permit', BEACH_WEDDINGS]]],
+          'The county’s paperwork also lists permit fees, a refundable deposit and a liability insurance certificate for $1 million. Ask the permit office which of these apply to your group. The number is (424) 526-7880.',
+        ],
+      },
+      {
+        h: 'What isn’t allowed',
+        p: [['The beach rules are short and strict. Tables and chairs are not on this list, but you need the permit for any set-up. If you want an exception, ask the permit office before you plan around it.', [['The beach rules', BEACH_RULES]]]],
+        list: ['Alcohol', 'Amplified music', 'Tents', 'Glass', 'Dogs and other animals'],
+        photo: from('weddings', 'set-28', 2),
+        alt: 'A groom spinning a bride at the edge of the ocean at sunset',
+      },
+      {
+        h: 'Pick the time',
+        p: ['Start the ceremony about an hour and a half before sunset. That leaves time for family photos, and the best light for the two of you.'],
+        light: true,
+      },
+      {
+        h: 'Plan around the beach',
+        rows: [
+          ['Tide', 'Look it up for your exact hour. High tide can take away half the sand'],
+          ['Wind', 'It usually builds in the afternoon. Tie down the veil, the arch and the paper'],
+          ['Sound', 'Waves are loud. Keep guests close and choose someone with a strong voice'],
+          ['Guests', 'Tell them to bring a layer and shoes they can take off'],
+          ['Parking', 'Permit fees don’t include it. Send people early on a warm weekend'],
+        ],
+      },
+      {
+        h: 'Or get married above the beach',
+        p: [
+          [
+            'If you want music, dinner and a glass of wine, look at a venue with an ocean view and walk down to the sand for portraits. I wrote about four of them.',
+            [['I wrote about four of them', '/blog/ocean-view-wedding-venues-palos-verdes/']],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      { q: 'Do we need a permit for ten people?', a: ['The county says every organized group needs one, and it lists weddings as an example.', [['The county says', BEACH_WEDDINGS]]] },
+      { q: 'Does the photographer need a separate permit?', a: ['Maybe. A paid shoot on a county beach goes through FilmLA. Ask about it when you apply for the wedding permit.', [['FilmLA', BEACH_PHOTOS]]] },
+      { q: 'Can we have a dog in the ceremony?', a: 'Not on a county beach. The rules don’t allow any animals on the sand.' },
+    ],
+    more: ['the-adamson-house-wedding', 'wayfarers-chapel-wedding'],
+    ask: { label: 'Ask about your date', href: '/contact/#wedding' },
+  },
+  {
+    slug: 'photo-permits-los-angeles',
+    name: 'Photo permits around Los Angeles',
+    line: 'Who to ask at beaches, parks, forests and city halls',
+    description:
+      'Do you need a permit for engagement, wedding or family photos in Los Angeles? What FilmLA, county parks, state parks, the national forest and local cities say.',
+    cover: spotPhoto('forest-pines'),
+    at: '50% 70%',
+    alt: 'A couple walking between tall, thin pines in Angeles National Forest, the sun behind the trees',
+    published: '2026-12-22',
+    parts: [
+      {
+        p: [
+          'There isn’t one rule. It depends on who runs the land and what the photos are for. Two places a mile apart can have opposite answers.',
+          'I checked these with each office’s own page in December 2026. Rules and fees change, so look again before your shoot.',
+        ],
+      },
+      {
+        h: 'The short version',
+        rows: [
+          ['City streets', 'Photos just for you usually don’t need one, FilmLA says'],
+          ['County beaches', 'A paid shoot goes through FilmLA, and some cities want their own permit too'],
+          ['County parks', 'Yes, if you hire a photographer'],
+          ['State parks', 'Yes, if you pay a photographer. Insurance too'],
+          ['National forest', 'No, for five people or fewer who follow the conditions'],
+          ['Private venues', 'Ask the venue. It is often part of your rental'],
+        ],
+      },
+      {
+        h: 'City of Los Angeles',
+        p: [['FilmLA handles permits for the city. It says that, with few exceptions, you don’t need one when the photos are strictly for personal use and cause little or no public impact. Wedding and family photos are on that list. Ads and brand shoots are not.', [['It says', FILMLA]]]],
+        photo: spotPhoto('dtla-crossing'),
+        alt: 'A couple hugging in a downtown crosswalk lined with palm trees',
+      },
+      {
+        h: 'County parks',
+        p: [['Los Angeles County is stricter. If a professional takes your wedding or special occasion photos in a county park, that photographer needs a permit through FilmLA. There is a yearly photo badge for photographers, but it doesn’t work at Vasquez Rocks, the Arboretum, the botanical gardens or Castaic Lake.', [['Los Angeles County is stricter', COUNTY_PARKS], ['Vasquez Rocks', '/photoshoot-locations/vasquez-rocks/']]]],
+      },
+      {
+        h: 'Beaches',
+        p: [['Manhattan Beach, Redondo Beach and Torrance need a permit from FilmLA and from the city. So do some Malibu beaches, including Zuma and Point Dume. The South Bay guide lists our local ones.', [['need a permit from FilmLA and from the city', BEACH_PHOTOS], ['The South Bay guide', '/guides/south-bay-beach-photos/']]]],
+      },
+      {
+        h: 'State parks',
+        p: [['Malibu Creek and Leo Carrillo are state parks. The state counts any photographer you pay as commercial, and it names engagement and wedding photos. That means a permit and proof of insurance. Call the park’s film coordinator and describe the shoot.', [['Malibu Creek', MALIBU_CREEK], ['The state counts', STATE_PAID], ['proof of insurance', STATE_PARKS]]]],
+        photo: spotPhoto('creek-grass'),
+        alt: 'A couple kissing in tall golden grass at Malibu Creek State Park',
+      },
+      {
+        h: 'National forest and desert',
+        p: [['In Angeles National Forest the number of people decides. Five or fewer need no permit if they meet the conditions, six to eight need a free authorization, and nine or more may need a full permit. At the Imperial Sand Dunes you need a vehicle permit from October to mid-April.', [['the number of people decides', FOREST_FILM], ['Imperial Sand Dunes', DUNES]]]],
+      },
+      {
+        h: 'Other cities',
+        p: [
+          [
+            'El Segundo, Palos Verdes Estates and Rancho Palos Verdes each have their own permits. Rancho Palos Verdes wants 30 days for a commercial shoot on city land. Pasadena doesn’t need one for personal photos at City Hall, but it asks photographers for a business license.',
+            [
+              ['El Segundo', EL_SEGUNDO_FILM],
+              ['Palos Verdes Estates', PVE_PERMITS],
+              ['Rancho Palos Verdes', RPV_FILM],
+              ['Pasadena', PASADENA_FILM],
+            ],
+          ],
+        ],
+      },
+      { h: 'What to tell them', list: ['The date, the time and how long.', 'How many people will be there.', 'What the photos are for.', 'What you are bringing: lights, stands, a drone, chairs.'] },
+    ],
+    questions: [
+      { q: 'What happens without a permit?', a: 'A ranger or officer can ask you to stop and leave, and there can be a fine. It isn’t worth the risk on the one evening you picked.' },
+      { q: 'Who pays for it?', a: 'The photographer usually applies, since the office wants to know who is working. Ask for the fee to be in your quote, so it isn’t a surprise.' },
+      { q: 'How early should we ask?', a: 'A month is safe for most places. Some answer in a few days, and some want 30.' },
+    ],
+    gallery: { label: 'See the photoshoot locations', href: '/photoshoot-locations/' },
+    ask: { label: 'Ask about a place', href: '/contact/' },
+  },
+  {
+    slug: 'how-to-plan-a-proposal',
+    name: 'How to plan a proposal',
+    line: 'Where to stand, what to say to the photographer and how to keep the secret',
+    description:
+      'How to plan a surprise proposal with a photographer in Los Angeles: choosing the spot, the signal, where to stand, timing for sunset and a backup plan.',
+    cover: spotPhoto('malaga-cliffs'),
+    at: '50% 85%',
+    alt: 'A couple standing close above the ocean at sunset, with cliffs behind them',
+    published: '2026-12-22',
+    parts: [
+      { p: ['A proposal lasts about a minute. The planning is there so that you don’t have to think during that minute.'] },
+      {
+        h: 'Choose a place that makes sense',
+        p: [['It should be somewhere you two would go anyway, or the surprise is over before you park. Look for open space, a view behind you and a spot where a photographer can stand without looking strange. The photoshoot locations page has places I know.', [['The photoshoot locations page', '/photoshoot-locations/']]]],
+      },
+      { h: 'Choose the time', p: ['About 40 minutes before sunset. You get warm light for the question and enough of it left for photos afterward.'], light: true },
+      {
+        h: 'Make the plan with your photographer',
+        list: [
+          'Send a map pin and a photo of the exact spot.',
+          'Send a photo of what you will wear that day.',
+          'Agree on which way you will face. Side on to the camera is best.',
+          'Pick a signal, like taking off your jacket.',
+          'Share your location by phone, and use a contact name that won’t give it away.',
+        ],
+        photo: spotPhoto('rpv-vicente'),
+        alt: 'A couple with their foreheads together at sunset',
+      },
+      { h: 'In the moment', list: ['Stop, turn and face each other before you kneel.', 'Kneel slowly and stay down. Nerves make everyone rush.', 'Hold the ring box low, so it doesn’t cover your face.', 'Then forget the camera.'] },
+      { h: 'Afterward', p: ['Take ten minutes alone before anyone calls family. Then use the light that is left for portraits. These can also be your engagement photos.'], photo: spotPhoto('malaga-lift'), alt: 'A man lifting his partner in the air on a stone beach at sunset' },
+      { h: 'If it goes wrong', p: ['Have a second place that is close and covered, for rain. If you are running late, send one word and keep walking. The photographer waits. If the spot is full of people, walk a little farther.'] },
+    ],
+    questions: [
+      { q: 'How early should we plan it?', a: 'Three or four weeks is comfortable. It can be done in less if the place doesn’t need a permit.' },
+      { q: 'What if my partner sees the photographer?', a: 'On a beach or a trail, a person with a camera looks normal. Keep some distance and they are part of the view.' },
+      { q: 'Can family be there?', a: 'Yes. Have them wait out of sight and walk in after the answer.' },
+    ],
+    more: ['angeles-forest-engagement', 'vasquez-rocks-engagement'],
+    ask: { label: 'Plan it with me', href: '/contact/#engagement' },
+  },
+  {
+    slug: 'how-to-choose-a-wedding-photographer',
+    name: 'How to choose a wedding photographer',
+    line: 'What to look at, what to ask and what to get in writing',
+    description:
+      'How to choose a wedding photographer: why to ask for a full wedding, ten questions to ask on the call, what the contract should say and warning signs.',
+    cover: adamson[28],
+    at: '50% 45%',
+    alt: 'A bride by a tiled fireplace at the Adamson House in Malibu, her long veil spread over the floor',
+    published: '2026-12-22',
+    parts: [
+      { p: ['You will spend more of the day beside your photographer than beside most of your guests. Look at the pictures first, then decide if you like the person.'] },
+      {
+        h: 'Ask for a whole wedding',
+        p: [
+          [
+            'Anyone can show ten good photos. Ask to see one full day, from getting ready to the last dance. Look at the dark reception, the family groups and the midday sun. Here are two of mine, at Millwick and at the Virginia Country Club.',
+            [
+              ['Millwick', '/blog/millwick-wedding-venue/'],
+              ['the Virginia Country Club', '/blog/virginia-country-club-wedding/'],
+            ],
+          ],
+        ],
+      },
+      {
+        h: 'Ten questions for the call',
+        list: [
+          'Are you free on our date, and will it be you?',
+          'How many hours are included, and what does an extra hour cost?',
+          'How do you work on the day? Do you direct people or stay back?',
+          'Have you worked in a dark room or in harsh sun like ours?',
+          'What happens if you are sick?',
+          'How do you back up the photos, that night and after?',
+          'How many photos do we get, and when?',
+          'Can we print them ourselves?',
+          'Do you have the insurance our venue asks for?',
+          'What do you need from us?',
+        ],
+      },
+      {
+        h: 'Get it in writing',
+        rows: [
+          ['The day', 'Date, places, start and end times'],
+          ['The money', 'Total, deposit, due dates, travel and extra hours'],
+          ['The photos', 'About how many, how they arrive and by when'],
+          ['Changes', 'What happens if you move the date, or if either side cancels'],
+          ['Use', 'Whether the photos can be shown online. Say so if you want them private'],
+        ],
+      },
+      { h: 'Warning signs', list: ['No full wedding to show you.', 'No contract, or pressure to pay today.', 'Every photo has the same light.', 'Slow or unclear answers before you have booked.'] },
+      { h: 'Then meet', p: ['A short call tells you a lot. You want someone who listens, asks about your families and makes you feel calm. That feeling shows in the photos.'] },
+    ],
+    questions: [
+      { q: 'How early should we book?', a: 'As soon as you have the date and the venue. Saturdays in the warm months go first.' },
+      { q: 'Do we need a second photographer?', a: 'It helps with a large guest list, or when you are both getting ready at the same time in different places.' },
+      { q: 'What does it cost?', a: ['It varies a lot. The cost post explains what goes into a price, and I send a quote for each wedding.', [['The cost post', '/blog/how-much-does-a-wedding-photographer-cost-2023/']]] },
+    ],
+    more: ['la-venta-inn-wedding', 'millwick-wedding-venue'],
+    ask: { label: 'Ask about your date', href: '/contact/#wedding' },
   },
 ];

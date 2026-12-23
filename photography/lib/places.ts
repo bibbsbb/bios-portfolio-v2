@@ -70,7 +70,7 @@ export const places: Place[] = [
         h: 'The mountains',
         p: [
           [
-            'Angeles National Forest gives you pine trees and long views, and it faces west, so it is made for sunset. Vasquez Rocks, in Agua Dulce, is all bare stone and hard light until the last hour, when it turns gold.',
+            'Angeles National Forest gives you pine trees and long views. The sun drops behind the ridges early, so we start two hours before sunset. Vasquez Rocks, in Agua Dulce, is all bare stone and hard light until the last hour, when it turns gold.',
             [
               ['Angeles National Forest', '/blog/angeles-forest-engagement/'],
               ['Vasquez Rocks', '/blog/vasquez-rocks-engagement/'],
@@ -281,7 +281,7 @@ export const places: Place[] = [
     title: 'Redondo Beach photographer',
     line: 'Weddings, engagements and families between the harbor and the Esplanade',
     description:
-      'Redondo Beach photographer for weddings, engagements and families. How to marry at the Historic Library or on the sand, and when the light is best.',
+      'Redondo Beach photographer for weddings, engagements and families. How to get married at the Historic Library or on the sand, and when the light is best.',
     cover: from('aerials', 'view-3', 0),
     alt: 'Surfers waiting for a wave in orange sunset light, from the air',
     parts: [
@@ -335,7 +335,7 @@ export const places: Place[] = [
     questions: [
       {
         q: 'Where can you get married in Redondo Beach?',
-        a: 'The Historic Library in Veterans Park takes outdoor ceremonies and parties of up to 320 guests. You can also marry on the beach with a county permit.',
+        a: 'The Historic Library in Veterans Park takes outdoor ceremonies and parties of up to 320 guests. You can also get married on the beach with a county permit.',
       },
       {
         q: 'How long is an engagement session?',
@@ -461,6 +461,18 @@ export const places: Place[] = [
         photo: wayfarers[39],
         alt: 'A bride and groom walking hand in hand on a sandy path by the beach',
       },
+      {
+        h: 'Where to get married instead',
+        p: [
+          [
+            'La Venta Inn has a lawn above the whole bay, and I have a full wedding from there. I also compared four venues with an ocean view.',
+            [
+              ['a full wedding from there', '/blog/la-venta-inn-wedding/'],
+              ['four venues with an ocean view', '/blog/ocean-view-wedding-venues-palos-verdes/'],
+            ],
+          ],
+        ],
+      },
     ],
     questions: [
       {
@@ -476,6 +488,6 @@ export const places: Place[] = [
         a: 'Medium format film, 35mm film and digital, whichever suits the picture.',
       },
     ],
-    more: ['meadowood-napa-valley-wedding', 'vasquez-rocks-engagement'],
+    more: ['la-venta-inn-wedding', 'wayfarers-chapel-wedding'],
   },
 ];
