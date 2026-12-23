@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHead from '@/components/PageHead';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function Clients() {
         Your photos are in your own online gallery. You can look through everything from your shoot, pick favorites,
         order prints and download the full-size files.
       </p>
+      <p>Can’t find your link? <Link href="/contact/">Write to me</Link>.</p>
       <p>
         <a className="button" href="https://bibbins.pixieset.com/">
           Open the galleries

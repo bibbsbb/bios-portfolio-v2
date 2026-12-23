@@ -1,7 +1,7 @@
 import { photosOf } from '@/lib/content';
 import type { Metadata } from 'next';
 import { BEACH_PHOTOS, BEACH_RULES, BEACH_WEDDINGS, EL_SEGUNDO_FILM, GUIDE, from, story, type Para, type Question } from '@/lib/places';
-import { photoUrl, type Photo } from '@/lib/site';
+import { OG, pageTitle, photoUrl, type Photo } from '@/lib/site';
 import {
   COUNTY_PARKS, DUNES, FOREST_FILM, MALIBU_CREEK, PASADENA_FILM, PVE_PERMITS, RPV_FILM, STATE_PAID, STATE_PARKS, spotPhoto,
 } from '@/lib/spots';
@@ -37,10 +37,10 @@ export type Guide = {
 };
 
 export const articleMeta = (page: Guide, base: string): Metadata => ({
-  title: page.name,
+  title: pageTitle(page.name),
   description: page.description,
   alternates: { canonical: `${base}${page.slug}/` },
-  openGraph: { type: 'article', title: page.name, description: page.description, images: [photoUrl(page.cover)] },
+  openGraph: { ...OG, type: 'article', title: page.name, description: page.description, images: [photoUrl(page.cover)] },
 });
 
 const adamson = photosOf(story('the-adamson-house-wedding'));
@@ -363,7 +363,7 @@ export const newGuides: Guide[] = [
             ],
           ],
         ],
-        photo: from('portraits', 'shoot-22', 0),
+        photo: from('portraits', 'shoot-67', 0),
         alt: 'A woman in a long coral dress, arms spread, in front of a garden waterfall',
       },
     ],

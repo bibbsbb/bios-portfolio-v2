@@ -12,7 +12,7 @@ import { coverOf, stories, venueStories, type Block } from '@/lib/content';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { crumbs, PERSON } from '@/lib/schema';
-import { photoUrl, SITE } from '@/lib/site';
+import { OG, pageTitle, photoUrl, SITE } from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -33,7 +33,7 @@ export function generateStaticParams() {
   return [...posts, ...stories].map((s) => ({ slug: s.slug }));
 }
 
-/** Search results show about 155 characters, so keep the whole sentences that fit. */
+/** Search results show about 155 characters, so keep the whole sentences that fit, unless that leaves very little. */
 function brief(text: string) {
   if (text.length <= 160) return text;
   let whole = '';
@@ -41,7 +41,7 @@ function brief(text: string) {
     if ((whole + sentence).length > 160) break;
     whole += sentence;
   }
-  return whole.trim() || `${text.slice(0, 150).replace(/\s+\S*$/, '')}…`;
+  return whole.length > 90 ? whole.trim() : `${text.slice(0, 150).replace(/\s+\S*$/, '')}…`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -52,10 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!story) return {};
   const cover = coverOf(story);
   return {
-    title: story.title,
+    title: pageTitle(story.title),
     description: brief(story.description),
     alternates: { canonical: `/blog/${slug}/` },
-    openGraph: { type: 'article', title: story.title, images: cover ? [photoUrl(cover)] : ['/og.jpg'] },
+    openGraph: { ...OG, type: 'article', title: story.title, description: brief(story.description), images: cover ? [photoUrl(cover)] : ['/og.jpg'] },
   };
 }
 

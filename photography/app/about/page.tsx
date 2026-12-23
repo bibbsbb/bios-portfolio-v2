@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Data from '@/components/Data';
 import { Press, Quotes } from '@/components/Words';
+import { crumbs, PERSON } from '@/lib/schema';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -49,6 +51,8 @@ export default function About() {
       </article>
       <Quotes />
       <Press />
+      <Data of={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' } }} />
+      <Data of={crumbs(['About', '/about/'])} />
     </>
   );
 }

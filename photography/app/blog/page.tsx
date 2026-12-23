@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import Data from '@/components/Data';
 import Kern from '@/components/Kern';
 import { More } from '@/components/MoreStories';
 import PageHead from '@/components/PageHead';
 import { coverOf, guides, venueStories } from '@/lib/content';
 import { newGuides } from '@/lib/guides';
 import { posts } from '@/lib/posts';
+import { crumbs } from '@/lib/schema';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -60,6 +62,7 @@ export default function Stories() {
           ))}
         </ul>
       </section>
+      <Data of={crumbs(['Stories', '/blog/'])} />
     </>
   );
 }

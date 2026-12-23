@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Article from '@/components/Article';
 import { articleMeta } from '@/lib/guides';
+import { pageTitle } from '@/lib/site';
 import { venueNamed, venues } from '@/lib/venues';
 
 export const dynamicParams = false;
@@ -19,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const venue = await find(props);
-  return venue ? { ...articleMeta(venue, '/wedding-venues/'), title: venue.title } : {};
+  return venue ? { ...articleMeta(venue, '/wedding-venues/'), title: pageTitle(venue.title) } : {};
 }
 
 export default async function VenuePage(props: Props) {

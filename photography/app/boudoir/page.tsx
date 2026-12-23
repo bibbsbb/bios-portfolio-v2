@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import Data from '@/components/Data';
 import Linked from '@/components/Linked';
 import Questions from '@/components/Questions';
 import Studio from '@/components/Studio';
 import type { Question } from '@/lib/places';
+import { crumbs, service } from '@/lib/schema';
+import { OG } from '@/lib/site';
 import { at } from '@/lib/studio';
 
 // These are mood images, not Brandon's photos or clients. Keep the line at the foot of the page, and keep faces out.
@@ -33,13 +36,13 @@ const Shot = ({ of: p, sizes, first }: { of: typeof ribbon; sizes: string; first
 
 const ask = '/contact/#boudoir';
 const description =
-  'Private boudoir and bridal boudoir photos in Los Angeles by Brandon Bibbins. No faces in boudoir photos on the website, and nothing posted without written permission.';
+  'Private boudoir and bridal boudoir photos in Los Angeles by Brandon Bibbins. No faces on the website, and nothing posted without written permission.';
 
 export const metadata: Metadata = {
-  title: 'Boudoir & Bridal Boudoir Photographer in Los Angeles',
+  title: { absolute: 'Boudoir & Bridal Boudoir Photographer in Los Angeles' },
   description,
   alternates: { canonical: '/boudoir/' },
-  openGraph: { title: 'Boudoir', description, images: [curtain.src] },
+  openGraph: { ...OG, title: 'Boudoir', description, images: [curtain.src] },
 };
 
 const questions: Question[] = [
@@ -143,6 +146,8 @@ export default function Boudoir() {
         </section>
       </div>
       <p className="mood-note">The images on this page are mood images, not client photos, to protect their privacy.</p>
+      <Data of={service('Boudoir photography', '/boudoir/')} />
+      <Data of={crumbs(['Boudoir', '/boudoir/'])} />
     </div>
   );
 }

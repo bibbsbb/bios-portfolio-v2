@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Article from '@/components/Article';
 import { articleMeta } from '@/lib/guides';
+import { pageTitle } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 
 export const dynamicParams = false;
@@ -19,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const spot = await find(props);
-  return spot ? { ...articleMeta(spot, '/photoshoot-locations/'), title: spot.title } : {};
+  return spot ? { ...articleMeta(spot, '/photoshoot-locations/'), title: pageTitle(spot.title) } : {};
 }
 
 export default async function SpotPage(props: Props) {

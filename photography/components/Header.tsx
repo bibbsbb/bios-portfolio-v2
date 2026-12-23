@@ -18,8 +18,8 @@ const menu: { href: string; label: string; small?: boolean }[] = [
 ];
 
 /**
- * Steps out of the way on the way down and comes back on the way up. During the
- * home page opening it stays put. On full-screen slides it also takes the color that reads on the photo.
+ * Steps out of the way on the way down and comes back on the way up. During an
+ * opening scene it stays put, and turns white where the scene is a dark photo.
  */
 export default function Header() {
   const path = usePathname();
@@ -35,8 +35,8 @@ export default function Header() {
       const y = window.scrollY;
       const el = bar.current;
       if (!el || (Math.abs(y - last) <= 6 && y >= 80)) return;
-      const { deck, walk } = document.documentElement.dataset;
-      el.dataset.away = String(!deck && (!walk || walk === 'off') && y > last && y > 160);
+      const { walk } = document.documentElement.dataset;
+      el.dataset.away = String((!walk || walk === 'off') && y > last && y > 160);
       last = y;
     };
     onScroll();

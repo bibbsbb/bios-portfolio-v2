@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site';
 import { alsoAt, AREAS, venueList } from '@/lib/venues';
 
 export const metadata: Metadata = {
-  title: 'Los Angeles Wedding Venues I Have Photographed',
+  title: { absolute: 'Los Angeles Wedding Venues I Have Photographed' },
   description:
     'Wedding venues in Los Angeles, Palos Verdes, Redondo Beach, Malibu, Pasadena and Orange County, photographed by Brandon Bibbins, with light and guest numbers.',
   alternates: { canonical: '/wedding-venues/' },

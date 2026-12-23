@@ -17,7 +17,7 @@ const onHash = (change: () => void) => {
   return () => window.removeEventListener('hashchange', change);
 };
 
-/** The title is the filter. The address keeps the choice (#portraits), or a single shoot (#shoot-12). */
+/** Editorial shows every shoot, in the order of galleries.json; the other titles filter it. The address keeps the choice (#portraits), or a single shoot (#shoot-12). */
 export default function Edit({ sets }: { sets: PhotoSet[] }) {
   const hash = useSyncExternalStore(
     onHash,
@@ -25,7 +25,7 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
     () => '',
   );
   const kind = sets.find((s) => s.id === hash)?.kind ?? KINDS.find(([k]) => k === hash)?.[0] ?? 'editorial';
-  const shown = useMemo(() => sets.filter((s) => s.kind === kind), [sets, kind]);
+  const shown = useMemo(() => (kind === 'editorial' ? sets : sets.filter((s) => s.kind === kind)), [sets, kind]);
   const label = KINDS.find(([k]) => k === kind)![1];
 
   useEffect(() => {
@@ -56,10 +56,13 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
           ))}
         </nav>
         <p className="head-text">
-          I’ve photographed Martha Stewart, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas
+          Fashion, portraits and branding, in the studio and around Los Angeles. I’ve photographed Martha Stewart, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas
           and Nikki Howard.
           <span>
             I also shoot <Link href="/boudoir/">boudoir and bridal boudoir</Link>, kept private.
+          </span>
+          <span>
+            Planning a shoot? Here is <Link href="/guides/how-to-brief-a-fashion-shoot/">how to brief it</Link>.
           </span>
         </p>
       </header>

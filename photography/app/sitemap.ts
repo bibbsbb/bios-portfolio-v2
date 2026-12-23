@@ -1,21 +1,38 @@
 import type { MetadataRoute } from 'next';
-import { stories } from '@/lib/content';
+import { coverOf, galleries, maternity, stories } from '@/lib/content';
 import { newGuides } from '@/lib/guides';
 import { places } from '@/lib/places';
 import { posts } from '@/lib/posts';
-import { SITE } from '@/lib/site';
+import { photoUrl, SITE, type Photo, type PhotoSet } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 import { venueHref, venues } from '@/lib/venues';
 
-const pages = ['', 'portrait-branding/', 'weddings/', 'weddings/photos/', 'boudoir/', 'maternity-family/', 'maternity-family/photos/', 'aerials/', 'about/', 'contact/', 'clients/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'maternity-family/', 'about/', 'contact/', 'clients/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+
+/** Gallery pages list their photos too, so image search can find them. */
+const sheets: [string, PhotoSet[]][] = [
+  ['portrait-branding/', galleries.portraits],
+  ['weddings/photos/', galleries.weddings],
+  ['maternity/photos/', maternity],
+  ['maternity-family/photos/', galleries.families],
+  ['aerials/', galleries.aerials],
+];
+
+const entry = (path: string, photos: Photo[] = [], published?: string) => ({
+  url: `${SITE}/${path}`,
+  ...(published && { lastModified: published }),
+  ...(photos.length && { images: photos.map(photoUrl) }),
+});
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...pages,
-    ...places.map((p) => `${p.slug}/`),
-    ...spots.map((s) => spotHref(s.slug).slice(1)),
-    ...venues.map((v) => venueHref(v.slug).slice(1)),
-    ...newGuides.map((g) => `guides/${g.slug}/`),
-    ...[...posts, ...stories].map((s) => `blog/${s.slug}/`),
-  ].map((p) => ({ url: `${SITE}/${p}` }));
+    ...pages.map((p) => entry(p)),
+    ...sheets.map(([path, sets]) => entry(path, sets.flatMap((s) => s.photos))),
+    ...places.map((p) => entry(`${p.slug}/`, [p.cover])),
+    ...spots.map((s) => entry(spotHref(s.slug).slice(1), [s.cover], s.published)),
+    ...venues.map((v) => entry(venueHref(v.slug).slice(1), [v.cover], v.published)),
+    ...newGuides.map((g) => entry(`guides/${g.slug}/`, [g.cover], g.published)),
+    ...posts.map((p) => entry(`blog/${p.slug}/`, [p.cover], p.published)),
+    ...stories.map((s) => entry(`blog/${s.slug}/`, [coverOf(s)].filter((c) => c !== undefined))),
+  ];
 }

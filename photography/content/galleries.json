@@ -9,19 +9,22 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer002-0ac57c21.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#c7c7c4"
+     "c": "#c7c7c4",
+     "alt": "A woman with curly hair on a wooden stool, holding her denim shirt open, in a white studio"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer004-f872fed2.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#cac9c6"
+     "c": "#cac9c6",
+     "alt": "A woman laughing on a stool, arms thrown up in a loose denim shirt"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer003-59b7b8c2.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#cdccca"
+     "c": "#cdccca",
+     "alt": "A woman hugging her knee, a denim shirt off one shoulder, against pale gray"
     }
    ]
   },
@@ -34,13 +37,15 @@
      "src": "places/shoots/artist-studio-portrait-los-angeles-dc86512edb.jpg",
      "w": 1500,
      "h": 2249,
-     "c": "#a89f94"
+     "c": "#a89f94",
+     "alt": "A painter on a stool in his studio, the floor covered in bright paint"
     },
     {
      "src": "places/shoots/artist-studio-portrait-los-angeles-0e2598b055.jpg",
      "w": 1600,
      "h": 1372,
-     "c": "#6a6a6a"
+     "c": "#6a6a6a",
+     "alt": "A painter in a dark scarf sitting in his studio, in black and white"
     }
    ]
   },
@@ -53,19 +58,22 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer026-05a62353.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#121212"
+     "c": "#121212",
+     "alt": "A model in an oversized blazer, seated against a black backdrop, in black and white"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer027-d26d7603.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#060606"
+     "c": "#060606",
+     "alt": "A model standing in an oversized blazer against a black backdrop, in black and white"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer028-20daf4f0.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#141414"
+     "c": "#141414",
+     "alt": "A model bent forward in an oversized blazer, hair over her face, in black and white"
     }
    ]
   },
@@ -78,889 +86,22 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer083-a7d4054a.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#5e5d5f"
+     "c": "#5e5d5f",
+     "alt": "A woman in snakeskin boots stepping across beach rocks at sunset"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer085-24e3d0dc.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#838074"
+     "c": "#838074",
+     "alt": "A woman in a white crop top on the beach in warm sunset light"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer084-d654522f.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#676f69"
-    }
-   ]
-  },
-  {
-   "id": "shoot-11",
-   "kind": "editorial",
-   "paper": "#a4583f",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer032-863e7c37.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#775a48"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer033-27fb3a27.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a79b90"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer034-b009bc1f.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#ad9e88"
-    }
-   ]
-  },
-  {
-   "id": "shoot-43",
-   "kind": "editorial",
-   "paper": "#777777",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer128-c791074e.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#777777"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer129-e2425a1f.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#d8d8d8"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer130-10f5d8ec.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#999999"
-    }
-   ]
-  },
-  {
-   "id": "shoot-64",
-   "kind": "editorial",
-   "paper": "#8c0f14",
-   "photos": [
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-e9b0646ce9.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#8a1416"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-1865f12b1b.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#7a1424"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-979493aa19.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#94181a"
-    }
-   ]
-  },
-  {
-   "id": "shoot-51",
-   "kind": "editorial",
-   "paper": "#5a6138",
-   "photos": [
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-c76610cf19.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#8e715a"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-1dc8ed8b22.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#b49175"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-84a5a87a31.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#a98a71"
-    }
-   ]
-  },
-  {
-   "id": "shoot-22",
-   "kind": "editorial",
-   "paper": "#c9634a",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer065-69e12bbf.jpg",
-     "w": 1200,
-     "h": 1400,
-     "c": "#868866"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer066-9b56a94c.jpg",
-     "w": 1200,
-     "h": 1400,
-     "c": "#62785b"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer067-2b6aa69f.jpg",
-     "w": 1200,
-     "h": 1400,
-     "c": "#a3a978"
-    }
-   ]
-  },
-  {
-   "id": "shoot-62",
-   "kind": "editorial",
-   "paper": "#121212",
-   "photos": [
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-3057863364.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#17130f"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-701600b3ba.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#1a1410"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-bd33181053.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#1c1c1c"
-    }
-   ]
-  },
-  {
-   "id": "shoot-24",
-   "kind": "editorial",
-   "paper": "#a8a8a8",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer071-18617cda.jpg",
-     "w": 1200,
-     "h": 1679,
-     "c": "#a8a8a8"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer072-ead6fe29.jpg",
-     "w": 1200,
-     "h": 1679,
-     "c": "#c5c5c5"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer073-f9326350.jpg",
-     "w": 1200,
-     "h": 1679,
-     "c": "#acacac"
-    }
-   ]
-  },
-  {
-   "id": "shoot-7",
-   "kind": "editorial",
-   "paper": "#fdce53",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer020-ad00373b.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f4c54b"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer021-1d3c38e8.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#fdce53"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer022-ef8bba1b.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#fdce54"
-    }
-   ]
-  },
-  {
-   "id": "shoot-65",
-   "kind": "editorial",
-   "paper": "#6b4630",
-   "photos": [
-    {
-     "src": "places/shoots/maternity-studio-los-angeles-b008de7a18.jpg",
-     "w": 1500,
-     "h": 1875,
-     "c": "#6e5a40"
-    },
-    {
-     "src": "places/shoots/maternity-studio-los-angeles-3bd2176f25.jpg",
-     "w": 1500,
-     "h": 2231,
-     "c": "#a8a8a8"
-    },
-    {
-     "src": "places/shoots/maternity-studio-los-angeles-959089fb02.jpg",
-     "w": 1500,
-     "h": 2248,
-     "c": "#a8a8a8"
-    }
-   ]
-  },
-  {
-   "id": "shoot-2",
-   "kind": "editorial",
-   "paper": "#fefefe",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer005-ab003a31.jpg",
-     "w": 1200,
-     "h": 1799,
-     "c": "#fefefe"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer007-57f5246d.jpg",
-     "w": 1200,
-     "h": 1799,
-     "c": "#fefefe"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer006-a542a69e.jpg",
-     "w": 1200,
-     "h": 1799,
-     "c": "#fcfcfc"
-    }
-   ]
-  },
-  {
-   "id": "shoot-53",
-   "kind": "editorial",
-   "paper": "#6fcbdc",
-   "photos": [
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-a9a72c7390.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#6d7b9c"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-58f38abc99.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#7686a0"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-4210969614.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#777c97"
-    }
-   ]
-  },
-  {
-   "id": "shoot-63",
-   "kind": "editorial",
-   "paper": "#8a6312",
-   "photos": [
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-77f11581b7.jpg",
-     "w": 1500,
-     "h": 1875,
-     "c": "#8a6a28"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-2374176a7e.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#5c5c5c"
-    }
-   ]
-  },
-  {
-   "id": "shoot-54",
-   "kind": "editorial",
-   "paper": "#9d9d9d",
-   "photos": [
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-5663d8423e.jpg",
-     "w": 1600,
-     "h": 1280,
-     "c": "#c6c6c6"
-    },
-    {
-     "src": "places/shoots/editorial-fashion-los-angeles-003a0bce46.jpg",
-     "w": 1600,
-     "h": 1280,
-     "c": "#a2a2a2"
-    }
-   ]
-  },
-  {
-   "id": "shoot-66",
-   "kind": "editorial",
-   "paper": "#8d8a80",
-   "photos": [
-    {
-     "src": "places/shoots/maternity-studio-los-angeles-07e199bd05.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#7a766e"
-    },
-    {
-     "src": "places/shoots/maternity-studio-los-angeles-91c68922b2.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#c4c2ba"
-    },
-    {
-     "src": "places/shoots/maternity-studio-los-angeles-d55ce56d7c.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#c4c2ba"
-    }
-   ]
-  },
-  {
-   "id": "shoot-8",
-   "kind": "editorial",
-   "paper": "#487b9f",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer023-f9533d0f.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#54829e"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer024-0be4bffc.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#487b9f"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer025-2e37e2ad.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#507c96"
-    }
-   ]
-  },
-  {
-   "id": "shoot-19",
-   "kind": "editorial",
-   "paper": "#0f0f0f",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer056-022e7ba9.jpg",
-     "w": 1000,
-     "h": 1250,
-     "c": "#0d0d0d"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer058-40a5f689.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#0f0f0f"
-    }
-   ]
-  },
-  {
-   "id": "shoot-46",
-   "kind": "editorial",
-   "paper": "#8e1f1c",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer137-e25bb751.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#58574b"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer138-10ec35a2.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#85887f"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer139-8222a9f7.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#6c5e53"
-    }
-   ]
-  },
-  {
-   "id": "shoot-4",
-   "kind": "editorial",
-   "paper": "#f8f7f5",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer011-a4b825f1.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f8f7f5"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer012-e633a8d1.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f7f5f2"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer013-fa4ba1f9.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f6f4f1"
-    }
-   ]
-  },
-  {
-   "id": "shoot-35",
-   "kind": "editorial",
-   "paper": "#8fb4dc",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer104-331a9415.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a7bccd"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer105-76dc8a91.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#b5c5d3"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer106-25ae4e72.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a2b0ae"
-    }
-   ]
-  },
-  {
-   "id": "shoot-26",
-   "kind": "editorial",
-   "paper": "#fefefe",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer077-ad616964.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#f8f8f8"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer078-5fd6eb97.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#f3f3f3"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer079-88b23435.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#fefefe"
-    }
-   ]
-  },
-  {
-   "id": "shoot-18",
-   "kind": "editorial",
-   "paper": "#d2d0ce",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer053-e6417e4e.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#dddad8"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer054-a3eb3db9.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#d2d0ce"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer055-f099f95a.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#d7d3d2"
-    }
-   ]
-  },
-  {
-   "id": "shoot-38",
-   "kind": "editorial",
-   "paper": "#f8c23c",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer113-c3b0c25c.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#fec52f"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer114-14d41dfe.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#fec72a"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer115-c31f48ae.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#fec115"
-    }
-   ]
-  },
-  {
-   "id": "shoot-15",
-   "kind": "editorial",
-   "paper": "#878787",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer044-3cc8bc74.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a4a4a4"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer046-d8a7b993.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#d5d5d5"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer045-2a103b60.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#878787"
-    }
-   ]
-  },
-  {
-   "id": "shoot-12",
-   "kind": "portraits",
-   "paper": "#e7e7e7",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer035-d54cb8d4.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#e3e3e3"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer036-f5cfa29b.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#d0d0d0"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer037-42be3eec.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#e7e7e7"
-    }
-   ]
-  },
-  {
-   "id": "shoot-10",
-   "kind": "portraits",
-   "paper": "#4d2b1a",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer029-811fb2e0.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#515049"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer030-73a83013.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#623a24"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer031-c3943fc0.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#4d2b1a"
-    }
-   ]
-  },
-  {
-   "id": "shoot-49",
-   "kind": "portraits",
-   "paper": "#ffffff",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer057-b212747a.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#cccccc"
-    }
-   ]
-  },
-  {
-   "id": "shoot-17",
-   "kind": "portraits",
-   "paper": "#ddd7cd",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer051-a38760ca.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#c8c0b7"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer050-86543d9b.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#dbd4cb"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer052-5130e239.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#ddd7cd"
-    }
-   ]
-  },
-  {
-   "id": "shoot-5",
-   "kind": "portraits",
-   "paper": "#eee9e0",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer014-08fc230a.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#ccc4b1"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer016-2d2f7e5b.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#eee9e0"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer015-df98fca8.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#d1c5b1"
-    }
-   ]
-  },
-  {
-   "id": "shoot-48",
-   "kind": "portraits",
-   "paper": "#a79c92",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer143-6371b67d.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a19d94"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer145-21fa3b5d.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#c6c6c6"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer144-d34db9ae.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#bdb9b0"
-    }
-   ]
-  },
-  {
-   "id": "shoot-3",
-   "kind": "portraits",
-   "paper": "#dbcabb",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer008-b260a2e5.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#d5cbbe"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer009-f7cae112.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#dbd3c5"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer010-560fa702.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#dbcabb"
-    }
-   ]
-  },
-  {
-   "id": "shoot-16",
-   "kind": "portraits",
-   "paper": "#b98a78",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer047-9a2c34b3.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#978375"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer048-689bb640.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#baa48f"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer049-74e3bf68.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#b29988"
-    }
-   ]
-  },
-  {
-   "id": "shoot-40",
-   "kind": "portraits",
-   "paper": "#f6d9c0",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer119-0bc04260.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#e8d9c7"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer120-38cb9825.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#fcf5ef"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer121-ca7c1ad6.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#dfc4ac"
-    }
-   ]
-  },
-  {
-   "id": "shoot-30",
-   "kind": "portraits",
-   "paper": "#1f2c4d",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer089-7d5dc770.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#503d3e"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer091-cd61c8a3.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#574144"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer090-3fd64a50.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#b7b4b2"
-    }
-   ]
-  },
-  {
-   "id": "shoot-39",
-   "kind": "portraits",
-   "paper": "#cfe0ea",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer116-e88e8950.jpg",
-     "w": 1200,
-     "h": 1680,
-     "c": "#d9ddde"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer117-494bcf40.jpg",
-     "w": 1200,
-     "h": 1680,
-     "c": "#e3e4e4"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer118-bbfc4db3.jpg",
-     "w": 1200,
-     "h": 1680,
-     "c": "#b8bfc1"
-    }
-   ]
-  },
-  {
-   "id": "shoot-6",
-   "kind": "portraits",
-   "paper": "#a7bdd0",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer017-dff4a1db.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#b3a694"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer018-2d432328.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#bdb9af"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer019-8c866538.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#d6d2c9"
-    }
-   ]
-  },
-  {
-   "id": "shoot-36",
-   "kind": "portraits",
-   "paper": "#f5f2ee",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer107-846b0862.jpg",
-     "w": 1200,
-     "h": 960,
-     "c": "#f5f2ee"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer109-60040d85.jpg",
-     "w": 1200,
-     "h": 960,
-     "c": "#dde5e1"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer108-d0380256.jpg",
-     "w": 1200,
-     "h": 960,
-     "c": "#a59984"
+     "c": "#676f69",
+     "alt": "A woman in snakeskin boots crouching on beach rocks at sunset"
     }
    ]
   },
@@ -973,194 +114,50 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer093-290ecd44.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#c3ad9b"
+     "c": "#c3ad9b",
+     "alt": "A woman in a red suit sitting on a red velvet sofa"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer092-dbb94fb7.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#9ea585"
+     "c": "#9ea585",
+     "alt": "A woman in a red suit with her arms crossed in a green garden"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer094-dfec40e5.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#dcc7ad"
+     "c": "#dcc7ad",
+     "alt": "A woman in a red suit laughing with a book in her hands"
     }
    ]
   },
   {
-   "id": "shoot-23",
-   "kind": "branding",
-   "paper": "#d5c8b8",
+   "id": "shoot-11",
+   "kind": "editorial",
+   "paper": "#a4583f",
    "photos": [
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer068-d9dd246c.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer032-863e7c37.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#d5c8b8"
+     "c": "#775a48",
+     "alt": "A dancer lifting one knee in striped trousers against a brick wall"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer069-7818627c.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer033-27fb3a27.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#ddd5c8"
+     "c": "#a79b90",
+     "alt": "A dancer in a black bodysuit sitting on a wooden floor by loft windows"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer070-3db2218b.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer034-b009bc1f.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#a19385"
-    }
-   ]
-  },
-  {
-   "id": "shoot-34",
-   "kind": "branding",
-   "paper": "#f6c001",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer101-3d5808ba.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a0dfee"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer102-cfef8a49.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f6c001"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer103-c1ad16e6.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a0dfee"
-    }
-   ]
-  },
-  {
-   "id": "shoot-33",
-   "kind": "branding",
-   "paper": "#f0eee9",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer098-690b028e.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#d8d1c4"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer099-6e2acc59.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f1dec2"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer100-9c9d4eaa.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#f0eee9"
-    }
-   ]
-  },
-  {
-   "id": "shoot-42",
-   "kind": "branding",
-   "paper": "#efede3",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer125-61758f89.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#efede3"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer127-94e3c3ad.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#d4d1c4"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer126-352685bd.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#dfd1b7"
-    }
-   ]
-  },
-  {
-   "id": "shoot-13",
-   "kind": "branding",
-   "paper": "#dbc0a0",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer039-5466b9f8.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#c7a07e"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer038-a6d13b0b.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#dbc0a0"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer040-e45ab62b.jpg",
-     "w": 1200,
-     "h": 1200,
-     "c": "#dfc4a6"
-    }
-   ]
-  },
-  {
-   "id": "shoot-41",
-   "kind": "branding",
-   "paper": "#a6ecf6",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer122-7d0d86a1.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#8fdae3"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer123-8fba0452.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#a6ecf6"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer124-93c20d7a.jpg",
-     "w": 1200,
-     "h": 1600,
-     "c": "#7bb8bb"
-    }
-   ]
-  },
-  {
-   "id": "shoot-29",
-   "kind": "branding",
-   "paper": "#e8702a",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer086-6125ce58.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#a49c8e"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer087-93924cab.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#caa28a"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer088-8fea4583.jpg",
-     "w": 1200,
-     "h": 900,
-     "c": "#c5bfb4"
+     "c": "#ad9e88",
+     "alt": "A dancer kicking one leg high in front of tall loft windows"
     }
    ]
   },
@@ -1173,19 +170,106 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer063-438a692e.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#6c6c6c"
+     "c": "#6c6c6c",
+     "alt": "A basketball player crouching with the ball on a dark court, in black and white"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer062-54a86d55.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#505050"
+     "c": "#505050",
+     "alt": "A basketball player in the air taking a jump shot, in black and white"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer064-11022ea2.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#313131"
+     "c": "#313131",
+     "alt": "A basketball player dribbling on a dark court, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-43",
+   "kind": "editorial",
+   "paper": "#777777",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer128-c791074e.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#777777",
+     "alt": "A model in a black turtleneck looking back at the camera, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer129-e2425a1f.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#d8d8d8",
+     "alt": "A model in a black turtleneck with one hand at her collar, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer130-10f5d8ec.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#999999",
+     "alt": "A model in a black turtleneck, hair moving in the wind, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-23",
+   "kind": "branding",
+   "paper": "#d5c8b8",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer068-d9dd246c.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d5c8b8",
+     "alt": "A woman in a white shirt and hat, seen in a large round mirror"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer069-7818627c.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#ddd5c8",
+     "alt": "A woman in a black blazer and a wide hat against a plain wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer070-3db2218b.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a19385",
+     "alt": "A woman holding a straw hat outside a pale pink house with a green door"
+    }
+   ]
+  },
+  {
+   "id": "shoot-64",
+   "kind": "editorial",
+   "paper": "#8c0f14",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-e9b0646ce9.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#8a1416",
+     "alt": "A woman in a red dress lying among red roses, red velvet curtains behind her"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-1865f12b1b.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#7a1424",
+     "alt": "A woman in a red dress smiling and holding roses, red curtains behind her"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-979493aa19.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#94181a",
+     "alt": "A woman in red sitting on the floor with a large bouquet of dark roses"
     }
    ]
   },
@@ -1198,19 +282,43 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer140-70952b04.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#604e35"
+     "c": "#604e35",
+     "alt": "A basketball player in white stretching the ball out to one side in a gym"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer141-c7e4b773.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#e5d9d0"
+     "c": "#e5d9d0",
+     "alt": "A row of basketball players in white, sitting and laughing in a gym"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer142-35533580.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#d0bea5"
+     "c": "#d0bea5",
+     "alt": "A basketball player jumping with one leg kicked out in front of a gym wall"
+    }
+   ]
+  },
+  {
+   "id": "shoot-54",
+   "kind": "editorial",
+   "paper": "#9d9d9d",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-5663d8423e.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#c6c6c6",
+     "alt": "A model in a white shirt and white jeans on a stool, hair across her face, in black and white"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-003a0bce46.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#a2a2a2",
+     "alt": "A model in a black lace top and black jeans on a stool, in black and white"
     }
    ]
   },
@@ -1223,19 +331,142 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer081-f4a6c1a9.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#6d94a9"
+     "c": "#6d94a9",
+     "alt": "An athlete leaping over beach rocks against a clear sky"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer080-556387b9.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#849fa7"
+     "c": "#849fa7",
+     "alt": "An athlete with long braids sitting on beach rocks in late sun"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer082-17e80a99.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#849ca3"
+     "c": "#849ca3",
+     "alt": "An athlete sitting on a rock with the ocean behind her"
+    }
+   ]
+  },
+  {
+   "id": "shoot-22",
+   "kind": "editorial",
+   "full": true,
+   "paper": "#c9634a",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer066-9b56a94c.jpg",
+     "w": 1200,
+     "h": 1400,
+     "c": "#62785b",
+     "alt": "A woman with curly hair in a rust red swimsuit, sitting on rocks among palm leaves"
+    }
+   ]
+  },
+  {
+   "id": "shoot-12",
+   "kind": "portraits",
+   "paper": "#e7e7e7",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer035-d54cb8d4.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#e3e3e3",
+     "alt": "A man in a black blazer leaning forward on a block, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer036-f5cfa29b.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d0d0d0",
+     "alt": "A man in a black blazer and open white shirt on a stool, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer037-42be3eec.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#e7e7e7",
+     "alt": "A man in a black blazer smiling at the camera, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-67",
+   "kind": "editorial",
+   "paper": "#c9634a",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer065-69e12bbf.jpg",
+     "w": 1200,
+     "h": 1400,
+     "c": "#868866",
+     "alt": "A woman in a long coral dress, arms spread, in front of sheer white curtains in a garden"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer067-2b6aa69f.jpg",
+     "w": 1200,
+     "h": 1400,
+     "c": "#a3a978",
+     "alt": "A woman in a coral off-the-shoulder dress under a sheer white curtain in a garden"
+    }
+   ]
+  },
+  {
+   "id": "shoot-42",
+   "kind": "branding",
+   "paper": "#efede3",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer125-61758f89.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#efede3",
+     "alt": "A woman in a leather jacket and jeans in a bright bedroom"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer127-94e3c3ad.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#d4d1c4",
+     "alt": "A woman sitting on a bed, fastening black patent boots"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer126-352685bd.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#dfd1b7",
+     "alt": "A leather jacket over a black T-shirt and jeans, close up"
+    }
+   ]
+  },
+  {
+   "id": "shoot-24",
+   "kind": "editorial",
+   "paper": "#a8a8a8",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer071-18617cda.jpg",
+     "w": 1200,
+     "h": 1679,
+     "c": "#a8a8a8",
+     "alt": "A model in white jeans in profile, arms crossed over her chest, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer072-ead6fe29.jpg",
+     "w": 1200,
+     "h": 1679,
+     "c": "#c5c5c5",
+     "alt": "A model on tiptoe in white jeans, seen from the side, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer073-f9326350.jpg",
+     "w": 1200,
+     "h": 1679,
+     "c": "#acacac",
+     "alt": "A model in white jeans looking hard at the camera, in black and white"
     }
    ]
   },
@@ -1248,44 +479,113 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer074-0b85e1a3.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#1c1a1a"
+     "c": "#1c1a1a",
+     "alt": "A basketball player shouting and gripping the ball in both hands"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer075-fe13ad87.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#ffffff"
+     "c": "#ffffff",
+     "alt": "A basketball player dribbling past someone in a blue cap, on white"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer076-0ca42f74.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#212020"
+     "c": "#212020",
+     "alt": "A close portrait of a basketball player with headphones around his neck"
     }
    ]
   },
   {
-   "id": "shoot-14",
-   "kind": "athletes",
-   "paper": "#fdfdfd",
+   "id": "shoot-7",
+   "kind": "editorial",
+   "paper": "#fdce53",
    "photos": [
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer041-459ff03b.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer020-ad00373b.jpg",
      "w": 1200,
-     "h": 1679,
-     "c": "#fdfdfd"
+     "h": 1500,
+     "c": "#f4c54b",
+     "alt": "A man in a bright patterned vest on a stool against a yellow wall"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer042-4bdd6c94.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer021-1d3c38e8.jpg",
      "w": 1200,
-     "h": 1679,
-     "c": "#f5f5f4"
+     "h": 1500,
+     "c": "#fdce53",
+     "alt": "A man in a patterned silk shirt and jeans, one hand to his head, against yellow"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer043-b96aee67.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer022-ef8bba1b.jpg",
      "w": 1200,
-     "h": 1679,
-     "c": "#fdfdfd"
+     "h": 1500,
+     "c": "#fdce54",
+     "alt": "A man in a patterned vest shouting at the camera against a yellow wall"
+    }
+   ]
+  },
+  {
+   "id": "shoot-49",
+   "kind": "portraits",
+   "paper": "#ffffff",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer057-b212747a.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#cccccc",
+     "alt": "A woman with long wavy hair in a black velvet jacket, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-65",
+   "kind": "editorial",
+   "paper": "#a8a8a8",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-3bd2176f25.jpg",
+     "w": 1500,
+     "h": 2231,
+     "c": "#a8a8a8",
+     "alt": "An expecting mother in black lace looking up, one hand under her belly, in black and white"
+    },
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-959089fb02.jpg",
+     "w": 1500,
+     "h": 2248,
+     "c": "#a8a8a8",
+     "alt": "An expecting mother in black lace, one hand under her chin, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-13",
+   "kind": "branding",
+   "paper": "#dbc0a0",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer039-5466b9f8.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#c7a07e",
+     "alt": "A woman in a wide white hat on a leather sofa in a bright loft"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer038-a6d13b0b.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#dbc0a0",
+     "alt": "A woman in a denim jumpsuit running past a metal shutter"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer040-e45ab62b.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#dfc4a6",
+     "alt": "A woman in a denim jumpsuit jumping with one arm up in front of a metal shutter"
     }
    ]
   },
@@ -1298,19 +598,78 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer110-27dfc7bb.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#798a7b"
+     "c": "#798a7b",
+     "alt": "An athlete swinging battle ropes on green turf in a gym"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer111-861a81ab.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#757e75"
+     "c": "#757e75",
+     "alt": "An athlete holding dumbbells in a dark gym"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer112-e6639f0d.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#a9b2b4"
+     "c": "#a9b2b4",
+     "alt": "An athlete lifting a barbell in front of a Los Angeles mural"
+    }
+   ]
+  },
+  {
+   "id": "shoot-2",
+   "kind": "editorial",
+   "paper": "#fefefe",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer005-ab003a31.jpg",
+     "w": 1200,
+     "h": 1799,
+     "c": "#fefefe",
+     "alt": "A woman with short silver hair in a black blazer, in profile, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer007-57f5246d.jpg",
+     "w": 1200,
+     "h": 1799,
+     "c": "#fefefe",
+     "alt": "A woman with short silver hair in a black blazer, turned to the camera, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer006-a542a69e.jpg",
+     "w": 1200,
+     "h": 1799,
+     "c": "#fcfcfc",
+     "alt": "A woman with short silver hair in a black blazer, one hand on her hip, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-17",
+   "kind": "portraits",
+   "paper": "#ddd7cd",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer051-a38760ca.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#c8c0b7",
+     "alt": "A man in a black T-shirt on a balcony, the city behind him, looking away"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer050-86543d9b.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#dbd4cb",
+     "alt": "A man in a black T-shirt leaning on a balcony rail, the city behind him"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer052-5130e239.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#ddd7cd",
+     "alt": "A man in a black T-shirt smiling on a city balcony"
     }
    ]
   },
@@ -1323,19 +682,78 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer095-fe6a12e6.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#c2d7da"
+     "c": "#c2d7da",
+     "alt": "A woman in a black bikini on the sand, hair in the wind"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer097-3a79c66d.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#ced6da"
+     "c": "#ced6da",
+     "alt": "A woman in a black bikini on the beach, seen from the side"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer096-9bbc807d.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#d0dadd"
+     "c": "#d0dadd",
+     "alt": "A woman in a black bikini walking and laughing on the beach"
+    }
+   ]
+  },
+  {
+   "id": "shoot-53",
+   "kind": "editorial",
+   "paper": "#6fcbdc",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-a9a72c7390.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#6d7b9c",
+     "alt": "A woman with long blond hair in a bright patterned kimono against pale blue"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-58f38abc99.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#7686a0",
+     "alt": "A woman laughing in a bright patterned kimono against pale blue"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-4210969614.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#777c97",
+     "alt": "A woman in a patterned kimono smiling wide at the camera against pale blue"
+    }
+   ]
+  },
+  {
+   "id": "shoot-33",
+   "kind": "branding",
+   "paper": "#f0eee9",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer098-690b028e.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d8d1c4",
+     "alt": "A man and a woman in smart clothes in a bright modern house"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer099-6e2acc59.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f1dec2",
+     "alt": "Two people walking down a wooden staircase, seen from above"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer100-9c9d4eaa.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f0eee9",
+     "alt": "A man and a woman in a light blue suit and a black suit on a curved white staircase"
     }
    ]
   },
@@ -1348,44 +766,120 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer131-ceebb878.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#cbc7b9"
+     "c": "#cbc7b9",
+     "alt": "A woman bending backward from a bar in a Pilates studio"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer132-3c5c3a8b.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#858c82"
+     "c": "#858c82",
+     "alt": "A woman sitting cross-legged on a reformer"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer133-9d997c9b.jpg",
      "w": 1200,
      "h": 1600,
-     "c": "#e1e0da"
+     "c": "#e1e0da",
+     "alt": "A woman in a lunge on a reformer by a bright window"
     }
    ]
   },
   {
-   "id": "shoot-45",
-   "kind": "athletes",
-   "paper": "#93a062",
+   "id": "shoot-63",
+   "kind": "editorial",
+   "paper": "#8a6312",
    "photos": [
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer134-6f2efe68.jpg",
-     "w": 1200,
-     "h": 1800,
-     "c": "#c7b98a"
+     "src": "places/shoots/editorial-fashion-los-angeles-77f11581b7.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#8a6a28",
+     "alt": "A man in a black tank top sitting in golden light, chin on his hand"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer135-df12f1bb.jpg",
+     "src": "places/shoots/editorial-fashion-los-angeles-2374176a7e.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#5c5c5c",
+     "alt": "A man in a dark shirt leaning on a loft window, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-41",
+   "kind": "branding",
+   "paper": "#a6ecf6",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer122-7d0d86a1.jpg",
      "w": 1200,
-     "h": 1800,
-     "c": "#bab4a8"
+     "h": 1600,
+     "c": "#8fdae3",
+     "alt": "A woman in a red knit top and denim shorts against bright blue"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer136-9ab8b24c.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer123-8fba0452.jpg",
      "w": 1200,
-     "h": 1800,
-     "c": "#c6ba93"
+     "h": 1600,
+     "c": "#a6ecf6",
+     "alt": "A woman in a pink playsuit, hands on her hips, against bright blue"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer124-93c20d7a.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#7bb8bb",
+     "alt": "A woman throwing confetti in the air against bright blue"
+    }
+   ]
+  },
+  {
+   "id": "shoot-66",
+   "kind": "editorial",
+   "paper": "#8d8a80",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-07e199bd05.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#7a766e",
+     "alt": "A woman in a black ruffled dress looking through the steps of a ladder in a bright studio"
+    },
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-91c68922b2.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#c4c2ba",
+     "alt": "A woman in a black ruffled dress leaning on a ladder by white curtains"
+    }
+   ]
+  },
+  {
+   "id": "shoot-30",
+   "kind": "portraits",
+   "paper": "#1f2c4d",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer089-7d5dc770.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#503d3e",
+     "alt": "A fire officer in dress uniform holding a white cap, in front of an American flag"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer091-cd61c8a3.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#574144",
+     "alt": "A fire officer in dress uniform in front of an American flag"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer090-3fd64a50.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#b7b4b2",
+     "alt": "Four fire officers in dress uniform in front of a Redondo Beach fire engine"
     }
    ]
   },
@@ -1398,19 +892,631 @@
      "src": "elementfield/90671422/los-angeles-portrait-photographer059-13d7326a.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#b3966e"
+     "c": "#b3966e",
+     "alt": "A woman sitting on a Pilates reformer, looking at the camera"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer061-94eeb68c.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#bebaa9"
+     "c": "#bebaa9",
+     "alt": "A woman stretching forward over one knee, eyes down"
     },
     {
      "src": "elementfield/90671422/los-angeles-portrait-photographer060-b13debdd.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#c6b090"
+     "c": "#c6b090",
+     "alt": "A woman on her back on a Pilates reformer with both legs split in the air"
+    }
+   ]
+  },
+  {
+   "id": "shoot-8",
+   "kind": "editorial",
+   "paper": "#487b9f",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer023-f9533d0f.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#54829e",
+     "alt": "A woman in a striped two-piece striding across a rooftop under a deep blue sky"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer024-0be4bffc.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#487b9f",
+     "alt": "A woman in a striped two-piece, hair blowing across her face, against a blue sky"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer025-2e37e2ad.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#507c96",
+     "alt": "A woman in striped trousers standing on a rooftop, one arm over her head"
+    }
+   ]
+  },
+  {
+   "id": "shoot-14",
+   "kind": "athletes",
+   "paper": "#fdfdfd",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer041-459ff03b.jpg",
+     "w": 1200,
+     "h": 1679,
+     "c": "#fdfdfd",
+     "alt": "A man from behind in a denim vest, palming a basketball over his head"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer042-4bdd6c94.jpg",
+     "w": 1200,
+     "h": 1679,
+     "c": "#f5f5f4",
+     "alt": "A man jumping with an acoustic guitar against a white wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer043-b96aee67.jpg",
+     "w": 1200,
+     "h": 1679,
+     "c": "#fdfdfd",
+     "alt": "A man in a denim vest looking over his shoulder, a basketball in his raised hand"
+    }
+   ]
+  },
+  {
+   "id": "shoot-19",
+   "kind": "editorial",
+   "paper": "#0f0f0f",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer056-022e7ba9.jpg",
+     "w": 1000,
+     "h": 1250,
+     "c": "#0d0d0d",
+     "alt": "A woman with curly hair in a black turtleneck, leaning forward, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer058-40a5f689.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#0f0f0f",
+     "alt": "A woman with a shaved head, one hand at her chin, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-39",
+   "kind": "portraits",
+   "paper": "#cfe0ea",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer116-e88e8950.jpg",
+     "w": 1200,
+     "h": 1680,
+     "c": "#d9ddde",
+     "alt": "A woman in a white T-shirt and jeans smiling beside a white wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer117-494bcf40.jpg",
+     "w": 1200,
+     "h": 1680,
+     "c": "#e3e4e4",
+     "alt": "A woman in a white T-shirt and jeans walking past a white wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer118-bbfc4db3.jpg",
+     "w": 1200,
+     "h": 1680,
+     "c": "#b8bfc1",
+     "alt": "A woman in a striped shirt and jeans, hands in her pockets, under a dark window"
+    }
+   ]
+  },
+  {
+   "id": "shoot-46",
+   "kind": "editorial",
+   "paper": "#8e1f1c",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer137-e25bb751.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#58574b",
+     "alt": "A woman in a red velvet dress shading her eyes beside bougainvillea"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer138-10ec35a2.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#85887f",
+     "alt": "A woman in a red velvet dress walking down a sidewalk, the city behind her"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer139-8222a9f7.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#6c5e53",
+     "alt": "A woman in a red velvet wrap dress in front of bougainvillea"
+    }
+   ]
+  },
+  {
+   "id": "shoot-16",
+   "kind": "portraits",
+   "paper": "#b98a78",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer047-9a2c34b3.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#978375",
+     "alt": "A woman smiling with her chin on her hands in a bright office"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer048-689bb640.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#baa48f",
+     "alt": "A woman in black with a white cape jacket, standing in a bright office"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer049-74e3bf68.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#b29988",
+     "alt": "A woman on a leather sofa in a bright office, one hand at her chin"
+    }
+   ]
+  },
+  {
+   "id": "shoot-4",
+   "kind": "editorial",
+   "paper": "#f8f7f5",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer011-a4b825f1.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f8f7f5",
+     "alt": "A dancer jumping in a red bodysuit and a striped jacket against a white wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer012-e633a8d1.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f7f5f2",
+     "alt": "A dancer in a red bodysuit reaching up, her shadow on a white wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer013-fa4ba1f9.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f6f4f1",
+     "alt": "A dancer kicking high in white sneakers against a white wall"
+    }
+   ]
+  },
+  {
+   "id": "shoot-45",
+   "kind": "athletes",
+   "paper": "#93a062",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer134-6f2efe68.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#c7b98a",
+     "alt": "A woman in navy workout clothes leaning on a yellow fridge"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer135-df12f1bb.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#bab4a8",
+     "alt": "A woman in navy workout clothes with one foot on a yellow stool, on a white backdrop"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer136-9ab8b24c.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#c6ba93",
+     "alt": "A woman in navy workout clothes beside a yellow fridge and hanging plants"
+    }
+   ]
+  },
+  {
+   "id": "shoot-35",
+   "kind": "editorial",
+   "paper": "#8fb4dc",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer104-331a9415.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a7bccd",
+     "alt": "A woman in an orange suit on a lifeguard tower, seen from below"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer105-76dc8a91.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#b5c5d3",
+     "alt": "A woman in an orange jacket looking back against a cloudy blue sky"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer106-25ae4e72.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a2b0ae",
+     "alt": "A woman in an orange suit leaning on the ramp of a lifeguard tower"
+    }
+   ]
+  },
+  {
+   "id": "shoot-3",
+   "kind": "portraits",
+   "paper": "#dbcabb",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer008-b260a2e5.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d5cbbe",
+     "alt": "A man in workout clothes kneeling on a mat, smiling"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer009-f7cae112.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#dbd3c5",
+     "alt": "A man in workout clothes with one foot on a weight bench"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer010-560fa702.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#dbcabb",
+     "alt": "A man sitting on an exercise mat, laughing, one hand on his head"
+    }
+   ]
+  },
+  {
+   "id": "shoot-26",
+   "kind": "editorial",
+   "paper": "#fefefe",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer077-ad616964.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#f8f8f8",
+     "alt": "A dancer seen from behind with both arms raised, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer078-5fd6eb97.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#f3f3f3",
+     "alt": "A dancer balancing on both hands on a black block, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer079-88b23435.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#fefefe",
+     "alt": "A dancer’s legs and pointed feet reaching up, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "shoot-5",
+   "kind": "portraits",
+   "paper": "#eee9e0",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer014-08fc230a.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#ccc4b1",
+     "alt": "A man in a light blue blazer beside a white curved staircase"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer016-2d2f7e5b.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#eee9e0",
+     "alt": "A man in a navy suit jacket in front of open wooden stairs"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer015-df98fca8.jpg",
+     "w": 1200,
+     "h": 1800,
+     "c": "#d1c5b1",
+     "alt": "A painter sitting in his studio with one hand in his pocket, bright paint across the floor"
+    }
+   ]
+  },
+  {
+   "id": "shoot-18",
+   "kind": "editorial",
+   "paper": "#d2d0ce",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer053-e6417e4e.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#dddad8",
+     "alt": "A woman in a black top and high boots, seen from behind, in a studio"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer054-a3eb3db9.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#d2d0ce",
+     "alt": "A woman in a black top and high boots with one hand at her ear, in a studio"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer055-f099f95a.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#d7d3d2",
+     "alt": "A woman in a black top with a feather trim and hoop earrings"
+    }
+   ]
+  },
+  {
+   "id": "shoot-40",
+   "kind": "portraits",
+   "paper": "#f6d9c0",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer119-0bc04260.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#e8d9c7",
+     "alt": "A woman in a white tank top and denim shorts laughing in late sun"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer120-38cb9825.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#fcf5ef",
+     "alt": "A woman in a white tank top smiling over her shoulder in late sun"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer121-ca7c1ad6.jpg",
+     "w": 1200,
+     "h": 1200,
+     "c": "#dfc4ac",
+     "alt": "A woman in a white tank top beside a brick wall at golden hour"
+    }
+   ]
+  },
+  {
+   "id": "shoot-29",
+   "kind": "branding",
+   "paper": "#e8702a",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer086-6125ce58.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#a49c8e",
+     "alt": "Two people in hard hats and safety vests looking at a tablet on a building site"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer087-93924cab.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#caa28a",
+     "alt": "A builder cutting a floor in front of a tall arched window"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer088-8fea4583.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#c5bfb4",
+     "alt": "Two men in hard hats and safety vests on a building site"
+    }
+   ]
+  },
+  {
+   "id": "shoot-38",
+   "kind": "editorial",
+   "paper": "#f8c23c",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer113-c3b0c25c.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#fec52f",
+     "alt": "A woman in a black turtleneck with one hand at her chin, against yellow"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer114-14d41dfe.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#fec72a",
+     "alt": "A woman in a black turtleneck looking over her shoulder, against yellow"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer115-c31f48ae.jpg",
+     "w": 1200,
+     "h": 1600,
+     "c": "#fec115",
+     "alt": "A woman in a black turtleneck and gold earrings in front of a yellow wall"
+    }
+   ]
+  },
+  {
+   "id": "shoot-48",
+   "kind": "portraits",
+   "paper": "#a79c92",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer143-6371b67d.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a19d94",
+     "alt": "A woman in an olive jacket in front of a wall of guitars"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer145-21fa3b5d.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#c6c6c6",
+     "alt": "Guitars on a gray wall above an amplifier"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer144-d34db9ae.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#bdb9b0",
+     "alt": "A woman in an olive jacket sitting in a leather lounge chair, guitars behind her"
+    }
+   ]
+  },
+  {
+   "id": "shoot-34",
+   "kind": "branding",
+   "paper": "#f6c001",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer101-3d5808ba.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a0dfee",
+     "alt": "A woman laughing behind her hair in a patterned poncho, against blue"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer102-cfef8a49.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#f6c001",
+     "alt": "A woman in an open white shirt smiling, against yellow"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer103-c1ad16e6.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a0dfee",
+     "alt": "A woman in a patterned poncho, both hands at her face, against blue"
+    }
+   ]
+  },
+  {
+   "id": "shoot-6",
+   "kind": "portraits",
+   "paper": "#a7bdd0",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer017-dff4a1db.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#b3a694",
+     "alt": "A woman in denim overalls sitting on a table in a bright loft, smiling"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer018-2d432328.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#bdb9af",
+     "alt": "A woman in denim overalls sitting cross-legged on a table in a bright loft"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer019-8c866538.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d6d2c9",
+     "alt": "A woman in denim overalls leaning back on a table, smiling"
+    }
+   ]
+  },
+  {
+   "id": "shoot-10",
+   "kind": "portraits",
+   "paper": "#4d2b1a",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer029-811fb2e0.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#515049",
+     "alt": "A man in a navy shirt leaning on a loft window"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer030-73a83013.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#623a24",
+     "alt": "A man in a navy shirt sitting in front of a brick wall"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer031-c3943fc0.jpg",
+     "w": 1200,
+     "h": 900,
+     "c": "#4d2b1a",
+     "alt": "A close portrait of a man in a navy shirt, his hand at his chin"
+    }
+   ]
+  },
+  {
+   "id": "shoot-36",
+   "kind": "portraits",
+   "paper": "#f5f2ee",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer107-846b0862.jpg",
+     "w": 1200,
+     "h": 960,
+     "c": "#f5f2ee",
+     "alt": "A woman in a blue silk shirt with her arms crossed, smiling"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer109-60040d85.jpg",
+     "w": 1200,
+     "h": 960,
+     "c": "#dde5e1",
+     "alt": "A woman in a black shirt smiling at a desk with a laptop"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer108-d0380256.jpg",
+     "w": 1200,
+     "h": 960,
+     "c": "#a59984",
+     "alt": "Four women from one team standing together in an office"
+    }
+   ]
+  },
+  {
+   "id": "shoot-15",
+   "kind": "editorial",
+   "paper": "#878787",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer044-3cc8bc74.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a4a4a4",
+     "alt": "A child on someone’s shoulders with both fists raised at a march, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer046-d8a7b993.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#d5d5d5",
+     "alt": "A person with one fist raised above the crowd at a march, in black and white"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer045-2a103b60.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#878787",
+     "alt": "Two children standing above the crowd at a march, one holding a sign, in black and white"
     }
    ]
   }
@@ -1424,19 +1530,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-80-bddf71c9.jpg",
      "w": 1200,
      "h": 1679,
-     "c": "#e0e0e0"
+     "c": "#e0e0e0",
+     "alt": "A bride in profile in front of sheer curtains, her veil lit from behind, in black and white"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-82-ff54fce9.jpg",
      "w": 1200,
      "h": 1679,
-     "c": "#e4e4e4"
+     "c": "#e4e4e4",
+     "alt": "A bride looking down under her veil by a bright window, in black and white"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-81-0de37e1a.jpg",
      "w": 1200,
      "h": 1679,
-     "c": "#8a8a8a"
+     "c": "#8a8a8a",
+     "alt": "Lace sleeves and folded hands on a wedding dress, in black and white"
     }
    ]
   },
@@ -1448,19 +1557,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-59-21996307.jpg",
      "w": 1200,
      "h": 1801,
-     "c": "#6d6d6d"
+     "c": "#6d6d6d",
+     "alt": "A lace wedding dress with long sleeves, the bride holding her wrist, in black and white"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-60-805c2517.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#c5c5c5"
+     "c": "#c5c5c5",
+     "alt": "A woman fastening the back of a bride’s dress, in black and white"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-61-c5f666e0.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#797979"
+     "c": "#797979",
+     "alt": "A row of buttons down the back of a fitted lace wedding dress, in black and white"
     }
    ]
   },
@@ -1472,19 +1584,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-20-515c0b54.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#76756f"
+     "c": "#76756f",
+     "alt": "A groom in a tuxedo with a cigar and a whiskey in a wood-paneled study"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-21-c3929701.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#7d6c5a"
+     "c": "#7d6c5a",
+     "alt": "A groomsman straightening the groom’s bow tie in front of a tall window"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-22-66a02190.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#6d624f"
+     "c": "#6d624f",
+     "alt": "A groom in a tuxedo sitting at a desk with a glass of whiskey"
     }
    ]
   },
@@ -1496,19 +1611,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-12-85204800.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#c5baa4"
+     "c": "#c5baa4",
+     "alt": "A bride and groom holding hands in tall grass at sunset, hills behind them"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-11-e55956a6.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#c1b9a1"
+     "c": "#c1b9a1",
+     "alt": "A bride and groom walking through tall grass at sunset"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-13-3251d477.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#c4b494"
+     "c": "#c4b494",
+     "alt": "A groom lifting his bride for a kiss, golden hills behind them"
     }
    ]
   },
@@ -1520,19 +1638,22 @@
      "src": "places/shoots/millwick-wedding-los-angeles-db6b5322f1.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#7c696b"
+     "c": "#7c696b",
+     "alt": "Two grooms, one in purple and one in pale green, in a garden courtyard"
     },
     {
      "src": "places/shoots/millwick-wedding-los-angeles-239f30bd8c.jpg",
      "w": 1500,
      "h": 2248,
-     "c": "#6d6a65"
+     "c": "#6d6a65",
+     "alt": "Two grooms at the altar with their officiant, flowers lit in blue and purple"
     },
     {
      "src": "places/shoots/millwick-wedding-los-angeles-a626418ed2.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#7c696b"
+     "c": "#7c696b",
+     "alt": "Two grooms holding hands in a courtyard lined with bamboo"
     }
    ]
   },
@@ -1544,19 +1665,22 @@
      "src": "places/shoots/millwick-wedding-los-angeles-b8d8f34353.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#413541"
+     "c": "#413541",
+     "alt": "A groom in a purple robe and cap in shafts of garden light"
     },
     {
      "src": "places/shoots/millwick-wedding-los-angeles-c677322df9.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#867972"
+     "c": "#867972",
+     "alt": "A groom in a long pale green silk robe in front of tropical plants"
     },
     {
      "src": "places/shoots/millwick-wedding-los-angeles-6c1187dc70.jpg",
      "w": 1500,
      "h": 2249,
-     "c": "#725b6d"
+     "c": "#725b6d",
+     "alt": "Two grooms kissing in a green courtyard"
     }
    ]
   },
@@ -1568,19 +1692,22 @@
      "src": "places/shoots/millwick-wedding-los-angeles-10aeb4eb3b.jpg",
      "w": 1500,
      "h": 2249,
-     "c": "#4f4f4f"
+     "c": "#4f4f4f",
+     "alt": "Two grooms among tropical leaves, one standing and one seated, in black and white"
     },
     {
      "src": "places/shoots/millwick-wedding-los-angeles-891a96d66a.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#3b3b3b"
+     "c": "#3b3b3b",
+     "alt": "A groom in glasses and a cap in profile, in black and white"
     },
     {
      "src": "places/shoots/millwick-wedding-los-angeles-60f9d8d434.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#3d3d3d"
+     "c": "#3d3d3d",
+     "alt": "A groom in glasses and a cap with one hand on his chest, in black and white"
     }
    ]
   },
@@ -1592,19 +1719,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-08-f9215f8e.jpg",
      "w": 1200,
      "h": 1799,
-     "c": "#d4ceb9"
+     "c": "#d4ceb9",
+     "alt": "A bride from behind on a balcony with green railings, holding her bouquet"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-10-c08a0bf7.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#949c85"
+     "c": "#949c85",
+     "alt": "A wedding dress hanging on a sunlit wall between potted plants"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-09-17eed455.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#e4dcce"
+     "c": "#e4dcce",
+     "alt": "A bride in a sheer lace top looking straight at the camera"
     }
    ]
   },
@@ -1616,19 +1746,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-71-7be4a8ef.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#9cbbc6"
+     "c": "#9cbbc6",
+     "alt": "Groomsmen in navy walking toward the camera under palm trees"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-73-cbd8a73c.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#8da7ab"
+     "c": "#8da7ab",
+     "alt": "Groomsmen in navy walking away down a road by the beach"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-72-396f25cf.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#e8e1ce"
+     "c": "#e8e1ce",
+     "alt": "Groomsmen holding the groom up in the air on the sand"
     }
    ]
   },
@@ -1640,19 +1773,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-05-1a6f94be.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#cec2ab"
+     "c": "#cec2ab",
+     "alt": "A couple kissing in front of tilted desert rocks at sunset"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-07-0b96dd7d.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#d2c2a6"
+     "c": "#d2c2a6",
+     "alt": "A woman riding on her partner’s shoulders on a sunny trail"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-06-491d505d.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#d5c0a4"
+     "c": "#d5c0a4",
+     "alt": "A couple kissing, tilted sandstone rocks behind them"
     }
    ]
   },
@@ -1664,19 +1800,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-14-c0e65684.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#b0b79d"
+     "c": "#b0b79d",
+     "alt": "A bride on a white porch, her long train spread out behind her"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-15-61231094.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#d6d0c2"
+     "c": "#d6d0c2",
+     "alt": "A bride holding a full bouquet of white flowers"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-16-40a54297.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#b6bba1"
+     "c": "#b6bba1",
+     "alt": "A bride looking back from a porch with iron railings"
     }
    ]
   },
@@ -1688,19 +1827,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-84-75007b07.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#f2e3d2"
+     "c": "#f2e3d2",
+     "alt": "A couple kissing in the waves at sunset"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-83-87b7f9f4.jpg",
      "w": 1200,
      "h": 1799,
-     "c": "#f0ebe2"
+     "c": "#f0ebe2",
+     "alt": "A bride in a flowing dress laughing in the shallow water with her groom"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-85-50d32656.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#ede4d8"
+     "c": "#ede4d8",
+     "alt": "A groom carrying his bride along the shore at sunset"
     }
    ]
   },
@@ -1712,19 +1854,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-04-bbaad2ae.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#e1bba2"
+     "c": "#e1bba2",
+     "alt": "A couple under a wedding canopy, bougainvillea and mountains in the sun"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-02-48e7d332.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#d8b9ad"
+     "c": "#d8b9ad",
+     "alt": "An outdoor wedding ceremony under a palm tree, mountains behind it"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-03-5fc5d749.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#9b7e61"
+     "c": "#9b7e61",
+     "alt": "A bride and groom holding hands in front of bright pink bougainvillea"
     }
    ]
   },
@@ -1736,19 +1881,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-27-5cc8a9ad.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#d9dacb"
+     "c": "#d9dacb",
+     "alt": "A bride in a long veil with a white bouquet on a porch"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-26-fd0defbd.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#adb69d"
+     "c": "#adb69d",
+     "alt": "A bride on a porch with her train spread across the boards"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-28-2a69301f.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#b5bca4"
+     "c": "#b5bca4",
+     "alt": "A bride smiling back over her shoulder on a white porch"
     }
    ]
   },
@@ -1760,19 +1908,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-44-d25ab741.jpg",
      "w": 1200,
      "h": 1679,
-     "c": "#777542"
+     "c": "#777542",
+     "alt": "A bride from behind in a low-backed dress beside a tall hedge"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-45-20ed35b2.jpg",
      "w": 1200,
      "h": 1679,
-     "c": "#aaae76"
+     "c": "#aaae76",
+     "alt": "A bride and groom laughing and holding hands on a garden path"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-46-3635b2a6.jpg",
      "w": 1200,
      "h": 1679,
-     "c": "#7a734c"
+     "c": "#7a734c",
+     "alt": "A groom kissing his bride’s head beside a tall green hedge"
     }
    ]
   },
@@ -1784,19 +1935,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-63-75ca6933.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#8b884c"
+     "c": "#8b884c",
+     "alt": "A bride and groom standing close between palm plants"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-62-877debc0.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#909567"
+     "c": "#909567",
+     "alt": "A bride alone on a garden path lined with palms"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-64-ff9eeedd.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#a9a580"
+     "c": "#a9a580",
+     "alt": "A bride and groom from behind, arms around each other by long wooden tables"
     }
    ]
   },
@@ -1808,19 +1962,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-32-2a056d6c.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#a9a88a"
+     "c": "#a9a88a",
+     "alt": "A bride from behind leading a white horse across a lawn"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-33-8bc02b7c.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#b2b89d"
+     "c": "#b2b89d",
+     "alt": "A bride touching a white horse’s face, palm trees and hills behind her"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-34-cc1be142.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#b1beb0"
+     "c": "#b1beb0",
+     "alt": "A bride with a dark red and orange bouquet beside a white horse"
     }
    ]
   },
@@ -1832,19 +1989,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-68-da4db38c.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#cacbc8"
+     "c": "#cacbc8",
+     "alt": "A bride and groom nose to nose under her veil"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-69-9f8bad08.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#9f967d"
+     "c": "#9f967d",
+     "alt": "A bride and groom laughing in the middle of their wedding party"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-70-89532a1c.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#a08e60"
+     "c": "#a08e60",
+     "alt": "A groom with his forehead against his bride’s, low sun behind them"
     }
    ]
   },
@@ -1856,19 +2016,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-24-35d2e573.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#9f9d93"
+     "c": "#9f9d93",
+     "alt": "Bridesmaids in bright colors lined up with the bride beside a pool"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-23-9417a363.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#9c866f"
+     "c": "#9c866f",
+     "alt": "A bride holding hands with her bridesmaids in pink, yellow, blue and green"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-25-77596853.jpg",
      "w": 1200,
      "h": 960,
-     "c": "#797b76"
+     "c": "#797b76",
+     "alt": "A bride and her bridesmaids walking beside a pool in bright dresses"
     }
    ]
   },
@@ -1880,19 +2043,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-53-4d79368c.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#c2c2bb"
+     "c": "#c2c2bb",
+     "alt": "Bridesmaids leaning over a balcony above the groomsmen, desert mountains behind"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-55-ecbc709c.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#d6dad6"
+     "c": "#d6dad6",
+     "alt": "Bridesmaids on a balcony and groomsmen below at a Spanish-style house"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-54-1e0bf26f.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#c8cfcb"
+     "c": "#c8cfcb",
+     "alt": "Groomsmen lifting the groom up toward the bride on the balcony"
     }
    ]
   },
@@ -1904,19 +2070,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-56-f6523657.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#bac2a2"
+     "c": "#bac2a2",
+     "alt": "A groom in a navy suit buttoning his jacket at sunset"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-58-04e5b4a4.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#e6e7df"
+     "c": "#e6e7df",
+     "alt": "A bride with long dark hair looking down at her white bouquet by a lake"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-57-d32ee1f4.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#bfc4aa"
+     "c": "#bfc4aa",
+     "alt": "A groom dipping his bride for a kiss, low sun behind them"
     }
    ]
   },
@@ -1928,19 +2097,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-17-022ecfb7.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#d4ddbd"
+     "c": "#d4ddbd",
+     "alt": "A groom in a dusty rose jacket fastening his cuff"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-18-f0994d44.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#c2c3b2"
+     "c": "#c2c3b2",
+     "alt": "A groom resting his head on his bride’s shoulder"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-19-a3eb89a7.jpg",
      "w": 1200,
      "h": 1800,
-     "c": "#ccd5b9"
+     "c": "#ccd5b9",
+     "alt": "A bride with short curls smiling down at her bouquet"
     }
    ]
   },
@@ -1952,19 +2124,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-47-c4823055.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#bab09c"
+     "c": "#bab09c",
+     "alt": "A bride and groom beside an old wooden cabin in late sun"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-48-e1516d04.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#c4b9a6"
+     "c": "#c4b9a6",
+     "alt": "A bride and groom laughing and holding hands outside a wooden cabin"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-49-ae5ba0cf.jpg",
      "w": 1200,
      "h": 1680,
-     "c": "#afa28a"
+     "c": "#afa28a",
+     "alt": "A bride and groom kissing beside a wooden cabin at sunset"
     }
    ]
   },
@@ -1976,19 +2151,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-29-0fba6d4e.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#ccba9c"
+     "c": "#ccba9c",
+     "alt": "A couple kissing in shallow water at sunset"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-30-6fc373e8.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#d7ccb8"
+     "c": "#d7ccb8",
+     "alt": "A couple running through shallow water holding hands"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-31-d8b2ef9f.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#d5c7b0"
+     "c": "#d5c7b0",
+     "alt": "A man lifting his partner for a kiss in the shallow water"
     }
    ]
   },
@@ -2000,19 +2178,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-50-192a3cb8.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#767766"
+     "c": "#767766",
+     "alt": "A bride and groom cheering as they walk back up the aisle"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-51-4a58f85b.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#d1d1a5"
+     "c": "#d1d1a5",
+     "alt": "A groom kissing his bride over a large bouquet"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-52-bfceb47f.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#afb280"
+     "c": "#afb280",
+     "alt": "A bride raising her bouquet beside her groom, guests cheering behind them"
     }
    ]
   },
@@ -2024,19 +2205,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-41-e8323f7c.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#ccbb7f"
+     "c": "#ccbb7f",
+     "alt": "A man carrying his partner in a blue dress through a sunny field"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-43-49f7796c.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#c2b077"
+     "c": "#c2b077",
+     "alt": "A couple kissing in a field of tall grass at golden hour"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-42-6266b892.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#a89355"
+     "c": "#a89355",
+     "alt": "A couple in the distance under a tree in golden light"
     }
    ]
   },
@@ -2048,19 +2232,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-35-7c27ee91.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#c9c797"
+     "c": "#c9c797",
+     "alt": "A couple holding each other in front of yellow wildflowers"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-36-3eac63b1.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#b2ad9d"
+     "c": "#b2ad9d",
+     "alt": "A couple with their foreheads together, the sun between them"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-37-9f6925a1.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#c6c5a3"
+     "c": "#c6c5a3",
+     "alt": "A man spinning his partner in a yellow dress on a hillside trail"
     }
    ]
   },
@@ -2072,19 +2259,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-38-6ddea752.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#c3b392"
+     "c": "#c3b392",
+     "alt": "A woman on her partner’s back, kissing his cheek, on a sandy trail"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-39-ff103b07.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#c1b196"
+     "c": "#c1b196",
+     "alt": "A couple holding each other on a sandy trail below a bluff"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-40-0da7b9f4.jpg",
      "w": 1200,
      "h": 1500,
-     "c": "#cfbfa5"
+     "c": "#cfbfa5",
+     "alt": "A couple kissing in low sun on a sandy trail"
     }
    ]
   },
@@ -2096,19 +2286,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-77-b8297990.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#b8b5a9"
+     "c": "#b8b5a9",
+     "alt": "A woman in a white dress leading her partner down a quiet road"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-78-59b0742e.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#cbc0a6"
+     "c": "#cbc0a6",
+     "alt": "A couple walking through tall grass in soft light"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-79-1c1a37d9.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#e5dac1"
+     "c": "#e5dac1",
+     "alt": "A couple holding each other on a quiet road, laughing"
     }
    ]
   },
@@ -2120,19 +2313,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-74-98aa63df.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#81866d"
+     "c": "#81866d",
+     "alt": "Groomsmen in tuxedos carrying the groom and laughing"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-75-6f4da632.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#9a9082"
+     "c": "#9a9082",
+     "alt": "A groom in a tuxedo in front of large wooden doors"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-76-4a9efb63.jpg",
      "w": 1200,
      "h": 1200,
-     "c": "#6d7a4c"
+     "c": "#6d7a4c",
+     "alt": "Groomsmen in tuxedos walking under a tree"
     }
    ]
   },
@@ -2144,19 +2340,22 @@
      "src": "elementfield/111157622/los-angeles-wedding-photographer-65-0d296c2e.jpg",
      "w": 1200,
      "h": 800,
-     "c": "#7c7b72"
+     "c": "#7c7b72",
+     "alt": "A wedding invitation with a gold wax seal, white petals around it"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-66-28fa317f.jpg",
      "w": 1200,
      "h": 800,
-     "c": "#5a5e5b"
+     "c": "#5a5e5b",
+     "alt": "Wedding rings and a gold wax seal on an invitation"
     },
     {
      "src": "elementfield/111157622/los-angeles-wedding-photographer-67-6d3c2ffb.jpg",
      "w": 1200,
      "h": 800,
-     "c": "#1d1e1a"
+     "c": "#1d1e1a",
+     "alt": "Two gold wedding rings on a white peony"
     }
    ]
   }
@@ -2170,19 +2369,22 @@
      "src": "elementfield/41671422/1a796965206732d0a353ebef4a2d6c76-f6718579.jpg",
      "w": 2500,
      "h": 3124,
-     "c": "#856e53"
+     "c": "#856e53",
+     "alt": "A couple laughing together on a studio floor, hands on her pregnant belly"
     },
     {
      "src": "elementfield/41671422/5736f97d57678c3a6d386c17a66f2e83-a503419a.jpg",
      "w": 2500,
      "h": 3750,
-     "c": "#b5a694"
+     "c": "#b5a694",
+     "alt": "A man kissing his partner’s head, both of them holding her pregnant belly"
     },
     {
      "src": "elementfield/41671422/1c09b7a75f4684cdab9afb6ae043fa38-57b4c369.jpg",
      "w": 2500,
      "h": 3742,
-     "c": "#cec1b1"
+     "c": "#cec1b1",
+     "alt": "An expecting mother walking barefoot in window light in a loose white shirt"
     }
    ]
   },
@@ -2194,7 +2396,8 @@
      "src": "elementfield/16871422/los-angeles-family-photographer-8cd5f514.jpg",
      "w": 2500,
      "h": 2000,
-     "c": "#d8d3bd"
+     "c": "#d8d3bd",
+     "alt": "A mother with two young children in a field of dry grass"
     }
    ]
   },
@@ -2206,19 +2409,22 @@
      "src": "places/shoots/maternity-studio-los-angeles-790a0d9c8f.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#7a644a"
+     "c": "#7a644a",
+     "alt": "An expecting mother in a sparkling brown two-piece, sitting in window light"
     },
     {
      "src": "places/shoots/maternity-studio-los-angeles-f8c951f2f9.jpg",
      "w": 1500,
      "h": 1875,
-     "c": "#6e5a40"
+     "c": "#6e5a40",
+     "alt": "An expecting mother by a sunny window, both hands on her belly"
     },
     {
      "src": "places/shoots/maternity-studio-los-angeles-0b3da8399c.jpg",
      "w": 1500,
      "h": 2248,
-     "c": "#8a7858"
+     "c": "#8a7858",
+     "alt": "An expecting mother on the floor of a sunlit studio, eyes closed"
     }
    ]
   },
@@ -2230,19 +2436,22 @@
      "src": "elementfield/41671422/0bd0a3d933f1bad25348ba6546a289ac-13e2dc0d.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#696763"
+     "c": "#696763",
+     "alt": "An expecting mother in white on a stool by a curtain, in black and white"
     },
     {
      "src": "elementfield/41671422/c99d35f4ebd9046999c1e69102ab6dd0-409018ee.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#8f8e8a"
+     "c": "#8f8e8a",
+     "alt": "An expecting mother in an open white shirt, looking at the camera, in black and white"
     },
     {
      "src": "elementfield/41671422/4e619ae66e54dee15d7940dcbaf53825-f0ac173d.jpg",
      "w": 1500,
      "h": 1876,
-     "c": "#d0d0d0"
+     "c": "#d0d0d0",
+     "alt": "An expecting mother in white looking toward the light, in black and white"
     }
    ]
   },
@@ -2254,7 +2463,8 @@
      "src": "elementfield/41671422/75ba941187c01f6ba6e93da33745def2-044525ba.jpg",
      "w": 2500,
      "h": 3125,
-     "c": "#e5e3db"
+     "c": "#e5e3db",
+     "alt": "An expecting mother in a long pale dress in the waves"
     }
    ]
   },
@@ -2266,19 +2476,22 @@
      "src": "elementfield/41671422/8d0e81d5459cbc8396c28b54ef493a3a-f204061b.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#889071"
+     "c": "#889071",
+     "alt": "A mother walking across a lawn with two young children"
     },
     {
      "src": "elementfield/41671422/51c4778d3fd5fddd70abb34bebde458f-2bb218a6.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#aab0aa"
+     "c": "#aab0aa",
+     "alt": "A toddler with a bow and a green outfit, standing on stone steps"
     },
     {
      "src": "elementfield/41671422/a4b6b55108e4a506fe58dc7c114c4624-d9059a55.jpg",
      "w": 1500,
      "h": 2250,
-     "c": "#959b8d"
+     "c": "#959b8d",
+     "alt": "A child in a denim jacket sitting on stone steps"
     }
    ]
   },
@@ -2290,19 +2503,22 @@
      "src": "elementfield/41671422/e940dea9df516a4d0280d8718c2b7c8c-bddd5618.jpg",
      "w": 2500,
      "h": 3748,
-     "c": "#e6e3de"
+     "c": "#e6e3de",
+     "alt": "An expecting couple standing in the shallow water at the beach"
     },
     {
      "src": "elementfield/41671422/48edb7ae05f1c9866bc65d45acd52de6-eeaf92fb.jpg",
      "w": 2500,
      "h": 3748,
-     "c": "#cec5b7"
+     "c": "#cec5b7",
+     "alt": "An expecting mother in white lace and a flower crown on a stony beach"
     },
     {
      "src": "elementfield/41671422/746490f8ae8b848d9e117f1b5e3b30c2-1c181008.jpg",
      "w": 2500,
      "h": 3125,
-     "c": "#cec1ae"
+     "c": "#cec1ae",
+     "alt": "An expecting couple kissing on a stony beach in low sun"
     }
    ]
   },
@@ -2314,13 +2530,15 @@
      "src": "elementfield/41671422/08ebdf085dd57e397e2af6a30cb24468-eb264c2e.jpg",
      "w": 1500,
      "h": 1071,
-     "c": "#a19b6d"
+     "c": "#a19b6d",
+     "alt": "A family on the grass, a child swinging between the parents and a baby in arms"
     },
     {
      "src": "elementfield/41671422/674b17c5b8167a14175ecf958794bda6-b85488cd.jpg",
      "w": 1500,
      "h": 1875,
-     "c": "#999c73"
+     "c": "#999c73",
+     "alt": "A child running across the grass, two parents behind"
     }
    ]
   },
@@ -2332,13 +2550,15 @@
      "src": "elementfield/41671422/537f7a8ba28cce438847934768eb25d7-b9640cca.jpg",
      "w": 2500,
      "h": 3125,
-     "c": "#d7ccb3"
+     "c": "#d7ccb3",
+     "alt": "A man kneeling to kiss his partner’s pregnant belly on the beach"
     },
     {
      "src": "elementfield/41671422/f759f637558bd4b272c78140068104c9-0e1590bd.jpg",
      "w": 2500,
      "h": 2000,
-     "c": "#d3c2a1"
+     "c": "#d3c2a1",
+     "alt": "An expecting couple holding hands in the waves beside tall rocks"
     }
    ]
   }
@@ -2352,7 +2572,8 @@
      "src": "elementfield/102255732/manhattan-beach-photographer-032-424b9be5.jpg",
      "w": 2200,
      "h": 1467,
-     "c": "#d5caa6"
+     "c": "#d5caa6",
+     "alt": "Manhattan Beach and its pier from the air at sunset"
     }
    ]
   },
@@ -2364,7 +2585,8 @@
      "src": "elementfield/341255732/manhattan-beach-photographer-008-8e6fba1c.jpg",
      "w": 2200,
      "h": 1467,
-     "c": "#1d5764"
+     "c": "#1d5764",
+     "alt": "Two surfers in dark, foamy water, seen from straight above"
     }
    ]
   },
@@ -2376,7 +2598,8 @@
      "src": "elementfield/051255732/manhattan-beach-photographer-035-20340eac.jpg",
      "w": 2200,
      "h": 1467,
-     "c": "#c5875d"
+     "c": "#c5875d",
+     "alt": "Surfers waiting for a wave in gold and pink evening light"
     }
    ]
   },
@@ -2388,19 +2611,22 @@
      "src": "elementfield/171255732/manhattan-beach-photographer-006-4c03744c.jpg",
      "w": 1235,
      "h": 2200,
-     "c": "#325355"
+     "c": "#325355",
+     "alt": "Manhattan Beach Pier from straight above, waves breaking on both sides"
     },
     {
      "src": "elementfield/871255732/manhattan-beach-photographer-036-867eb46d.jpg",
      "w": 1760,
      "h": 2200,
-     "c": "#913f07"
+     "c": "#913f07",
+     "alt": "A deep orange sunset over a black ocean"
     },
     {
      "src": "elementfield/581255732/manhattan-beach-photographer-017-4a134fed.jpg",
      "w": 1236,
      "h": 2200,
-     "c": "#000000"
+     "c": "#000000",
+     "alt": "A boat and its white wake on black water, seen from straight above"
     }
    ]
   },
@@ -2412,7 +2638,197 @@
      "src": "elementfield/951024622/db1e66acf2692b04081811e96724c535-82c311e0.jpg",
      "w": 2500,
      "h": 1668,
-     "c": "#cbbf9f"
+     "c": "#cbbf9f",
+     "alt": "Dodger Stadium from the air in low gold light, downtown Los Angeles behind it"
+    }
+   ]
+  }
+ ],
+ "maternity": [
+  {
+   "id": "silk",
+   "paper": "#0d0d0b",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-611ebf962f.jpg",
+     "w": 1500,
+     "h": 1876,
+     "c": "#0d0d0b",
+     "alt": "An expecting mother wrapped in white fabric that flies up behind her, on black"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-fe63d5e460.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#0d0d0b",
+     "alt": "An expecting mother in white, a length of fabric billowing beside her, on black"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-bd4ffc2801.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#0e0e0c",
+     "alt": "An expecting mother in profile, white fabric trailing far behind her, on black"
+    }
+   ]
+  },
+  {
+   "id": "peach",
+   "paper": "#0b0c0a",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-3d5c6d18e7.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#0b0c0a",
+     "alt": "An expecting mother in pale peach silk, the fabric lifting behind her, on dark blue"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-7d6ebdba84.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#191718",
+     "alt": "An expecting mother in profile, peach fabric flying behind her"
+    }
+   ]
+  },
+  {
+   "id": "arch",
+   "paper": "#e2e1df",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-33bcae7c11.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#e2e1df",
+     "alt": "An expecting mother in white knit standing in a white archway"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-91c2eac087.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#e8e9ed",
+     "alt": "An expecting mother in white, a shirt off her shoulders, beside tall green leaves"
+    }
+   ]
+  },
+  {
+   "id": "tulle",
+   "paper": "#070603",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-1e9fa12f48.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#070603",
+     "alt": "An expecting mother in sheer pale fabric that curls around her, on black"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-db79cb2a20.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#060606",
+     "alt": "An expecting mother with pale fabric rising above her head, on black"
+    }
+   ]
+  },
+  {
+   "id": "curls",
+   "paper": "#cacac0",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-d938a40723.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#cacac0",
+     "alt": "An expecting mother with long curls in black lace, smiling"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-175a15c55d.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#e9e9e9",
+     "alt": "A man kissing his partner’s pregnant belly, in black and white"
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "paper": "#d0d7d8",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-1ec778093a.jpg",
+     "w": 1600,
+     "h": 1067,
+     "c": "#d0d7d8",
+     "alt": "An expecting mother in a long pale dress standing in the ocean at sunset"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-46332839f4.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#f8f7f3",
+     "alt": "An expecting mother in a long pale dress in bright waves"
+    }
+   ]
+  },
+  {
+   "id": "yellow",
+   "paper": "#8eb0be",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-3b35d3350a.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#8eb0be",
+     "alt": "An expecting mother in a long yellow satin dress on an ocean bluff"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-fb3fe97f46.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#e9ebe8",
+     "alt": "A man holding his partner in a yellow dress, both hands on her pregnant belly"
+    }
+   ]
+  },
+  {
+   "id": "pink",
+   "paper": "#ece8e7",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-754058da12.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#ece8e7",
+     "alt": "An expecting couple in pink laughing on a stony beach"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-0383cee73a.jpg",
+     "w": 1600,
+     "h": 1067,
+     "c": "#f7f6f5",
+     "alt": "A man leading his partner in a long pink dress along a stony beach"
+    }
+   ]
+  },
+  {
+   "id": "dusk",
+   "paper": "#fdfefe",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-3de86f0d80.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#fdfefe",
+     "alt": "An expecting mother in silhouette, the ocean shining behind her"
+    },
+    {
+     "src": "places/shoots/maternity-photographer-los-angeles-3d9cb32ad5.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#b7b2b2",
+     "alt": "An expecting mother in a floral dress above the ocean under gray clouds"
     }
    ]
   }

@@ -1,5 +1,5 @@
 import { places } from '@/lib/places';
-import { EMAIL, SITE, social } from '@/lib/site';
+import { EMAIL, photoUrl, SITE, social, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
 const BUSINESS = `${SITE}/#business`;
@@ -9,7 +9,7 @@ const services = [
   ['Wedding photography', '/weddings/'],
   ['Engagement photography', '/weddings/'],
   ['Family photography', '/maternity-family/'],
-  ['Maternity photography', '/maternity-family/'],
+  ['Maternity photography', '/maternity/'],
   ['Portrait and branding photography', '/portrait-branding/'],
   ['Fashion and editorial photography', '/portrait-branding/'],
   ['Aerial photography', '/aerials/'],
@@ -58,4 +58,16 @@ export const service = (name: string, path: string) => ({
   url: SITE + path,
   provider: { '@id': BUSINESS },
   areaServed: places.map((p) => `${p.name}, California`),
+});
+
+/** The photos on a gallery page, with the same words as their alt text. */
+export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name,
+  url: SITE + path,
+  author: { '@id': PERSON },
+  image: sets.flatMap((s) =>
+    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: photoUrl(p), width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins' })),
+  ),
 });

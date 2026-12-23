@@ -4,9 +4,31 @@ export const EMAIL = 'photo@brandonbibbins.com';
 export const BOOKING = 'Now booking 2027';
 export const SITE = 'https://www.brandonbibbins.com';
 
-export type Photo = { src: string; w: number; h: number; c: string };
+export type Photo = { src: string; w: number; h: number; c: string; alt?: string };
+
+/** A page that sets its own `openGraph` replaces the one in app/layout.tsx, so each one starts from this. */
+export const OG = { type: 'website', siteName: 'Brandon Bibbins Photography', locale: 'en_US', url: './' } as const;
+
+/** Search results cut titles at about 60 characters, so a long one goes without my name on the end. */
+export const pageTitle = (title: string) => (title.length > 44 ? { absolute: title } : title);
+
 /** One shoot. `paper` is the color of its backdrop. */
-export type PhotoSet = { id: string; kind?: string; paper: string; photos: Photo[] };
+/** `full` opens a single photo to the whole screen as you scroll. */
+export type PhotoSet = { id: string; kind?: string; full?: boolean; paper: string; photos: Photo[] };
+
+/** A photo placed on a page. `at` is the part to keep in view when it is cropped. */
+export type Pic = { photo: Photo; alt: string; href: string; at?: string };
+
+/** How wide each kind of spread shows its photos. */
+export const SIZES = {
+  wide: '100vw',
+  full: '86vh',
+  one: '(max-width: 800px) 100vw, 60vw',
+  row: '(max-width: 800px) 100vw, 45vw',
+  strip: '(max-width: 800px) 100vw, 34vw',
+  left: '(max-width: 800px) 100vw, 60vw',
+  right: '(max-width: 800px) 100vw, 60vw',
+};
 
 export const photoUrl = (p: Pick<Photo, 'src'>) => CDN + p.src;
 

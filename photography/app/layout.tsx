@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { INTRO_SCRIPT } from '@/lib/intro';
 import { site } from '@/lib/schema';
-import { SITE } from '@/lib/site';
+import { OG, SITE } from '@/lib/site';
 import './site.css';
 
 const display = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display' });
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: 'Brandon Bibbins | Los Angeles Wedding & Fashion Photographer', template: '%s | Brandon Bibbins' },
   description:
     'Brandon Bibbins photographs weddings, families, portraits and fashion in Los Angeles and the South Bay, on film and digital. Now booking 2027.',
-  openGraph: { type: 'website', siteName: 'Brandon Bibbins Photography', locale: 'en_US', images: ['/og.jpg'] },
+  openGraph: { ...OG, images: ['/og.jpg'] },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
 };
 

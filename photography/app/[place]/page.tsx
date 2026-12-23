@@ -9,7 +9,7 @@ import Questions from '@/components/Questions';
 import { stories } from '@/lib/content';
 import { places } from '@/lib/places';
 import { crumbs } from '@/lib/schema';
-import { photoUrl } from '@/lib/site';
+import { OG, pageTitle, photoUrl } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 
 export const dynamicParams = false;
@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = places.find((p) => p.slug === place);
   if (!page) return {};
   return {
-    title: page.title,
+    title: pageTitle(page.title),
     description: page.description,
     alternates: { canonical: `/${page.slug}/` },
-    openGraph: { title: page.title, description: page.description, images: [photoUrl(page.cover)] },
+    openGraph: { ...OG, title: page.title, description: page.description, images: [photoUrl(page.cover)] },
   };
 }
 

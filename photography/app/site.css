@@ -202,27 +202,25 @@ button {
 .bar-name path {
   fill: var(--page);
 }
-body:has(.deck) .bar {
-  background: none;
-  transition: color 0.4s;
-}
 html[data-ink='light'] .bar:not([data-open='true']) {
   color: #fff;
 }
 html[data-ink='light'] .bar:not([data-open='true']) .bar-name path {
   fill: #000;
 }
-/* On the footer the menu crosses the white letters, so it inverts too. */
-html[data-ink='invert'] .bar:not([data-open='true']) {
-  color: #fff;
-  mix-blend-mode: difference;
-}
-html[data-ink='invert'] .bar:not([data-open='true']) .bar-name path {
-  fill: #000;
-}
 /* Over the opening the photos pass under a haze the color of the studio. */
 body:has(.walk) .bar:not([data-open='true']) {
   background: linear-gradient(#dfdedc 72%, #dfdedc00);
+}
+/* Weddings and Maternity open on a dark photo, so there the menu is white. */
+html[data-ink='light'] body .bar:not([data-open='true']),
+html:not([data-walk]) body:has(.aisle, .window) .bar:not([data-open='true']) {
+  background: linear-gradient(#0009, #0000);
+  color: #fff;
+}
+html[data-ink='light'] .bar:not([data-open='true']) .bar-name path,
+html:not([data-walk]) body:has(.aisle, .window) .bar:not([data-open='true']) .bar-name path {
+  fill: #000;
 }
 html[data-walk='off'] body .bar:not([data-open='true']) {
   background: var(--page);
@@ -300,209 +298,6 @@ html[data-walk='cover'] .bar:not([data-open='true']) .bar-name:not(:focus-visibl
   .bar-toggle {
     padding: 10px 0;
     line-height: 1.5rem;
-  }
-}
-
-/* Full-screen slides: Weddings and Families.
-   Phones get lvh for the pictures and svh for the steps, so nothing jumps when the address bar hides. */
-html[data-snap] {
-  scroll-snap-type: y mandatory;
-}
-html[data-snap] .foot {
-  scroll-snap-align: start;
-}
-.deck {
-  position: relative;
-}
-.deck-stop {
-  position: absolute;
-  top: calc(var(--i) * 100svh);
-  width: 1px;
-  height: 100svh;
-  pointer-events: none;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-.slide {
-  --in: 1;
-  --out: 0;
-  --low: calc(100lvh - 100svh);
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  height: 100svh;
-  overflow: clip;
-}
-.pane {
-  position: relative;
-  overflow: clip;
-}
-.pane img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--at);
-}
-.slide-window .pane,
-.slide-title {
-  grid-area: 1 / 1;
-}
-/* White menu words need something to sit on, and so do the titles. */
-.pane::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.slide[data-ink='light'] .pane::after {
-  background: linear-gradient(#0008, #0000 150px);
-}
-.slide:has(.slide-title) .pane::after {
-  background: linear-gradient(#0000 62%, #0006);
-}
-.slide[data-ink='light']:has(.slide-title) .pane::after {
-  background: linear-gradient(#0008, #0000 150px 62%, #0006);
-}
-.slide-title {
-  position: absolute;
-  bottom: calc(var(--low) + clamp(20px, 4svh, 48px));
-  left: calc(var(--edge) - 0.04em);
-  z-index: 1;
-  overflow: clip;
-  color: #fff;
-  font-size: clamp(3.4rem, min(12.2vw, 27svh), 15rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-.slide-line {
-  display: block;
-  padding: 0 0.06em 0.14em 0.04em;
-}
-.credits {
-  grid-auto-flow: row;
-  align-content: space-between;
-  gap: 40px;
-  padding: calc(76px + 9svh) var(--edge) calc(var(--low) + clamp(28px, 6svh, 64px));
-}
-.credits h2 {
-  color: var(--quiet);
-  font: 400 1rem/1.62 var(--text);
-  letter-spacing: 0;
-}
-.credits > div p {
-  max-width: 22em;
-  font-size: clamp(1.7rem, min(4.1vw, 7.4svh), 4.6rem);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-  text-wrap: pretty;
-}
-.slide .press {
-  padding: 0;
-}
-.slide .press p {
-  max-width: 44em;
-  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
-  line-height: 1.5;
-}
-
-/* One stage, slides stacked on it. */
-.deck[data-live] {
-  height: calc(var(--n) * 100svh + 100lvh);
-  background: #000;
-}
-[data-live] .deck-stage {
-  position: sticky;
-  top: 0;
-  height: 100lvh;
-  overflow: clip;
-}
-[data-live] .slide {
-  position: absolute;
-  inset: 0;
-  height: auto;
-  isolation: isolate;
-  pointer-events: none;
-}
-/* Fully covered. Still there for the Tab key. */
-[data-live] .slide[data-past] {
-  opacity: 0;
-}
-[data-live] .slide[data-now] {
-  pointer-events: auto;
-}
-[data-live] .slide[data-far] img {
-  display: none;
-}
-/* Leaving: the slide tips back into the dark while the next one covers it. */
-[data-live] .slide {
-  transform: perspective(170vh) rotateX(calc(var(--out) * 9deg)) scale(calc(1 - var(--out) * 0.09));
-}
-[data-live] .slide::after {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background: #000;
-  opacity: calc(var(--out) * 0.55);
-  pointer-events: none;
-}
-/* Arriving. Two photos close like doors, one from below and one from above. */
-[data-live] .pane {
-  --go: calc(1 - var(--in));
-}
-[data-live] .slide-split .pane {
-  transform: translateY(calc(var(--go) * 100.5%));
-}
-[data-live] .slide-split .pane:nth-child(2) {
-  transform: translateY(calc(var(--go) * -100.5%));
-}
-[data-live] .slide-split .pane img {
-  transform: translateY(calc(var(--go) * -55%)) scale(calc(1 + var(--go) * 0.12));
-}
-[data-live] .slide-split .pane:nth-child(2) img {
-  transform: translateY(calc(var(--go) * 55%)) scale(calc(1 + var(--go) * 0.12));
-}
-/* Three photos rise one after the other. */
-[data-live] .slide-rise .pane {
-  --go: calc(1 - clamp(0, var(--in) * 1.5 - var(--late, 0), 1));
-  transform: translateY(calc(var(--go) * 100.5%));
-}
-.slide-rise .pane:nth-child(2) {
-  --late: 0.25;
-}
-.slide-rise .pane:nth-child(3) {
-  --late: 0.5;
-}
-/* One photo opens like a window. */
-[data-live] .slide-window .pane {
-  clip-path: inset(calc(var(--go) * 50%) calc(var(--go) * 34%));
-}
-[data-live] .slide-window .pane img {
-  transform: scale(calc(1 + var(--go) * 0.35));
-}
-/* A page of words slides up over the last photo. */
-.slide-sheet {
-  background: var(--page);
-}
-[data-live] .slide.slide-sheet {
-  transform: translateY(calc((1 - var(--in)) * 100%)) perspective(170vh) rotateX(calc(var(--out) * 9deg)) scale(calc(1 - var(--out) * 0.09));
-}
-[data-live] .slide-line {
-  transform: translateY(125%);
-  transition: transform 0.45s var(--slow);
-}
-[data-live] [data-now] .slide-line {
-  transform: none;
-  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-}
-/* Upright screens: one photo to a slide. */
-@media (max-aspect-ratio: 4 / 5) {
-  .pane:not([data-lead]) {
-    display: none;
-  }
-  .slide-title {
-    font-size: clamp(3.8rem, 20vw, 10rem);
   }
 }
 
@@ -868,6 +663,348 @@ html[data-intro='on'] .stage {
   .print,
   .line {
     visibility: hidden;
+  }
+}
+
+/* What the scenes on Weddings, Families and Maternity share: the way to book, in the corner of the first screen. */
+.scene-ask {
+  position: absolute;
+  z-index: 120;
+  bottom: 28px;
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  opacity: var(--ask, 1);
+  visibility: var(--ask-on, visible);
+}
+.scene-ask .button {
+  white-space: nowrap;
+}
+:is(.aisle, .window) .scene-ask {
+  color: #fff;
+}
+:is(.aisle, .window) .scene-ask .button {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+:is(.aisle, .window) .scene-ask .button:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* Weddings: an aisle in real perspective. One unit of --z is the height of the screen, and the eye stands one unit back. */
+.aisle {
+  height: 600svh;
+}
+.aisle .stage {
+  --open: 0;
+  --ask: 1;
+  --high: 82svh;
+  --off: 45vw;
+  perspective: 100svh;
+  background: radial-gradient(90% 60% at 50% 46%, #f4f3f1, var(--studio) 60%, #c6c3c0);
+}
+.hall {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--side) * 1vw), 0, calc(var(--cam) * 100svh));
+  transform-style: preserve-3d;
+}
+/* The cloth on the floor. Drawn short and stretched, so it stays light to draw. */
+.runner {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 46vw;
+  height: 100svh;
+  margin-left: -23vw;
+  background: linear-gradient(90deg, #fff0, #fff 12% 88%, #fff0);
+  transform: rotateX(-90deg) scaleY(8);
+  transform-origin: 50% 0;
+}
+.pew {
+  position: absolute;
+  top: calc(50% - var(--high) / 2);
+  left: calc(50% - var(--high) * var(--r) / 2);
+  width: calc(var(--high) * var(--r));
+  height: var(--high);
+  transform: translate3d(calc(var(--hand) * var(--off)), 0, calc(var(--z) * -100svh)) rotateY(calc(var(--hand) * -36deg));
+  outline: 1px solid transparent;
+}
+.pew img,
+.far img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at, 50% 50%);
+}
+.far {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--z) * -100svh));
+}
+.door {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  transform: rotateY(calc(var(--open) * 100deg));
+  transform-origin: 0 50%;
+}
+.door + .door {
+  right: 0;
+  left: auto;
+  transform: rotateY(calc(var(--open) * -100deg));
+  transform-origin: 100% 50%;
+}
+.door img {
+  width: 100vw;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at);
+}
+.door + .door img {
+  margin-left: -50vw;
+}
+/* A little darker at the foot for the words, and darker all over as it swings out of the light. */
+.door::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 50%, #0009);
+}
+.door-word {
+  position: absolute;
+  z-index: 1;
+  right: 0.02em;
+  bottom: 140px;
+  color: #fff;
+  font: 400 clamp(4rem, min(19vw, 40svh), 24rem) / 1 var(--display);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.door + .door .door-word {
+  right: auto;
+  left: 0;
+}
+
+/* Families: photos in a circle around the word. The letters show again in white on the photos in front. */
+.round {
+  height: 620svh;
+}
+.round .stage {
+  --ask: 1;
+  --high: 66svh;
+  --wide-by: 52vw;
+  --letters: min(20.5vw, 42svh);
+}
+.round-word {
+  position: absolute;
+  z-index: 50;
+  inset: auto 0 12svh;
+  font: 400 var(--letters) / 0.8 var(--display);
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+  opacity: var(--word-on, 1);
+  pointer-events: none;
+}
+.sitter {
+  --tx: calc(var(--x) * var(--wide-by));
+  --ty: calc(var(--y) * 13svh - 1svh);
+  position: absolute;
+  top: calc(50% - var(--high) / 2);
+  left: calc(50% - var(--high) * var(--r) / 2);
+  width: calc(var(--high) * var(--r));
+  height: var(--high);
+  overflow: hidden;
+  transform: translate3d(var(--tx), var(--ty), 0) scale(var(--s));
+}
+.sitter img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Dark enough at the foot for the white letters, on any photo. It comes with the white. */
+.sitter::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(#0000, #000b);
+  opacity: var(--shade, 0);
+}
+/* The same letters in the same place on the screen, whatever the photo is doing. */
+.sitter .round-word {
+  inset: calc(50% - 50svh) auto auto calc(50% - 50vw);
+  display: grid;
+  align-content: end;
+  width: 100vw;
+  height: 100svh;
+  padding-bottom: 12svh;
+  z-index: 1;
+  color: var(--ink);
+  transform: scale(calc(1 / var(--s))) translate3d(calc(var(--tx) * -1), calc(var(--ty) * -1), 0);
+}
+.sitter:not([data-front]) .round-word {
+  display: none;
+}
+/* What the circle opens on. */
+.round-end {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--line-on, 0);
+  visibility: var(--end-on, hidden);
+}
+.round-end img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at, 50% 50%);
+  transform: scale(calc(1.25 - var(--line-on, 0) * 0.25));
+}
+.round-end::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(#0000, #000b);
+}
+.round-line {
+  position: absolute;
+  z-index: 110;
+  inset: auto 0 0;
+  padding: 0 var(--edge) 13svh;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 5.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-wrap: balance;
+  opacity: var(--line-on, 0);
+  pointer-events: none;
+}
+
+/* Maternity: bars of window light widen across the photo and bring the color with them. */
+.window {
+  height: 300svh;
+}
+.window .stage {
+  --sun: 1;
+  background: #1c1a17;
+}
+.window img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 50%;
+}
+.window .window-dark {
+  object-position: 50% 50%;
+}
+[data-live].window .stage:not([data-lit]) .window-light {
+  --bar: 34vmax;
+  --lit: calc(var(--sun) * var(--bar));
+  -webkit-mask: repeating-linear-gradient(118deg, #000 0 calc(var(--lit) - 1.2vmax * (1 - var(--sun))), #0000 var(--lit) var(--bar));
+  mask: repeating-linear-gradient(118deg, #000 0 calc(var(--lit) - 1.2vmax * (1 - var(--sun))), #0000 var(--lit) var(--bar));
+}
+.window .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 55%, #000a);
+  pointer-events: none;
+}
+.window-title {
+  position: absolute;
+  z-index: 1;
+  bottom: 92px;
+  left: calc(var(--edge) - 0.04em);
+  color: #fff;
+  opacity: var(--ask, 1);
+  font-size: clamp(3.6rem, min(15vw, 34svh), 18rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* The pages under those scenes. */
+.page-moves > * + * {
+  margin-top: var(--air);
+}
+.page-moves > :is(.sitters, .facts, .press, .quotes, .venues) {
+  padding-block: 0;
+}
+@media (min-width: 801px) {
+  .page-moves .quotes {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 1.1875rem;
+  }
+}
+.facts-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 14px;
+}
+.facts .facts-go {
+  max-width: none;
+}
+/* Room for a thumb around the smaller links. */
+.facts-go a:not(.button) {
+  padding-block: 10px;
+  margin-block: -6px;
+}
+.story-body dl.rows dt a {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+@media (max-aspect-ratio: 4 / 5) {
+  .scene-ask {
+    bottom: 84px;
+  }
+  .scene-ask p {
+    max-width: 7.6em;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .aisle .stage {
+    --high: min(60svh, 116vw);
+    --off: 47vw;
+  }
+  .door-word,
+  .window-title {
+    bottom: 158px;
+  }
+  .door-word {
+    bottom: 186px;
+  }
+  .window-title {
+    font-size: 21vw;
+  }
+  .round .stage {
+    --high: min(60svh, 112vw);
+    --wide-by: 74vw;
+  }
+  .round-word {
+    bottom: 25svh;
+  }
+  .sitter .round-word {
+    padding-bottom: 25svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.aisle, .round, .window) {
+    height: 100svh;
   }
 }
 
@@ -1241,7 +1378,7 @@ html[data-intro='on'] .stage {
   min-width: 0;
   scroll-margin-top: 90px;
 }
-.sheet button,
+.sheet :is(a, button),
 .wall button {
   display: block;
   min-width: 0;
@@ -1250,7 +1387,7 @@ html[data-intro='on'] .stage {
   background: #f1f0ef;
   cursor: zoom-in;
 }
-.sheet button:focus-visible,
+.sheet :is(a, button):focus-visible,
 .wall button:focus-visible {
   outline-color: #000;
   outline-offset: 3px;
@@ -1272,10 +1409,10 @@ html[data-intro='on'] .stage {
   grid-template-columns: 1fr 2fr;
   margin: 0 var(--edge) 0 auto;
 }
-.sheet-left button:first-child {
+.sheet-left :is(a, button):first-child {
   grid-row: span 2;
 }
-.sheet-right button:first-child {
+.sheet-right :is(a, button):first-child {
   grid-area: 1 / 2 / span 2;
 }
 :is(.sheet-left, .sheet-right) img {
@@ -1286,8 +1423,67 @@ html[data-intro='on'] .stage {
   display: flex;
   padding: 0 var(--edge);
 }
-.sheet-row button {
+.sheet-row :is(a, button) {
   flex: var(--r) 1 0;
+}
+/* Three across share one height, whatever shape each photo is. */
+.sheet-strip a {
+  aspect-ratio: 4 / 5;
+}
+.sheet-strip a img {
+  height: 100%;
+  object-fit: cover;
+}
+/* One photo that takes the whole screen. */
+.sheet-full {
+  align-items: start;
+  scroll-margin-top: 0;
+}
+.sheet-full button {
+  --side: max(0px, 50vw - 50svh * var(--r));
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.sheet-full img {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 100svh * var(--r));
+  height: 100%;
+  margin-inline: auto;
+  object-fit: cover;
+}
+/* On a wide screen the whole photo shows, and the edges of its background carry on to the sides. */
+@media (min-aspect-ratio: 1) {
+  .sheet-full img {
+    -webkit-mask: linear-gradient(90deg, #0000, #0002 4%, #0008 10%, #000d 16%, #000 21%, #000 81%, #000d 85%, #0008 90%, #0002 96%, #0000);
+    mask: linear-gradient(90deg, #0000, #0002 4%, #0008 10%, #000d 16%, #000 21%, #000 81%, #000d 85%, #0008 90%, #0002 96%, #0000);
+  }
+  .sheet-full button::before,
+  .sheet-full button::after {
+    content: '';
+    position: absolute;
+    inset: -40px auto -40px -40px;
+    width: calc(var(--side) + 40px + 24svh);
+    background: var(--pic) 0 0 / 680% 100%;
+    transform: scaleX(-1);
+    filter: blur(18px);
+  }
+  .sheet-full button::after {
+    inset: -40px -40px -40px auto;
+    background-position: 100% 0;
+  }
+}
+/* Nine frames of one roll, like a contact sheet. */
+.sheet-tiles {
+  --gap: 5px;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100% - 2 * var(--edge), 118svh);
+  margin-inline: auto;
+}
+.sheet a {
+  cursor: pointer;
 }
 .sheet-one {
   justify-content: center;
@@ -1338,43 +1534,62 @@ html[data-intro='on'] .stage {
   --by: 0;
   --go: calc(1 - var(--in));
 }
-[data-live] .sheet button {
+[data-live] .sheet :is(a, button) {
   overflow: clip;
   background: none;
   will-change: transform;
 }
 /* The large photo opens like a window while its two small ones slide in beside it. */
-[data-live] :is(.sheet-left, .sheet-right) button:first-child,
-[data-live] :is(.sheet-wide, .sheet-one) button {
+[data-live] :is(.sheet-left, .sheet-right) :is(a, button):first-child,
+[data-live] :is(.sheet-wide, .sheet-one) :is(a, button) {
   clip-path: inset(calc(var(--go) * 32%) calc(var(--go) * 30%));
 }
-[data-live] :is(.sheet-left, .sheet-right) button:first-child img,
-[data-live] :is(.sheet-wide, .sheet-one) button img {
+[data-live] :is(.sheet-left, .sheet-right) :is(a, button):first-child img,
+[data-live] :is(.sheet-wide, .sheet-one) :is(a, button) img {
   transform: scale(calc(1 + var(--go) * 0.4));
 }
-[data-live] .sheet-left button:not(:first-child) {
+[data-live] .sheet-left :is(a, button):not(:first-child) {
   transform: translate(calc(var(--go) * 46vw), calc(var(--by) * 3vh));
 }
-[data-live] .sheet-right button:not(:first-child) {
+[data-live] .sheet-right :is(a, button):not(:first-child) {
   transform: translate(calc(var(--go) * -46vw), calc(var(--by) * 3vh));
 }
 /* Three in a row: the middle one leads and the outer two catch up. */
-[data-live] .sheet-strip button {
+[data-live] .sheet-strip :is(a, button) {
   transform: translateY(calc(var(--go) * 34vh + var(--by) * 3vh));
 }
-[data-live] .sheet-strip button:nth-child(2) {
+[data-live] .sheet-strip :is(a, button):nth-child(2) {
   transform: translateY(calc(var(--go) * 8vh - var(--by) * 5vh));
 }
 /* Mixed shapes swing round to face you. */
-[data-live] .sheet-row button {
+[data-live] .sheet-row :is(a, button) {
   transform: perspective(140vh) translateY(calc(var(--go) * 18vh)) rotateY(calc(var(--go) * 48deg));
 }
-[data-live] .sheet-row button:nth-child(even) {
+[data-live] .sheet-row :is(a, button):nth-child(even) {
   transform: perspective(140vh) translateY(calc(var(--go) * 30vh)) rotateY(calc(var(--go) * -48deg));
 }
 [data-live] .sheet-wide img {
   height: 100svh;
   object-fit: cover;
+}
+/* It arrives as an upright frame, opens to the edges while the page waits, then moves on. */
+[data-live] .sheet-full {
+  --hold: 0;
+  --shut: max(0, 1 - var(--hold) * 1.5);
+}
+/* Its room is there from the start, so the page does not jump when the movement begins. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-full {
+    height: 240svh;
+  }
+}
+[data-live] .sheet-full button {
+  clip-path: inset(0 calc(var(--shut) * var(--side)));
+  transform: scale(calc(1 - var(--shut) * 0.24));
+}
+/* The roll is laid out frame by frame. */
+[data-live] .sheet-tiles div {
+  opacity: clamp(0, (var(--in) * 10.5 - var(--i)) * 6, 1);
 }
 /* The words at the top rise into place, one after the other. */
 .kinds a {
@@ -1400,17 +1615,17 @@ html[data-intro='on'] .stage {
 }
 @media (max-width: 800px) {
   /* One on top opens, the two under it close in from the sides. */
-  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:first-child {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):first-child {
     transform: none;
     clip-path: inset(calc(var(--go) * 26%) calc(var(--go) * 24%));
   }
-  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:first-child img {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):first-child img {
     transform: scale(calc(1 + var(--go) * 0.35));
   }
-  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:nth-child(2) {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(2) {
     transform: translateX(calc(var(--go) * -60vw));
   }
-  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:nth-child(3) {
+  [data-live] .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(3) {
     transform: translateX(calc(var(--go) * 60vw));
   }
   [data-live] .sheet-wide img {
@@ -1901,9 +2116,9 @@ input[type='date']::-webkit-date-and-time-value {
   cursor: pointer;
 }
 .form-check input {
-  width: 18px;
+  width: 24px;
   min-height: 0;
-  height: 18px;
+  height: 24px;
   margin: 0;
   accent-color: #000;
 }
@@ -2388,11 +2603,6 @@ input[type='date']::-webkit-date-and-time-value {
   .chat-x {
     width: 44px;
   }
-  /* These slides have their own booking button, or words the tab would cover. */
-  html:has(.slide[data-now] :is(.slide-ask, .words-go, .questions, .press)) .chat-bar {
-    visibility: hidden;
-    transform: translateY(100px);
-  }
   .chat-panel {
     padding: 20px 20px 18px;
   }
@@ -2413,15 +2623,6 @@ input[type='date']::-webkit-date-and-time-value {
   background: #000;
   color: #fff;
   isolation: isolate;
-}
-main:has(.deck) + .foot {
-  --tall: 100svh;
-  margin-top: 0;
-}
-/* It slides up over the last photo. */
-main:has(.deck[data-live]) + .foot {
-  z-index: 1;
-  margin-top: -100lvh;
 }
 .letters {
   --h: min(var(--tall) - 7rem, 48vw);
@@ -2515,15 +2716,6 @@ main:has(.deck[data-live]) + .foot {
   }
   .foot-links :is(nav a, p) {
     padding: 9px 0;
-  }
-  /* On the slide pages the footer fills the screen, so the letters stay below the menu. */
-  main:has(.deck) + .foot .letters {
-    --h: min(84vw, 100svh - 33rem);
-  }
-}
-@media (max-width: 800px) and (max-height: 640px) {
-  main:has(.deck) + .foot .letters {
-    display: none;
   }
 }
 @media (max-width: 560px) {
@@ -2638,7 +2830,7 @@ main:has(.deck[data-live]) + .foot {
     text-decoration: none;
   }
   /* The first photo runs edge to edge, the other two sit side by side under it. */
-  .sheet:not(.sheet-one, .sheet-wide) {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) {
     display: grid;
     grid-template: none / 1fr 1fr;
     gap: 4px;
@@ -2646,19 +2838,19 @@ main:has(.deck[data-live]) + .foot {
     margin: 0;
     padding: 0;
   }
-  .sheet:not(.sheet-one, .sheet-wide) button {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button) {
     grid-area: auto;
   }
-  .sheet:not(.sheet-one, .sheet-wide) button:first-child,
-  .sheet:not(.sheet-one, .sheet-wide) button:nth-child(even):last-child {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):first-child,
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(even):last-child {
     grid-column: 1 / -1;
   }
-  .sheet:not(.sheet-one, .sheet-wide) button:not(:first-child) img {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):not(:first-child) img {
     height: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
   }
-  .sheet:not(.sheet-one, .sheet-wide) button:nth-child(even):last-child img {
+  .sheet:not(.sheet-one, .sheet-wide, .sheet-tiles, .sheet-full) :is(a, button):nth-child(even):last-child img {
     aspect-ratio: var(--r);
   }
   .sheet-one img {
@@ -2684,123 +2876,6 @@ main:has(.deck[data-live]) + .foot {
     grid-template-columns: 1fr;
   }
 }
-
-/* The same list as a slide: the photo fills the right half. */
-.slide .venues {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  align-items: stretch;
-  padding: 76px 0 0;
-}
-.slide .venues ul {
-  align-self: center;
-  padding: 0 var(--edge) var(--low);
-}
-.slide .venues a {
-  display: block;
-  padding: min(0.55em, 1svh) 0;
-  text-decoration: none;
-}
-.slide .venues-name {
-  display: block;
-  font: 400 clamp(1.6rem, min(2.8vw, 4.9svh), 3.2rem) / 1.1 var(--display);
-  letter-spacing: -0.02em;
-}
-.slide .venues-place {
-  line-height: 1.4;
-}
-.slide .venues-photo {
-  aspect-ratio: auto;
-}
-.slide .venues-thumb {
-  display: none;
-}
-
-/* Words on slides */
-.slide-ask {
-  position: absolute;
-  z-index: 1;
-  left: var(--edge);
-  bottom: calc(var(--low) + 28px);
-}
-.slide:has(.slide-ask) .slide-title {
-  bottom: calc(var(--low) + 92px);
-}
-.slide-ask {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  color: #fff;
-}
-.slide-ask .button {
-  white-space: nowrap;
-}
-.slide-ask p {
-  max-width: 10em;
-  line-height: 1.35;
-  text-shadow: 0 0 14px #000c, 0 0 3px #0008;
-}
-@media (min-width: 801px) {
-  .slide-ask p {
-    max-width: none;
-  }
-}
-.slide-ask .button {
-  border-color: #fff;
-  background: #fff;
-  color: #000;
-}
-.slide-ask .button:hover {
-  background: #000;
-  color: #fff;
-}
-.words .button {
-  border-color: #000;
-  background: #000;
-  color: #fff;
-}
-.words .button:hover {
-  background: #fff;
-  color: #000;
-}
-.words-go {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 32px;
-}
-.slide .quotes {
-  grid-template-columns: 1fr 1fr;
-  padding: 0;
-}
-.slide .quotes blockquote {
-  font-size: clamp(1rem, min(1.55vw, 2.7svh), 1.6rem);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-}
-/* On its side a phone has no room to stack them. */
-@media (max-height: 560px) {
-  .slide-title {
-    font-size: 19svh;
-  }
-  .slide:has(.slide-ask) .slide-title {
-    bottom: calc(var(--low) + 16px);
-  }
-  .slide-ask {
-    right: var(--edge);
-    left: auto;
-    flex-direction: row-reverse;
-  }
-}
-@media (max-aspect-ratio: 4 / 5) {
-  .slide:has(.slide-title) .pane::after {
-    background: linear-gradient(#0000 45%, #0009 85%);
-  }
-  .slide[data-ink='light']:has(.slide-title) .pane::after {
-    background: linear-gradient(#0008, #0000 150px 45%, #0009 85%);
-  }
-}
 /* Questions: a list on place pages, columns on a slide. */
 .questions {
   display: grid;
@@ -2822,93 +2897,6 @@ main:has(.deck[data-live]) + .foot {
   margin-bottom: 2.4em;
   padding: 1em 1.2em;
   background: var(--studio, #dedcda);
-}
-.credits:has(.questions) {
-  align-content: start;
-  gap: clamp(20px, 6svh, 64px);
-}
-.credits:has(.questions) h2 {
-  color: inherit;
-  font: 400 clamp(2.2rem, min(6vw, 11svh), 6.4rem) / 1.05 var(--display);
-  letter-spacing: -0.03em;
-}
-.slide .questions {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: clamp(20px, 5svh, 56px) clamp(28px, 6vw, 110px);
-}
-.credits .questions > div p {
-  max-width: 30em;
-  font-size: clamp(1rem, min(1.4vw, 2.5svh), 1.4rem);
-  line-height: 1.5;
-  letter-spacing: -0.005em;
-}
-.slide .questions h3 {
-  font-size: clamp(1rem, min(1.4vw, 2.5svh), 1.4rem);
-  line-height: 1.5;
-}
-@media (max-aspect-ratio: 4 / 5) {
-  .slide .questions {
-    gap: min(20px, 2.2svh);
-  }
-}
-/* The smallest phones have room for three. */
-@media (max-width: 500px) and (max-height: 720px) {
-  .slide .questions > div:nth-of-type(n + 4) {
-    display: none;
-  }
-}
-@media (max-height: 560px) {
-  .credits:has(.questions) {
-    padding-top: 70px;
-    gap: 8px;
-  }
-  .credits:has(.questions) h2 {
-    font-size: 1.7rem;
-  }
-  .slide .questions {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px 28px;
-  }
-  .credits .questions > div p,
-  .slide .questions h3 {
-    font-size: 0.86rem;
-    line-height: 1.35;
-  }
-}
-/* One quote is enough for a small screen. */
-@media (max-width: 800px), (max-height: 560px) {
-  .slide .venues,
-  .slide .quotes {
-    grid-template-columns: 1fr;
-  }
-  .slide .venues-photo,
-  .slide .quotes figure + figure {
-    display: none;
-  }
-  .slide .venues {
-    display: grid;
-  }
-  .slide .venues li + li {
-    margin-top: 0;
-  }
-  .slide .venues a {
-    padding: min(0.55em, 1svh) 0;
-  }
-}
-@media (max-height: 560px) {
-  .slide .venues ul {
-    columns: 2;
-  }
-  .slide .venues li {
-    break-inside: avoid;
-  }
-  .credits {
-    gap: 16px;
-    padding-block: 76px 20px;
-  }
-  .words .press {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

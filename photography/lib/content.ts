@@ -23,7 +23,14 @@ export type Story = {
   body: Block[];
 };
 
-export const galleries = galleriesJson as Record<'portraits' | 'weddings' | 'families' | 'aerials', PhotoSet[]>;
+export const galleries = galleriesJson as Record<'portraits' | 'weddings' | 'families' | 'maternity' | 'aerials', PhotoSet[]>;
+
+const expecting = [...galleries.maternity, ...galleries.families];
+/** The maternity gallery, in page order. Some shoots are in the family gallery too. */
+export const maternity = ['arch', 'sea', 'set-1', 'silk', 'peach', 'tulle', 'set-2', 'yellow', 'pink', 'curls', 'dusk'].map((id) => {
+  const set = expecting.find((s) => s.id === id)!;
+  return id === 'set-1' ? { ...set, photos: set.photos.slice(0, 2) } : set;
+});
 export const stories = storiesJson as unknown as Story[];
 export const venueStories = stories.filter((s) => s.kind !== 'guide');
 export const guides = stories.filter((s) => s.kind === 'guide');

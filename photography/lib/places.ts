@@ -197,7 +197,7 @@ export const places: Place[] = [
       },
       {
         q: 'Do you photograph families as well as weddings here?',
-        a: ['Yes. Family, maternity, engagement and wedding shoots, and portraits for people and brands.', [['Family, maternity', '/maternity-family/'], ['wedding', '/weddings/']]],
+        a: ['Yes. Family, maternity, engagement and wedding shoots, and portraits for people and brands.', [['Family', '/maternity-family/'], ['maternity', '/maternity/'], ['wedding', '/weddings/']]],
       },
     ],
     more: ['wayfarers-chapel-wedding', 'the-odonnell-house-wedding-palm-springs'],

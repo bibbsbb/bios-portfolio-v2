@@ -24,7 +24,7 @@ export const posts: Guide[] = [
     name: 'Four ocean-view wedding venues near Palos Verdes',
     line: 'Where to look now that Wayfarers Chapel is closed',
     description:
-      'Ocean-view wedding venues in Palos Verdes and Redondo Beach I have photographed: La Venta Inn, the Historic Library, Los Verdes and Terranea, and who each one suits.',
+      'Ocean-view wedding venues in Palos Verdes and Redondo Beach I have photographed: La Venta Inn, the Historic Library, Los Verdes and Terranea.',
     cover: no(venta, '039'),
     at: '50% 70%',
     alt: 'A wedding ceremony on the lawn at La Venta Inn, above the South Bay coast under low clouds',

@@ -10,9 +10,9 @@ import { SITE } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 
 export const metadata: Metadata = {
-  title: 'Photoshoot Locations in Los Angeles and the South Bay',
+  title: { absolute: 'Photoshoot Locations in Los Angeles and the South Bay' },
   description:
-    'Places I have photographed around Los Angeles: Malaga Cove, Redondo Beach, El Segundo, downtown, Pasadena City Hall, Malibu and the desert, with light and permits.',
+    'Places I have photographed around Los Angeles: Malaga Cove, Redondo Beach, El Segundo, downtown, Pasadena, Malibu and the desert, with light and permits.',
   alternates: { canonical: '/photoshoot-locations/' },
 };
 
