@@ -83,6 +83,12 @@ export default function Weddings() {
         <Shot id="set-29" n={1} at="50% 75%" alt="Two grooms facing each other at their ceremony in front of a green garden wall lit in blue" />
       </section>
 
+      <section className="slide slide-rise" data-ink="light" aria-label="Chubi and Carl">
+        <Shot id="set-30" n={0} at="50% 35%" alt="Chubi in a purple tunic and green cap, sunlight falling through the trees behind him" />
+        <Shot id="set-30" n={2} lead at="50% 30%" alt="Chubi and Carl kissing in the garden on their wedding day" />
+        <Shot id="set-30" n={1} at="50% 35%" alt="Carl in a long white robe among green plants and purple flowers" />
+      </section>
+
       <section className="slide slide-split" data-ink="light" aria-label="Before the ceremony">
         <Shot id="set-27" n={0} lead alt="A bride in a lace dress in profile against a bright window, in black and white" />
         <Shot id="set-20" n={0} at="50% 40%" alt="A bride in lace sleeves, hands folded, in black and white" />

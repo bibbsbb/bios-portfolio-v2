@@ -54,6 +54,11 @@ export default function Families() {
         <Shot id="set-0" n={0} lead wide at="50% 60%" alt="A mother holding a toddler while her older daughter hugs her, in a field of dry grass" />
       </section>
 
+      <section className="slide slide-split" data-ink="light" aria-label="In the window light">
+        <Shot id="set-8" n={0} lead at="50% 60%" alt="An expecting mother in a brown two-piece sitting on a studio floor, window light across the wall behind her" />
+        <Shot id="set-8" n={1} at="50% 40%" alt="The same mother standing by the window, her hands under her belly" />
+      </section>
+
       <section className="slide slide-split" data-ink="light" aria-label="In the studio">
         <Shot id="set-4" n={0} at="50% 30%" alt="An expecting mother in white silk on a stool, in black and white" />
         <Shot id="set-4" n={1} lead at="50% 20%" alt="The same mother up close, looking toward the light" />

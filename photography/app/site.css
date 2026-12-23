@@ -807,6 +807,8 @@ html[data-intro='on'] .stage {
   height: calc(var(--tall) * 100svh);
   aspect-ratio: var(--r);
   transform: translate(-50%, -50%) perspective(150vh) rotateY(calc(var(--turn) * 1deg));
+  /* Keeps the edges smooth while the print is tilted. */
+  outline: 1px solid transparent;
 }
 .line {
   display: grid;
@@ -866,6 +868,119 @@ html[data-intro='on'] .stage {
   .print,
   .line {
     visibility: hidden;
+  }
+}
+
+/* Boudoir: the same studio. Two pictures share the cover and the word crosses both. */
+.leads {
+  --tall: min(100svh - 230px, 47vw);
+  --wide: calc(var(--tall) * 0.858);
+  --gap: clamp(8px, 1.2vw, 20px);
+  --letters: min(21vw, 38svh);
+  --word: calc(100svh - var(--tall) - 26px - var(--letters) * 0.42);
+}
+.lead {
+  position: absolute;
+  top: calc(100svh - var(--tall) - 26px);
+  left: calc(50% - var(--wide) - var(--gap) / 2);
+  width: var(--wide);
+  height: var(--tall);
+  overflow: hidden;
+}
+.lead + .lead {
+  left: calc(50% + var(--gap) / 2);
+}
+.lead img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.word {
+  position: absolute;
+  top: var(--word);
+  left: 0;
+  width: 100vw;
+  font: 400 var(--letters) / 0.8 var(--display);
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+}
+.lead .word {
+  top: calc(var(--word) - 100svh + var(--tall) + 26px);
+  left: calc(var(--wide) + var(--gap) / 2 - 50vw);
+  color: #fff;
+}
+.lead + .lead .word {
+  left: calc(var(--gap) / -2 - 50vw);
+}
+.boudoir > img {
+  width: 100%;
+  max-height: 100svh;
+  object-fit: cover;
+}
+.facts {
+  display: grid;
+  gap: clamp(56px, 7vw, 120px);
+  padding: var(--air) var(--edge);
+}
+.facts section {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 20px clamp(20px, 4vw, 80px);
+}
+.facts h2 {
+  font: 400 clamp(2.2rem, 4.6vw, 5rem) / 1.05 var(--display);
+  letter-spacing: -0.03em;
+}
+.facts section > :not(h2) {
+  grid-column: 2;
+  justify-self: start;
+  max-width: 38rem;
+}
+.facts li + li {
+  margin-top: 0.7em;
+}
+.facts ol {
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+.mood-note {
+  padding: 0 var(--edge) 32px;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-style: italic;
+}
+@media (max-aspect-ratio: 4 / 5) {
+  /* One above the other, stepped, so both are seen whole. */
+  .leads {
+    --tall: min(39svh, 82vw);
+    --letters: 21.4vw;
+    --top: calc(76px + var(--letters) * 0.42);
+    --word: 76px;
+  }
+  .lead {
+    top: var(--top);
+    left: var(--edge);
+  }
+  .lead + .lead {
+    top: calc(var(--top) + var(--tall) * 0.86);
+    left: auto;
+    right: var(--edge);
+  }
+  .lead .word {
+    top: calc(var(--word) - var(--top));
+    left: calc(var(--edge) * -1);
+  }
+  .lead + .lead .word {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .facts section {
+    grid-template-columns: 1fr;
+  }
+  .facts section > :not(h2) {
+    grid-column: 1;
   }
 }
 
@@ -931,6 +1046,29 @@ html[data-intro='on'] .stage {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.boudoir .veil h2 {
+  font-size: clamp(3.4rem, 8.2vw, 10rem);
+}
+@media (max-aspect-ratio: 4 / 5) {
+  /* The prints cross the middle of a phone, so the next one waits for the last to leave. */
+  .boudoir .print {
+    opacity: min(clamp(0, (1.15 - var(--d)) * 5, 1), clamp(0, (var(--d) - 0.36) * 5, 1));
+  }
+  /* On a phone, keep the woman at the window in view and not the dark curtain. */
+  .boudoir .veil img {
+    object-position: 82% 50%;
+  }
+  .boudoir .veil::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.75) 60%);
+    pointer-events: none;
+  }
+  .boudoir .veil h2 {
+    z-index: 1;
+  }
 }
 .veil h2 {
   position: absolute;
@@ -1176,29 +1314,6 @@ html[data-intro='on'] .stage {
 .wall img {
   width: 100%;
 }
-/* Boudoir: a row of pictures of the same shape, always captioned. */
-.mood-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(42vw, 260px), 1fr));
-  gap: clamp(4px, 0.6vw, 10px);
-}
-.mood-row img {
-  width: 100%;
-}
-.mood figcaption {
-  padding: 0.7em var(--edge) 0;
-  color: var(--quiet);
-}
-.story-body > .mood {
-  width: min(76rem, 100% - 2 * var(--edge));
-  margin: clamp(32px, 4vw, 64px) auto;
-}
-.story-body > .mood:has(img:only-child, img:nth-child(2):last-child) {
-  width: min(60rem, 100% - 2 * var(--edge));
-}
-.story-body > .mood figcaption {
-  padding-inline: 0;
-}
 /* Guides are for reading, so their photos keep to the text and sit centered. */
 .story-guide .wall {
   --h: 340px;
@@ -1212,6 +1327,100 @@ html[data-intro='on'] .stage {
 }
 .story-guide .wall button:only-child {
   flex: 0 1 min(100%, calc(76svh * var(--r)));
+}
+
+/* Editorial in motion: every spread opens as you reach it, each layout in its own way. */
+.sheets[data-live] {
+  overflow-x: clip;
+}
+[data-live] .sheet {
+  --in: 0;
+  --by: 0;
+  --go: calc(1 - var(--in));
+}
+[data-live] .sheet button {
+  overflow: clip;
+  background: none;
+  will-change: transform;
+}
+/* The large photo opens like a window while its two small ones slide in beside it. */
+[data-live] :is(.sheet-left, .sheet-right) button:first-child,
+[data-live] :is(.sheet-wide, .sheet-one) button {
+  clip-path: inset(calc(var(--go) * 32%) calc(var(--go) * 30%));
+}
+[data-live] :is(.sheet-left, .sheet-right) button:first-child img,
+[data-live] :is(.sheet-wide, .sheet-one) button img {
+  transform: scale(calc(1 + var(--go) * 0.4));
+}
+[data-live] .sheet-left button:not(:first-child) {
+  transform: translate(calc(var(--go) * 46vw), calc(var(--by) * 3vh));
+}
+[data-live] .sheet-right button:not(:first-child) {
+  transform: translate(calc(var(--go) * -46vw), calc(var(--by) * 3vh));
+}
+/* Three in a row: the middle one leads and the outer two catch up. */
+[data-live] .sheet-strip button {
+  transform: translateY(calc(var(--go) * 34vh + var(--by) * 3vh));
+}
+[data-live] .sheet-strip button:nth-child(2) {
+  transform: translateY(calc(var(--go) * 8vh - var(--by) * 5vh));
+}
+/* Mixed shapes swing round to face you. */
+[data-live] .sheet-row button {
+  transform: perspective(140vh) translateY(calc(var(--go) * 18vh)) rotateY(calc(var(--go) * 48deg));
+}
+[data-live] .sheet-row button:nth-child(even) {
+  transform: perspective(140vh) translateY(calc(var(--go) * 30vh)) rotateY(calc(var(--go) * -48deg));
+}
+[data-live] .sheet-wide img {
+  height: 100svh;
+  object-fit: cover;
+}
+/* The words at the top rise into place, one after the other. */
+.kinds a {
+  animation: kinds-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.kinds a:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.kinds a:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.kinds a:nth-child(4) {
+  animation-delay: 0.24s;
+}
+@keyframes kinds-rise {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(90%);
+  }
+  to {
+    clip-path: inset(-10% -10% -20%);
+  }
+}
+@media (max-width: 800px) {
+  /* One on top opens, the two under it close in from the sides. */
+  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:first-child {
+    transform: none;
+    clip-path: inset(calc(var(--go) * 26%) calc(var(--go) * 24%));
+  }
+  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:first-child img {
+    transform: scale(calc(1 + var(--go) * 0.35));
+  }
+  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:nth-child(2) {
+    transform: translateX(calc(var(--go) * -60vw));
+  }
+  [data-live] .sheet:not(.sheet-one, .sheet-wide) button:nth-child(3) {
+    transform: translateX(calc(var(--go) * 60vw));
+  }
+  [data-live] .sheet-wide img {
+    height: 70svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinds a {
+    animation: none;
+  }
 }
 
 /* Photo viewer */
@@ -2450,7 +2659,7 @@ main:has(.deck[data-live]) + .foot {
     object-fit: cover;
   }
   .sheet:not(.sheet-one, .sheet-wide) button:nth-child(even):last-child img {
-    aspect-ratio: auto;
+    aspect-ratio: var(--r);
   }
   .sheet-one img {
     width: 100%;

@@ -1,27 +1,46 @@
 {
  "portraits": [
   {
-   "id": "shoot-50",
+   "id": "shoot-1",
    "kind": "editorial",
-   "paper": "#7a2f74",
+   "paper": "#cac9c6",
    "photos": [
     {
-     "src": "places/shoots/millwick-wedding-los-angeles-b8d8f34353.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#413541"
+     "src": "elementfield/90671422/los-angeles-portrait-photographer002-0ac57c21.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#c7c7c4"
     },
     {
-     "src": "places/shoots/millwick-wedding-los-angeles-c677322df9.jpg",
-     "w": 1500,
-     "h": 2250,
-     "c": "#867972"
+     "src": "elementfield/90671422/los-angeles-portrait-photographer004-f872fed2.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#cac9c6"
     },
     {
-     "src": "places/shoots/millwick-wedding-los-angeles-6c1187dc70.jpg",
+     "src": "elementfield/90671422/los-angeles-portrait-photographer003-59b7b8c2.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#cdccca"
+    }
+   ]
+  },
+  {
+   "id": "shoot-60",
+   "kind": "editorial",
+   "paper": "#2b5a8c",
+   "photos": [
+    {
+     "src": "places/shoots/artist-studio-portrait-los-angeles-dc86512edb.jpg",
      "w": 1500,
      "h": 2249,
-     "c": "#725b6d"
+     "c": "#a89f94"
+    },
+    {
+     "src": "places/shoots/artist-studio-portrait-los-angeles-0e2598b055.jpg",
+     "w": 1600,
+     "h": 1372,
+     "c": "#6a6a6a"
     }
    ]
   },
@@ -76,6 +95,31 @@
    ]
   },
   {
+   "id": "shoot-11",
+   "kind": "editorial",
+   "paper": "#a4583f",
+   "photos": [
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer032-863e7c37.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#775a48"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer033-27fb3a27.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#a79b90"
+    },
+    {
+     "src": "elementfield/90671422/los-angeles-portrait-photographer034-b009bc1f.jpg",
+     "w": 1200,
+     "h": 1500,
+     "c": "#ad9e88"
+    }
+   ]
+  },
+  {
    "id": "shoot-43",
    "kind": "editorial",
    "paper": "#777777",
@@ -97,6 +141,31 @@
      "w": 1200,
      "h": 1800,
      "c": "#999999"
+    }
+   ]
+  },
+  {
+   "id": "shoot-64",
+   "kind": "editorial",
+   "paper": "#8c0f14",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-e9b0646ce9.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#8a1416"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-1865f12b1b.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#7a1424"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-979493aa19.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#94181a"
     }
    ]
   },
@@ -151,6 +220,31 @@
    ]
   },
   {
+   "id": "shoot-62",
+   "kind": "editorial",
+   "paper": "#121212",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-3057863364.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#17130f"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-701600b3ba.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#1a1410"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-bd33181053.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#1c1c1c"
+    }
+   ]
+  },
+  {
    "id": "shoot-24",
    "kind": "editorial",
    "paper": "#a8a8a8",
@@ -201,27 +295,27 @@
    ]
   },
   {
-   "id": "shoot-52",
+   "id": "shoot-65",
    "kind": "editorial",
-   "paper": "#8a8a8a",
+   "paper": "#6b4630",
    "photos": [
     {
-     "src": "places/shoots/millwick-wedding-los-angeles-10aeb4eb3b.jpg",
+     "src": "places/shoots/maternity-studio-los-angeles-b008de7a18.jpg",
      "w": 1500,
-     "h": 2249,
-     "c": "#4f4f4f"
+     "h": 1875,
+     "c": "#6e5a40"
     },
     {
-     "src": "places/shoots/millwick-wedding-los-angeles-891a96d66a.jpg",
+     "src": "places/shoots/maternity-studio-los-angeles-3bd2176f25.jpg",
      "w": 1500,
-     "h": 2250,
-     "c": "#3b3b3b"
+     "h": 2231,
+     "c": "#a8a8a8"
     },
     {
-     "src": "places/shoots/millwick-wedding-los-angeles-60f9d8d434.jpg",
+     "src": "places/shoots/maternity-studio-los-angeles-959089fb02.jpg",
      "w": 1500,
-     "h": 2250,
-     "c": "#3d3d3d"
+     "h": 2248,
+     "c": "#a8a8a8"
     }
    ]
   },
@@ -276,27 +370,21 @@
    ]
   },
   {
-   "id": "shoot-11",
+   "id": "shoot-63",
    "kind": "editorial",
-   "paper": "#a4583f",
+   "paper": "#8a6312",
    "photos": [
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer032-863e7c37.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#775a48"
+     "src": "places/shoots/editorial-fashion-los-angeles-77f11581b7.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#8a6a28"
     },
     {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer033-27fb3a27.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#a79b90"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer034-b009bc1f.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#ad9e88"
+     "src": "places/shoots/editorial-fashion-los-angeles-2374176a7e.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#5c5c5c"
     }
    ]
   },
@@ -316,6 +404,31 @@
      "w": 1600,
      "h": 1280,
      "c": "#a2a2a2"
+    }
+   ]
+  },
+  {
+   "id": "shoot-66",
+   "kind": "editorial",
+   "paper": "#8d8a80",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-07e199bd05.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#7a766e"
+    },
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-91c68922b2.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#c4c2ba"
+    },
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-d55ce56d7c.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#c4c2ba"
     }
    ]
   },
@@ -435,31 +548,6 @@
      "w": 1200,
      "h": 1500,
      "c": "#a2b0ae"
-    }
-   ]
-  },
-  {
-   "id": "shoot-1",
-   "kind": "editorial",
-   "paper": "#cac9c6",
-   "photos": [
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer002-0ac57c21.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#c7c7c4"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer004-f872fed2.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#cac9c6"
-    },
-    {
-     "src": "elementfield/90671422/los-angeles-portrait-photographer003-59b7b8c2.jpg",
-     "w": 1200,
-     "h": 1500,
-     "c": "#cdccca"
     }
    ]
   },
@@ -1449,6 +1537,54 @@
    ]
   },
   {
+   "id": "set-30",
+   "paper": "#7a2f74",
+   "photos": [
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-b8d8f34353.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#413541"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-c677322df9.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#867972"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-6c1187dc70.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#725b6d"
+    }
+   ]
+  },
+  {
+   "id": "set-31",
+   "paper": "#8a8a8a",
+   "photos": [
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-10aeb4eb3b.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#4f4f4f"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-891a96d66a.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#3b3b3b"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-60f9d8d434.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#3d3d3d"
+    }
+   ]
+  },
+  {
    "id": "set-4",
    "paper": "#e4dcce",
    "photos": [
@@ -2059,6 +2195,30 @@
      "w": 2500,
      "h": 2000,
      "c": "#d8d3bd"
+    }
+   ]
+  },
+  {
+   "id": "set-8",
+   "paper": "#6b4630",
+   "photos": [
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-790a0d9c8f.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#7a644a"
+    },
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-f8c951f2f9.jpg",
+     "w": 1500,
+     "h": 1875,
+     "c": "#6e5a40"
+    },
+    {
+     "src": "places/shoots/maternity-studio-los-angeles-0b3da8399c.jpg",
+     "w": 1500,
+     "h": 2248,
+     "c": "#8a7858"
     }
    ]
   },

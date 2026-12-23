@@ -63,7 +63,7 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
           </span>
         </p>
       </header>
-      <Sheets key={kind} sets={shown} subject={label} />
+      <Sheets key={kind} sets={shown} subject={label} moving />
     </>
   );
 }

@@ -55,7 +55,7 @@ export default function Home() {
       <section className="spreads" aria-label="Editorial">
         <div className="spread spread-a">
           <Plate id="shoot-24" n={1} alt="A woman on tiptoe in white jeans against a studio backdrop, in black and white" sizes="58vw" />
-          <Plate id="shoot-50" n={0} alt="A man in a purple tunic and green cap, sunlight falling through the trees behind him" sizes="30vw" />
+          <Plate id="shoot-60" n={0} alt="An artist on a stool in a paint studio, the floor covered in splashes of color" sizes="30vw" />
         </div>
         <div className="spread spread-b">
           <Plate id="shoot-7" n={0} alt="A man in an open patchwork vest, seated against a yellow backdrop" sizes="50vw" />
