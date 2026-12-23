@@ -1,14 +1,21 @@
 import type { MetadataRoute } from 'next';
+import vinexpo from '@/content/vinexpo.json';
 import { coverOf, film, galleries, maternity, stories } from '@/lib/content';
 import { work } from '@/lib/commercial';
 import { newGuides } from '@/lib/guides';
 import { places } from '@/lib/places';
 import { posts } from '@/lib/posts';
+import { VINEXPO } from '@/lib/press';
 import { photoUrl, SITE, type Photo, type PhotoSet } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 import { venueHref, venues } from '@/lib/venues';
 
-const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'maternity-family/', 'about/', 'contact/', 'clients/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'maternity-family/', 'about/', 'contact/', 'clients/', 'press/', 'engagements/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+
+/** The day a page's words or photos last really changed. Update it with the page, and leave out the ones nobody knows. */
+const CHANGED: Record<string, string> = Object.fromEntries(
+  ['', 'weddings/', 'about/', 'press/', 'engagements/', 'commercial-events/', 'portrait-branding/', 'aerials/', 'boudoir/', 'guides/', 'blog/'].map((p) => [p, '2026-12-23']),
+);
 
 /** Gallery pages list their photos too, so image search can find them. */
 const sheets: [string, PhotoSet[]][] = [
@@ -20,7 +27,7 @@ const sheets: [string, PhotoSet[]][] = [
   ['film/', film],
 ];
 
-const entry = (path: string, photos: Photo[] = [], published?: string) => ({
+const entry = (path: string, photos: Photo[] = [], published = CHANGED[path]) => ({
   url: `${SITE}/${path}`,
   ...(published && { lastModified: published }),
   ...(photos.length && { images: photos.map((p) => new URL(photoUrl(p), SITE).href) }),
@@ -31,11 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages.map((p) => entry(p)),
     ...sheets.map(([path, sets]) => entry(path, sets.flatMap((s) => s.photos))),
     entry('commercial-events/', Object.values(work)),
+    entry(VINEXPO.slice(1), Object.values(vinexpo), '2026-12-23'),
     ...places.map((p) => entry(`${p.slug}/`, [p.cover])),
     ...spots.map((s) => entry(spotHref(s.slug).slice(1), [s.cover], s.published)),
     ...venues.map((v) => entry(venueHref(v.slug).slice(1), [v.cover], v.published)),
     ...newGuides.map((g) => entry(`guides/${g.slug}/`, [g.cover], g.published)),
     ...posts.map((p) => entry(`blog/${p.slug}/`, [p.cover], p.published)),
-    ...stories.map((s) => entry(`blog/${s.slug}/`, [coverOf(s)].filter((c) => c !== undefined))),
+    ...stories.map((s) => entry(`blog/${s.slug}/`, [coverOf(s)].filter((c) => c !== undefined), s.updated)),
   ];
 }

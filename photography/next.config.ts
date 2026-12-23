@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { oldAddresses } from './lib/old-addresses';
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -15,7 +16,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   async redirects() {
-    return [{ source: '/portfolio/', destination: '/portrait-branding/', permanent: true }];
+    return oldAddresses;
   },
 };
 

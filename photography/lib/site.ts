@@ -50,23 +50,6 @@ export const social = [
   { href: 'https://www.pinterest.com/brandonbibbins/', label: 'Pinterest' },
 ];
 
-export const press = [
-  { name: 'The Black Tux', href: 'https://theblacktux.com/blog/jon-noelle-wedding/' },
-  { name: 'The Hollywood Reporter' },
-  {
-    name: 'Style Me Pretty',
-    href: 'https://www.stylemepretty.com/2021/01/07/crazy-rich-asians-director-marries-his-dream-girl-at-an-inspired-garden-fete/',
-  },
-  { name: 'Brides' },
-  { name: 'Martha Stewart Wine Co.' },
-  {
-    name: '100 Layer Cake',
-    href: 'https://www.100layercake.com/2022/10/06/stunning-wedding-venues-in-southern-california-with-the-best-views/',
-  },
-  { name: 'The Knot' },
-  { name: 'Inside Weddings' },
-];
-
 export const quotes = [
   {
     who: 'Katie & Christian',

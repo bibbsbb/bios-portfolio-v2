@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import Kern from '@/components/Kern';
-import { press, quotes } from '@/lib/site';
+import { featured } from '@/lib/press';
+import { quotes } from '@/lib/site';
 
 export function Quotes({ show = quotes.length }: { show?: number }) {
   return (
@@ -21,10 +23,10 @@ export function Press() {
     <section className="press">
       <h2>Featured by</h2>
       <p>
-        {press.map((p, i) => (
+        {featured.map((p, i) => (
           <span key={p.name}>
-            {p.href ? <a href={p.href}>{p.name}</a> : <Kern>{p.name}</Kern>}
-            {i < press.length - 2 ? ', ' : i === press.length - 2 ? ' and ' : '.'}
+            {p.id ? <Link href={`/press/#${p.id}`}>{p.name}</Link> : <Kern>{p.name}</Kern>}
+            {i < featured.length - 2 ? ', ' : i === featured.length - 2 ? ' and ' : '.'}
           </span>
         ))}
       </p>

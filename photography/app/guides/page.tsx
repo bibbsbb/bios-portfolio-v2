@@ -17,12 +17,9 @@ export const metadata: Metadata = {
   openGraph: share(newGuides[0].cover, newGuides[0].alt),
 };
 
-const COST = 'how-much-does-a-wedding-photographer-cost-2023';
-
 export default function Guides() {
   const [timeline, ...rest] = newGuides.map(({ slug, name, line, cover }) => ({ slug, name, place: line, cover, href: `/guides/${slug}/` }));
   const engagement = { slug: 'engagement', name: 'Engagement sessions', place: 'From outfits to poses', cover: coverOf(story('vasquez-rocks-engagement'))!, href: GUIDE };
-  const cost = { slug: COST, name: 'What a wedding photographer costs', place: 'What is included, and what to ask', cover: coverOf(story('virginia-country-club-wedding'))!, href: `/blog/${COST}/` };
   return (
     <>
       <PageHead title="Guides">
@@ -33,7 +30,7 @@ export default function Guides() {
         </p>
       </PageHead>
       <div className="guides-list">
-        <Venues venues={[timeline, engagement, ...rest, cost]} />
+        <Venues venues={[timeline, engagement, ...rest]} />
       </div>
       <Data of={crumbs(['Guides', '/guides/'])} />
     </>

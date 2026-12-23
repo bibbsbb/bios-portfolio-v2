@@ -94,9 +94,10 @@ export default function Article({ page, list: [name, base, back], near, about }:
           description: page.description,
           image: photoUrl(cover),
           datePublished: page.published,
+          ...(page.updated && { dateModified: page.updated }),
           author: { '@id': PERSON },
           about: about && { '@type': 'Place', name: about, ...located(page.slug) },
-          mainEntityOfPage: SITE + href,
+          mainEntityOfPage: { '@id': SITE + href },
         }}
       />
       <Data of={crumbs([name, base], [page.name, href])} />

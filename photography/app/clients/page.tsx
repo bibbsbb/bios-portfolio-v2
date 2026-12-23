@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Data from '@/components/Data';
 import Link from 'next/link';
 import PageHead from '@/components/PageHead';
+import { crumbs } from '@/lib/schema';
 import { shareCrop } from '@/lib/share';
 
 export const metadata: Metadata = {
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
 
 export default function Clients() {
   return (
+    <>
     <PageHead title="Client galleries">
       <p>
         Your photos are in your own online gallery. You can look through everything from your shoot, pick favorites,
@@ -24,5 +27,7 @@ export default function Clients() {
         </a>
       </p>
     </PageHead>
+      <Data of={crumbs(['Client galleries', '/clients/'])} />
+    </>
   );
 }

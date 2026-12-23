@@ -24,6 +24,7 @@ export default function Footer() {
             <Link href="/maternity/">Maternity</Link>
             <Link href="/boudoir/">Boudoir</Link>
             <Link href="/commercial-events/">Commercial, events</Link>
+            <Link href="/press/">Press</Link>
             <Link href="/clients/">Client galleries</Link>
             <Link href="/guides/">Guides</Link>
             <Link href="/wedding-venues/">Wedding venues</Link>

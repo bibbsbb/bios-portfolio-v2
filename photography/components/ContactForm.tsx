@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import DateInput from '@/components/DateInput';
 import Finish, { type Sent } from '@/components/Finish';
 import { SHOOT_TYPES } from '@/lib/shoots';
+import { kindOf, track } from '@/lib/track';
 
 type State = 'idle' | 'sending' | 'sent' | 'invalid' | 'failed';
 export type BookingPhoto = { url: string; w: number; h: number; alt: string };
@@ -19,6 +20,7 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
   const [ready, setReady] = useState<string[]>([]);
   const current = asked.findLast((t) => ready.includes(t)) ?? SHOOT_TYPES[0];
   const started = useRef(0);
+  const begun = useRef(false);
   const done = useRef<HTMLDivElement>(null);
   const types = useRef<HTMLFieldSetElement>(null);
 
@@ -52,6 +54,7 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, undecided, elapsed: Math.round(performance.now() - started.current) }),
       });
+      if (res.ok) track('inquiry_sent', { kind: kindOf(String(data.type)), from: 'page' });
       if (res.ok) setSent({ type: String(data.type), date: String(data.date ?? ''), name: String(data.name) });
       setState(res.ok ? 'sent' : res.status === 422 ? 'invalid' : 'failed');
     } catch {
@@ -87,7 +90,14 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
             <Finish sent={sent} />
           </div>
         ) : (
-          <form className="form" onSubmit={send}>
+          <form
+            className="form"
+            onSubmit={send}
+            onInput={() => {
+              if (!begun.current) track('inquiry_start', { from: 'page' });
+              begun.current = true;
+            }}
+          >
             <fieldset className="form-wide form-types" ref={types}>
               <legend>What are we shooting?</legend>
               {SHOOT_TYPES.map((t) => (

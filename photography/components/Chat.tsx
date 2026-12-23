@@ -7,6 +7,7 @@ import Finish from '@/components/Finish';
 import { longDate } from '@/lib/dates';
 import { BOOKING } from '@/lib/site';
 import { SHOOT_TYPES } from '@/lib/shoots';
+import { kindOf, track } from '@/lib/track';
 
 /**
  * The booking tab in the corner. It asks one question at a time and sends the answers the same way
@@ -76,6 +77,7 @@ export default function Chat() {
   if (here || gone) return null;
 
   const show = () => {
+    if (!started.current) track('inquiry_start', { from: 'tab' });
     started.current ||= performance.now();
     setOpen(true);
   };
@@ -115,6 +117,7 @@ export default function Chat() {
           elapsed: Math.round(performance.now() - started.current),
         }),
       });
+      if (res.ok) track('inquiry_sent', { kind: kindOf(said.type ?? ''), from: 'tab' });
       if (res.ok) setName(data.name);
       setState(res.ok ? 'sent' : res.status === 422 ? 'invalid' : 'failed');
     } catch {

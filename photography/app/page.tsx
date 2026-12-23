@@ -5,9 +5,11 @@ import Intro from '@/components/Intro';
 import Kern from '@/components/Kern';
 import Venues from '@/components/Venues';
 import Walk from '@/components/Walk';
+import Data from '@/components/Data';
 import { Press } from '@/components/Words';
 import { coverOf, galleries, photosOf, stories, venueStories } from '@/lib/content';
-import { photoUrl } from '@/lib/site';
+import { webPage } from '@/lib/schema';
+import { photoUrl, SITE } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -83,7 +85,7 @@ export default function Home() {
       <section className="sitters">
         <h2>I’ve photographed</h2>
         <p>
-          Martha Stewart, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas and Nikki Howard.
+          <Link href="/commercial-events/vinexpo-new-york/">Martha Stewart</Link>, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas and Nikki Howard.
         </p>
         <Link className="on" href="/portrait-branding/#portraits">
           All the portraits
@@ -100,6 +102,7 @@ export default function Home() {
       </section>
 
       <Press />
+      <Data of={{ '@context': 'https://schema.org', ...webPage('Brandon Bibbins Photography', '/', { about: { '@id': `${SITE}/#business` } }) }} />
     </>
   );
 }

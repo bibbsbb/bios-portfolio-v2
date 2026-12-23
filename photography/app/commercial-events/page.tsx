@@ -6,7 +6,9 @@ import Moving from '@/components/Moving';
 import PageHead from '@/components/PageHead';
 import Questions from '@/components/Questions';
 import Spread from '@/components/Spread';
+import vinexpo from '@/content/vinexpo.json';
 import { work } from '@/lib/commercial';
+import { VINEXPO } from '@/lib/press';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
 import { share } from '@/lib/share';
@@ -63,8 +65,10 @@ export default function Commercial() {
         <Spread shape="left" label="Cars and bottles" pics={to('product', 'headlight', 'bottles', 'wheel')} />
 
         <Kind id="event" title="Events" book="event">
-          Parties, launches, trade shows and company events. Send me the date, the place, the number of guests and the hours you need.
+          Parties, launches, trade shows and company events. Send me the date, the place, the number of guests and the hours you need. See{' '}
+          <Link href={VINEXPO}>Martha Stewart at Vinexpo New York</Link>.
         </Kind>
+        <Spread shape="row" label="Martha Stewart at Vinexpo New York" pics={[vinexpo.bottle, vinexpo.arriving].map((photo) => ({ photo, alt: photo.alt, href: VINEXPO }))} />
         <Spread shape="row" label="At a trade show" pics={to('event', 'tasting', 'booth')} />
 
         <Kind id="real-estate" title="Real estate" book="real">

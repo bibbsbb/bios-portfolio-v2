@@ -1,4 +1,4 @@
-import { photosOf } from '@/lib/content';
+import { coverOf, photosOf } from '@/lib/content';
 import type { Metadata } from 'next';
 import { BEACH_PHOTOS, BEACH_RULES, BEACH_WEDDINGS, EL_SEGUNDO_FILM, GUIDE, from, story, type Para, type Question } from '@/lib/places';
 import { share } from '@/lib/share';
@@ -29,6 +29,7 @@ export type Guide = {
   at?: string;
   alt: string;
   published: string;
+  updated?: string;
   parts: GuidePart[];
   questions: Question[];
   /** Wedding stories to show at the end, or the gallery that fits better. */
@@ -708,9 +709,108 @@ export const newGuides: Guide[] = [
     questions: [
       { q: 'How early should we book?', a: 'As soon as you have the date and the venue. Saturdays in the warm months go first.' },
       { q: 'Do we need a second photographer?', a: 'It helps with a large guest list, or when you are both getting ready at the same time in different places.' },
-      { q: 'What does it cost?', a: ['It varies a lot. The cost post explains what goes into a price, and I send a quote for each wedding.', [['The cost post', '/blog/how-much-does-a-wedding-photographer-cost-2023/']]] },
+      { q: 'What does it cost?', a: ['It varies a lot. The cost guide explains what goes into a price, and I send a quote for each wedding.', [['The cost guide', '/guides/wedding-photography-cost-los-angeles/']]] },
     ],
     more: ['la-venta-inn-wedding', 'millwick-wedding-venue'],
     ask: { label: 'Ask about your date', href: '/contact/#wedding' },
+  },
+  {
+    slug: 'wedding-photography-cost-los-angeles',
+    name: 'What wedding photography costs in Los Angeles',
+    line: 'The averages, what moves the price and how to compare quotes',
+    description:
+      'What wedding photography costs in Los Angeles: the national averages, what moves a quote up or down, what to check is included and how to spend less.',
+    cover: coverOf(story('virginia-country-club-wedding'))!,
+    alt: 'A wedding at the Virginia Country Club in Long Beach',
+    published: '2026-12-23',
+    parts: [
+      {
+        p: [
+          'Couples in the United States pay about $3,000 for a wedding photographer on average, according to The Knot. Los Angeles is an expensive city, so I would plan for a full day here to cost more than that.',
+        ],
+      },
+      {
+        h: 'What couples pay',
+        rows: [
+          ['Lower budgets', '$1,500'],
+          ['Middle', '$2,800'],
+          ['Higher budgets', '$4,700'],
+          ['Average', '$3,000'],
+        ],
+      },
+      {
+        p: [
+          [
+            'Those are national numbers from The Knot, updated in May 2026. I have not found a Los Angeles figure that shows how it was counted, so I won’t give you one. Three quotes from photographers whose work you like will tell you more.',
+            [['The Knot', 'https://www.theknot.com/content/average-cost-wedding-photographer']],
+          ],
+        ],
+      },
+      {
+        h: 'What moves the price',
+        rows: [
+          ['Hours', 'Usually the biggest part. Getting ready through the last dance is a long day'],
+          ['A second photographer', 'Another person for the whole day'],
+          ['Experience', 'You are paying for someone who has seen a dark room and a late ceremony before'],
+          ['Film', 'Every roll is bought, developed and scanned'],
+          ['Albums and prints', 'Often extra'],
+          ['Travel', 'Miles, flights and a room if the wedding is far away'],
+          ['Speed', 'A rush on the photos can cost more'],
+        ],
+      },
+      {
+        h: 'What the hours cover',
+        p: [
+          [
+            'The day itself is only part of the work. There is planning before it, and sorting, editing and backing up after. Before you ask for quotes, write a photo timeline, so everyone prices the same day.',
+            [['photo timeline', '/guides/wedding-day-photo-timeline/']],
+          ],
+        ],
+      },
+      {
+        h: 'How to compare two quotes',
+        list: [
+          'Count the hours in each one.',
+          'Check that the person you like is the person who comes.',
+          'Ask how many photos you get, and when.',
+          'Ask if you can download and print them yourself.',
+          'Look for travel, parking, tax and overtime.',
+          'Read what happens if you move the date.',
+        ],
+      },
+      {
+        h: 'Ways to spend less',
+        list: [
+          'Book fewer hours. Skip getting ready, or the end of the dancing.',
+          'Marry on a weekday or in winter, and ask if the price changes.',
+          'Keep everything in one place, so no hours go to driving.',
+          'Leave the album for your first anniversary.',
+          'Have a small wedding first and the party later.',
+        ],
+      },
+      {
+        h: 'Permits and fees',
+        p: [
+          [
+            'Some parks, beaches and cities charge for wedding photos, and that is separate from the photographer. The permit guide lists them.',
+            [['permit guide', '/guides/photo-permits-los-angeles/']],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      {
+        q: 'What do you charge?',
+        a: ['Every wedding gets its own quote. Send me the date, the place and the hours you need.', [['Send me the date', '/contact/#wedding']]],
+      },
+      { q: 'Is a cheaper photographer a bad idea?', a: 'Not always. Someone new can be very good. Ask to see one whole wedding, and get everything in writing.' },
+      { q: 'Do we need a second photographer?', a: 'It helps with a large guest list, or when you are both getting ready at the same time in different places.' },
+      {
+        q: 'What should we ask before we book?',
+        a: ['There are ten questions in how to choose a wedding photographer.', [['how to choose a wedding photographer', '/guides/how-to-choose-a-wedding-photographer/']]],
+      },
+    ],
+    more: ['virginia-country-club-wedding', 'millwick-wedding-venue'],
+    ask: { label: 'Ask for a quote', href: '/contact/#wedding' },
   },
 ];

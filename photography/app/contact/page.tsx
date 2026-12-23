@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import Data from '@/components/Data';
 import ContactForm, { type BookingPhoto } from '@/components/ContactForm';
 import { work } from '@/lib/commercial';
 import { galleries, photosOf } from '@/lib/content';
 import { story } from '@/lib/places';
+import { crumbs } from '@/lib/schema';
 import { shareCrop } from '@/lib/share';
 import { photoUrl } from '@/lib/site';
 
@@ -41,11 +43,14 @@ const photos: Record<string, BookingPhoto> = {
 
 export default function Contact() {
   return (
+    <>
     <ContactForm photos={photos}>
       <h1>
         <span>Bookings</span>
       </h1>
       <p className="big">Tell me what you have in mind. I’ll reply with questions, ideas and a custom quote.</p>
     </ContactForm>
+      <Data of={crumbs(['Bookings', '/contact/'])} />
+    </>
   );
 }

@@ -58,6 +58,10 @@ const questions: Question[] = [
     q: 'Can we do it as a couple?',
     a: 'Yes. Both of you need to want it, and both of you need to be 18 or older.',
   },
+  {
+    q: 'What should I wear?',
+    a: ['Whatever makes you feel good. The boudoir guide has more on clothes, places and privacy.', [['boudoir guide', '/blog/what-is-boudoir-photography/']]],
+  },
 ];
 
 export default function Boudoir() {

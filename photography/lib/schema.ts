@@ -1,14 +1,16 @@
 import { located } from '@/lib/geo';
 import { places } from '@/lib/places';
+import type { Clip } from '@/lib/press';
 import { photoUrl, SITE, social, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
 const BUSINESS = `${SITE}/#business`;
-export const PERSON = `${SITE}/about/#brandon`;
+const WEBSITE = `${SITE}/#website`;
+export const PERSON = `${SITE}/#person`;
 
 const services = [
   ['Wedding photography', '/weddings/'],
-  ['Engagement photography', '/weddings/'],
+  ['Engagement photography', '/engagements/'],
   ['Family photography', '/maternity-family/'],
   ['Maternity photography', '/maternity/'],
   ['Portrait and branding photography', '/portrait-branding/'],
@@ -25,7 +27,7 @@ const services = [
 export const site = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Brandon Bibbins Photography', url: `${SITE}/`, publisher: { '@id': BUSINESS } },
+    { '@type': 'WebSite', '@id': WEBSITE, name: 'Brandon Bibbins Photography', url: `${SITE}/`, publisher: { '@id': BUSINESS } },
     {
       '@type': 'ProfessionalService',
       '@id': BUSINESS,
@@ -46,21 +48,68 @@ export const site = {
       founder: { '@id': PERSON },
       sameAs: social.map((s) => s.href),
     },
-    { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', jobTitle: 'Photographer', url: `${SITE}/about/`, worksFor: { '@id': BUSINESS } },
+    {
+      '@type': 'Person',
+      '@id': PERSON,
+      name: 'Brandon Bibbins',
+      jobTitle: 'Photographer',
+      url: `${SITE}/about/`,
+      image: `${SITE}/images/share/brandon-bibbins-photographer-beach-camera.jpg`,
+      worksFor: { '@id': BUSINESS },
+      knowsAbout: ['Wedding photography', 'Editorial photography', 'Fashion photography', 'Portrait photography', 'Medium format film photography', 'Aerial photography'],
+    },
   ],
 };
 
-/** Where a page sits on the site: Home, then each [name, path]. */
-export const crumbs = (...trail: [string, string][]) => ({
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [['Home', '/'], ...trail].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
+/** Pages that are mostly a list of other pages, or have a type of their own. The rest are plain web pages. */
+const KINDS: Record<string, string> = {
+  '/about/': 'ProfilePage',
+  '/contact/': 'ContactPage',
+  ...Object.fromEntries(['/press/', '/blog/', '/guides/', '/wedding-venues/', '/photoshoot-locations/', '/portrait-branding/', '/film/', '/aerials/'].map((p) => [p, 'CollectionPage'])),
+};
+
+/** The page itself, tied to the site and the business. */
+export const webPage = (name: string, path: string, more: object = {}) => ({
+  '@type': KINDS[path] ?? 'WebPage',
+  '@id': SITE + path,
+  url: SITE + path,
+  name,
+  isPartOf: { '@id': WEBSITE },
+  ...more,
+});
+
+/** The page, and where it sits on the site: Home, then each [name, path]. */
+export const crumbs = (...trail: [string, string][]) => {
+  const [name, path] = trail[trail.length - 1];
+  const id = `${SITE}${path}#breadcrumb`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      webPage(name, path, { breadcrumb: { '@id': id } }),
+      {
+        '@type': 'BreadcrumbList',
+        '@id': id,
+        itemListElement: [['Home', '/'], ...trail].map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })),
+      },
+    ],
+  };
+};
+
+/** Published work elsewhere that credits Brandon. It says who published it and who took the photos, nothing more. */
+export const published = (c: Clip) => ({
+  '@type': 'Article',
+  headline: c.title,
+  url: c.href,
+  ...(c.date && { datePublished: c.date }),
+  publisher: { '@type': 'Organization', name: c.name },
+  ...(c.kind === 'photos' && { contributor: [{ '@id': PERSON }, ...(c.shared ? [{ '@type': 'Organization', name: c.shared }] : [])] }),
 });
 
 export const service = (name: string, path: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name,
+  '@id': `${SITE}${path}${path.includes('#') ? '-' : '#'}service`,
   serviceType: name,
   url: SITE + path,
   provider: { '@id': BUSINESS },
@@ -75,6 +124,6 @@ export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
   url: SITE + path,
   author: { '@id': PERSON },
   image: sets.flatMap((s) =>
-    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: new URL(photoUrl(p), SITE).href, width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins', copyrightNotice: 'Brandon Bibbins Photography', creator: { '@type': 'Person', name: 'Brandon Bibbins' } })),
+    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: new URL(photoUrl(p), SITE).href, width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins', copyrightNotice: 'Brandon Bibbins Photography', creator: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' } })),
   ),
 });

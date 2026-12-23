@@ -12,9 +12,11 @@ import { coverOf, stories, venueStories, type Block } from '@/lib/content';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { located } from '@/lib/geo';
-import { crumbs, PERSON } from '@/lib/schema';
+import { clipsFor } from '@/lib/press';
+import { crumbs, PERSON, published } from '@/lib/schema';
 import { share, shareCrop } from '@/lib/share';
 import { pageTitle, photoUrl, SITE } from '@/lib/site';
+import { venueFacts } from '@/lib/venue-facts';
 
 export const dynamicParams = false;
 
@@ -75,6 +77,8 @@ export default async function StoryPage({ params }: Props) {
   const story = stories.find((s) => s.slug === slug);
   if (!story) notFound();
   const cover = coverOf(story);
+  const facts = venueFacts[slug];
+  const press = clipsFor(`/blog/${slug}/`);
   const isGuide = story.kind === 'guide';
   const at = venueStories.findIndex((s) => s.slug === slug);
   const next = [1, 2].map((n) => venueStories[(at + n + venueStories.length) % venueStories.length]);
@@ -123,7 +127,7 @@ export default async function StoryPage({ params }: Props) {
         </h1>
         {story.place && (
           <p>
-            {story.kind === 'wedding' ? 'A wedding' : 'An engagement'} in {story.place}
+            {story.line ?? `${story.kind === 'wedding' ? 'A wedding' : 'An engagement'} in ${story.place}`}
           </p>
         )}
       </header>
@@ -137,6 +141,20 @@ export default async function StoryPage({ params }: Props) {
           </aside>
         )}
         {story.body.map(show)}
+        {facts && (
+          <>
+            <h2>Getting married here</h2>
+            <dl className="rows">
+              {facts.rows.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Linked>{facts.source}</Linked>
+          </>
+        )}
       </div>
       <MoreStories of={next} />
       <Data
@@ -147,6 +165,9 @@ export default async function StoryPage({ params }: Props) {
           description: story.description || undefined,
           image: cover ? photoUrl(cover) : undefined,
           url: `${SITE}/blog/${slug}/`,
+          mainEntityOfPage: { '@id': `${SITE}/blog/${slug}/` },
+          ...(story.updated && { dateModified: story.updated }),
+          ...(press.length && { citation: press.map(published) }),
           // Meadowood's story covers two resorts. The point is Meadowood's.
           about: story.name && { '@type': 'Place', name: slug === 'meadowood-napa-valley-wedding' ? 'Meadowood Napa Valley' : story.name, ...located(slug) },
           author: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', url: `${SITE}/about/` },

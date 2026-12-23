@@ -35,6 +35,8 @@ const questions: Question[] = [
         ['Redondo Beach', '/redondo-beach-photographer/'],
         ['Torrance', '/torrance-photographer/'],
         ['Palos Verdes', '/palos-verdes-photographer/'],
+        ['Palm Springs', '/blog/the-odonnell-house-wedding-palm-springs/'],
+        ['Napa Valley', '/blog/meadowood-napa-valley-wedding/'],
         ['See the venues', '/wedding-venues/'],
       ],
     ],
@@ -44,14 +46,24 @@ const questions: Question[] = [
     a: ['Every wedding gets its own quote. Send me the date, the place and the hours you need.', [['Send me the date', BOOK]]],
   },
   {
+    q: 'Have your weddings been published?',
+    a: [
+      'Yes. Style Me Pretty published Jon M. Chu and Kristin Hodge’s wedding in Napa Valley, with photos by Meg Sexton Photography and me. The rest is on the press page.',
+      [
+        ['Jon M. Chu and Kristin Hodge’s wedding', '/blog/meadowood-napa-valley-wedding/'],
+        ['press page', '/press/'],
+      ],
+    ],
+  },
+  {
     q: 'Do you shoot film?',
     a: ['Yes. Medium format film, 35mm film and digital, whichever suits the picture. See the film contact sheets.', [['See the film contact sheets', '/film/']]],
   },
   {
     q: 'When should we take engagement photos?',
     a: [
-      'A few months before the wedding, starting about an hour and a half before sunset. Sessions usually last one to two hours. There is more in the engagement guide.',
-      [['engagement guide', '/blog/an-engagement-session-guide-for-couples-from-outfits-to-poses/']],
+      'A few months before the wedding, starting about an hour and a half before sunset. Sessions usually last one to two hours. There is more on the engagement page.',
+      [['engagement page', '/engagements/']],
     ],
   },
   { q: 'Can you make an album?', a: 'Yes. I can turn your photos into a personalized book or custom wall art.' },
@@ -95,7 +107,7 @@ const aisle: [Pic, Pic][] = [
 ];
 
 export default function Weddings() {
-  const venues = venueStories.filter((s) => s.kind === 'wedding' && s.photoCount > 20).flatMap((s) => {
+  const venues = venueStories.filter((s) => s.kind === 'wedding' && s.photoCount > 16).flatMap((s) => {
     const cover = coverOf(s);
     return cover && s.name && s.place ? [{ slug: s.slug, name: s.name, place: s.slug === 'wayfarers-chapel-wedding' ? `${s.place}, now closed` : s.place, cover }] : [];
   });
@@ -165,6 +177,11 @@ export default function Weddings() {
         />
         <Spread
           shape="wide"
+          label="Napa Valley"
+          pics={[scene('meadowood-napa-valley-wedding', 10, 'A wedding ceremony on a wide lawn under very tall trees at Meadowood in Napa Valley', '50% 70%')]}
+        />
+        <Spread
+          shape="wide"
           label="After dark"
           pics={[scene('millwick-wedding-venue', 77, 'A bride and groom kissing on two armchairs in front of a large lit mirror', '55.5% 60%')]}
         />
@@ -179,12 +196,14 @@ export default function Weddings() {
               Book your wedding
             </Link>
             <Link href={ALL}>All the wedding photos</Link>
+            <Link href="/engagements/">Engagement photos</Link>
+            <Link href="/guides/wedding-photography-cost-los-angeles/">What it costs</Link>
             <Link href="/boudoir/">Bridal boudoir</Link>
             <Link href="/guides/wedding-day-photo-timeline/">Plan your photo timeline</Link>
           </p>
         </section>
       </div>
-      <Data of={service('Wedding and engagement photography', '/weddings/')} />
+      <Data of={service('Wedding photography', '/weddings/')} />
       <Data of={crumbs(['Weddings', '/weddings/'])} />
     </div>
   );

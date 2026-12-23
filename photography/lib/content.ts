@@ -14,6 +14,10 @@ export type Block =
   | { t: 'photos'; items: Photo[] };
 
 export type Story = {
+  /** Goes under the title in place of "A wedding in…". */
+  line?: string;
+  /** The day the words last changed in a way a reader would notice. */
+  updated?: string;
   slug: string;
   kind: 'wedding' | 'engagement' | 'guide';
   title: string;

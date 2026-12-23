@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import Data from '@/components/Data';
 import { Press, Quotes } from '@/components/Words';
-import { crumbs, PERSON } from '@/lib/schema';
+import { clips } from '@/lib/press';
+import { crumbs, PERSON, published } from '@/lib/schema';
 import { shareCrop } from '@/lib/share';
-import { photoUrl } from '@/lib/site';
+import { photoUrl, SITE, social } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'About Brandon Bibbins, Photographer',
@@ -13,6 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about/' },
   openGraph: shareCrop('brandon-bibbins-photographer-beach-camera', 'Brandon crouched on the beach, looking through a camera'),
 };
+
+const interview = clips.find((c) => c.kind === 'interview')!;
 
 export default function About() {
   return (
@@ -37,6 +41,17 @@ export default function About() {
             expected.
           </p>
           <p>
+            I started in 2011 with road trips, photographing my college basketball teammates. One of them asked me to
+            shoot his wedding that year. By 2019 I had photographed more than 120. I told{' '}
+            <a href={interview.href}>Voyage LA</a> the whole story.
+          </p>
+          <p>
+            I have photographed <Link href="/blog/meadowood-napa-valley-wedding/">Jon M. Chu and Kristin Hodge’s wedding</Link>{' '}
+            in Napa Valley, <Link href="/commercial-events/vinexpo-new-york/">Martha Stewart at a wine show</Link> in New York and{' '}
+            <Link href="/portrait-branding/#shoot-3">Boris Kodjoe</Link>. What has been published is on the{' '}
+            <Link href="/press/">press page</Link>.
+          </p>
+          <p>
             I use medium format film, 35mm film and digital, whichever suits the picture. After the shoot I can turn
             your photos into a personalized book or custom wall art.
           </p>
@@ -53,7 +68,14 @@ export default function About() {
       </article>
       <Quotes />
       <Press />
-      <Data of={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' } }} />
+      <Data
+        of={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          '@id': `${SITE}/about/`,
+          mainEntity: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', sameAs: social.map((s) => s.href), subjectOf: published(interview) },
+        }}
+      />
       <Data of={crumbs(['About', '/about/'])} />
     </>
   );

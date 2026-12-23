@@ -1,0 +1,51 @@
+{
+ "bottle": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-bottle-1e1776ed35.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#c5cfd1",
+  "alt": "Martha Stewart laughing, glass in hand, as a wine exhibitor holds up a three-liter bottle of golden Sauternes"
+ },
+ "arriving": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-arriving-12cabe8d15.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#9f9d97",
+  "alt": "Martha Stewart walking onto the show floor under the Vinexpo New York sign"
+ },
+ "hall": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-hall-62b788a77a.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#8e918d",
+  "alt": "Martha Stewart and her group crossing the glass hall of the Javits Center"
+ },
+ "tasting": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-tasting-ed3e464558.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#c6c8c4",
+  "alt": "Martha Stewart tasting a wine at a booth, a man beside her smiling"
+ },
+ "sip": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-sip-1cb9083e3d.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#c1bdb6",
+  "alt": "Martha Stewart sipping white wine, rows of bottles behind her"
+ },
+ "listening": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-listening-959e8fede2.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#97968c",
+  "alt": "Martha Stewart and an exhibitor looking at a bottle of white wine"
+ },
+ "talking": {
+  "src": "places/shoots/martha-stewart-vinexpo-new-york-talking-5569a2ca5b.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#a1a29b",
+  "alt": "Martha Stewart talking with an exhibitor, both holding wine glasses"
+ }
+}
