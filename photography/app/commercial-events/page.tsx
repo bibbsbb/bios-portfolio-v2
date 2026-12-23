@@ -9,7 +9,8 @@ import Spread from '@/components/Spread';
 import { work } from '@/lib/commercial';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
-import { OG, type Pic } from '@/lib/site';
+import { share } from '@/lib/share';
+import type { Pic } from '@/lib/site';
 
 const PATH = '/commercial-events/';
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   description:
     'Event, product, real estate and school photography, and video, in Manhattan Beach, El Segundo, the rest of the South Bay and Los Angeles.',
   alternates: { canonical: PATH },
-  openGraph: { ...OG, title: 'Commercial and events', images: [work.cups.src] },
+  openGraph: share(work.cups, work.cups.alt!),
 };
 
 /** Each photo opens the booking form with its kind of shoot already picked. */

@@ -10,7 +10,8 @@ import Window from '@/components/Window';
 import { maternity } from '@/lib/content';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
-import { OG, type Pic } from '@/lib/site';
+import { share } from '@/lib/share';
+import type { Pic } from '@/lib/site';
 
 const BOOK = '/contact/#family';
 const GUIDE = '/guides/maternity-photo-guide/';
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   description:
     'Maternity photos in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes: in a window-lit studio, at home or on the beach.',
   alternates: { canonical: '/maternity/' },
-  openGraph: { ...OG, title: 'Maternity', images: [light.src] },
+  openGraph: share({ ...light, c: '' }, light.alt),
 };
 
 const shot = (id: string, n: number, alt: string): Pic => ({

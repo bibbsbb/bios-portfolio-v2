@@ -5,11 +5,13 @@ import PageHead from '@/components/PageHead';
 import Sheets from '@/components/Sheets';
 import { maternity } from '@/lib/content';
 import { crumbs, gallery } from '@/lib/schema';
+import { share } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: 'Maternity Photos, Los Angeles',
   description: 'Maternity photos by Los Angeles photographer Brandon Bibbins, in the studio and on the beach, one spread for each shoot.',
   alternates: { canonical: '/maternity/photos/' },
+  openGraph: share({ src: '/images/maternity/maternity-photographer-los-angeles-studio-window-light.jpg', w: 2000, h: 1335, c: '' }, 'An expecting mother on a studio floor, eyes closed, sunlight from a tall window across the wall'),
 };
 
 export default function MaternityPhotos() {

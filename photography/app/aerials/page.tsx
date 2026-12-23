@@ -5,12 +5,14 @@ import PageHead from '@/components/PageHead';
 import Sheets from '@/components/Sheets';
 import { galleries } from '@/lib/content';
 import { crumbs, gallery, service } from '@/lib/schema';
+import { share } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: 'Los Angeles Aerial Photography',
   description:
     'Aerial and drone photography of the Los Angeles coast and city by Brandon Bibbins, from the Manhattan Beach Pier to Dodger Stadium.',
   alternates: { canonical: '/aerials/' },
+  openGraph: share(galleries.aerials.find((s) => s.id === 'view-1')!.photos[0], 'The Manhattan Beach Pier and coastline from the air at golden hour'),
 };
 
 export default function Aerials() {

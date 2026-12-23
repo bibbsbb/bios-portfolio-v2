@@ -9,6 +9,7 @@ import { coverOf, guides, venueStories } from '@/lib/content';
 import { newGuides } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { crumbs } from '@/lib/schema';
+import { share } from '@/lib/share';
 import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   description:
     'Weddings and engagements in Malibu, Los Angeles, Palos Verdes, Long Beach, Palm Springs and Napa Valley, plus posts on venues, weather, film and pricing.',
   alternates: { canonical: '/blog/' },
+  openGraph: share(coverOf(venueStories.find((s) => s.slug === 'quail-ranch-wedding-simi-valley')!)!, 'A bride and groom at sunset in a field of tall grass'),
 };
 
 export default function Stories() {

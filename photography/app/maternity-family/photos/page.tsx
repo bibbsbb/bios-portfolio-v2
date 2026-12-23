@@ -5,11 +5,13 @@ import PageHead from '@/components/PageHead';
 import Sheets from '@/components/Sheets';
 import { galleries } from '@/lib/content';
 import { crumbs, gallery } from '@/lib/schema';
+import { share } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: 'Family & Maternity Photos, Los Angeles',
   description: 'Family and maternity photos by Los Angeles photographer Brandon Bibbins, one spread for each session.',
   alternates: { canonical: '/maternity-family/photos/' },
+  openGraph: share(galleries.families[0].photos[0], 'An expecting couple sitting close in warm window light, both laughing'),
 };
 
 export default function FamilyPhotos() {

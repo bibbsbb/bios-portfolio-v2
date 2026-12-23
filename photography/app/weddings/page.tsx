@@ -10,6 +10,7 @@ import { Press, Quotes } from '@/components/Words';
 import { coverOf, galleries, photosOf, stories, venueStories } from '@/lib/content';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
+import { share } from '@/lib/share';
 import type { Pic } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description:
     'Weddings and engagements in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu, on film and digital. Now booking 2027.',
   alternates: { canonical: '/weddings/' },
+  openGraph: share(coverOf(stories.find((s) => s.slug === 'the-odonnell-house-wedding-palm-springs')!)!, 'A bride and groom kissing in a desert garden, her long veil lifted by the wind beside pink bougainvillea'),
 };
 
 const ALL = '/weddings/photos/';

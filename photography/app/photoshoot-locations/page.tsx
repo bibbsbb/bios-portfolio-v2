@@ -8,12 +8,14 @@ import type { Question } from '@/lib/places';
 import { crumbs } from '@/lib/schema';
 import { SITE } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
+import { share } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: { absolute: 'Photoshoot Locations in Los Angeles and the South Bay' },
   description:
     'Places I have photographed around Los Angeles: Malaga Cove, Redondo Beach, El Segundo, downtown, Pasadena, Malibu and the desert, with light and permits.',
   alternates: { canonical: '/photoshoot-locations/' },
+  openGraph: share(spots[0].cover, spots[0].alt),
 };
 
 const questions: Question[] = [

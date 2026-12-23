@@ -7,12 +7,14 @@ import { coverOf } from '@/lib/content';
 import { newGuides } from '@/lib/guides';
 import { GUIDE, story } from '@/lib/places';
 import { crumbs } from '@/lib/schema';
+import { share } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: 'Photo Guides',
   description:
     'Guides to planning photos in Los Angeles and the South Bay: wedding timelines, permits, proposals, family outfits, maternity, portraits, drones and beach light.',
   alternates: { canonical: '/guides/' },
+  openGraph: share(newGuides[0].cover, newGuides[0].alt),
 };
 
 const COST = 'how-much-does-a-wedding-photographer-cost-2023';

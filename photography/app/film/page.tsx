@@ -7,7 +7,7 @@ import filmJson from '@/content/film.json';
 import { film } from '@/lib/content';
 import type { Question } from '@/lib/places';
 import { crumbs, gallery, service } from '@/lib/schema';
-import { OG, photoUrl } from '@/lib/site';
+import { share } from '@/lib/share';
 
 const rolls = filmJson as Roll[];
 const cover = rolls.flatMap((r) => r.rows.flat()).find((f) => f.alt.includes('under her veil'))!;
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     'Medium format film photographer in Los Angeles for weddings, bridal portraits, fashion and editorial. See contact sheets on Kodak Portra and Ektar.',
   alternates: { canonical: '/film/' },
-  openGraph: { ...OG, title: 'Film', images: [photoUrl(cover)] },
+  openGraph: share(cover, cover.alt),
 };
 
 const questions: Question[] = [

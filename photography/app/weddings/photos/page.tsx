@@ -4,13 +4,15 @@ import Data from '@/components/Data';
 import PageHead from '@/components/PageHead';
 import Sheets from '@/components/Sheets';
 import { Quotes } from '@/components/Words';
-import { galleries } from '@/lib/content';
+import { coverOf, galleries, stories } from '@/lib/content';
 import { crumbs, gallery } from '@/lib/schema';
+import { share } from '@/lib/share';
 
 export const metadata: Metadata = {
   title: 'Wedding Photos, Los Angeles',
   description: 'Wedding and engagement photos by Los Angeles photographer Brandon Bibbins: ceremonies, couples, wedding parties and the small details.',
   alternates: { canonical: '/weddings/photos/' },
+  openGraph: share(coverOf(stories.find((s) => s.slug === 'the-odonnell-house-wedding-palm-springs')!)!, 'A bride and groom kissing in a desert garden, her long veil lifted by the wind beside pink bougainvillea'),
 };
 
 export default function WeddingPhotos() {

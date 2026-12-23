@@ -7,7 +7,7 @@ import Questions from '@/components/Questions';
 import Studio from '@/components/Studio';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
-import { OG } from '@/lib/site';
+import { share } from '@/lib/share';
 import { at } from '@/lib/studio';
 
 // These are mood images, not Brandon's photos or clients. Keep the line at the foot of the page, and keep faces out.
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Boudoir & Bridal Boudoir Photographer in Los Angeles' },
   description,
   alternates: { canonical: '/boudoir/' },
-  openGraph: { ...OG, title: 'Boudoir', description, images: [curtain.src] },
+  openGraph: share({ ...curtain, c: '' }, curtain.alt),
 };
 
 const questions: Question[] = [

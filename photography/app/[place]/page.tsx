@@ -9,7 +9,8 @@ import Questions from '@/components/Questions';
 import { stories } from '@/lib/content';
 import { places } from '@/lib/places';
 import { crumbs } from '@/lib/schema';
-import { OG, pageTitle, photoUrl } from '@/lib/site';
+import { share } from '@/lib/share';
+import { pageTitle, photoUrl } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 
 export const dynamicParams = false;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageTitle(page.title),
     description: page.description,
     alternates: { canonical: `/${page.slug}/` },
-    openGraph: { ...OG, title: page.title, description: page.description, images: [photoUrl(page.cover)] },
+    openGraph: share(page.cover, page.alt),
   };
 }
 

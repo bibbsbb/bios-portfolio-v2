@@ -12,7 +12,8 @@ import { coverOf, stories, venueStories, type Block } from '@/lib/content';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { crumbs, PERSON } from '@/lib/schema';
-import { OG, pageTitle, photoUrl, SITE } from '@/lib/site';
+import { share } from '@/lib/share';
+import { pageTitle, photoUrl, SITE } from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageTitle(story.title),
     description: brief(story.description),
     alternates: { canonical: `/blog/${slug}/` },
-    openGraph: { ...OG, type: 'article', title: story.title, description: brief(story.description), images: cover ? [photoUrl(cover)] : ['/og.jpg'] },
+    ...(cover && { openGraph: { ...share(cover, cover.alt ?? story.title), type: 'article' } }),
   };
 }
 

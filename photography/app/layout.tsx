@@ -17,8 +17,9 @@ export const metadata: Metadata = {
   title: { default: 'Brandon Bibbins | Los Angeles Wedding & Fashion Photographer', template: '%s | Brandon Bibbins' },
   description:
     'Brandon Bibbins photographs weddings, families, portraits and fashion in Los Angeles and the South Bay, on film and digital. Now booking 2027.',
-  openGraph: { ...OG, images: ['/og.jpg'] },
-  twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
+  openGraph: { ...OG, images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Brandon Bibbins in large letters behind a fashion model in a black top' }] },
+  // No picture here, so X uses the one each page sets in `openGraph`.
+  twitter: { card: 'summary_large_image' },
   // Proves to Google Search Console that this site is ours. Removing it ends the access.
   verification: { google: 'PQUrzYidpRfQB569IR0dNISIFx2T_WsvEpQNGFbYiWI' },
 };

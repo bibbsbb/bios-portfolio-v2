@@ -73,6 +73,6 @@ export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
   url: SITE + path,
   author: { '@id': PERSON },
   image: sets.flatMap((s) =>
-    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: new URL(photoUrl(p), SITE).href, width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins' })),
+    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: new URL(photoUrl(p), SITE).href, width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins', copyrightNotice: 'Brandon Bibbins Photography', creator: { '@type': 'Person', name: 'Brandon Bibbins' } })),
   ),
 });

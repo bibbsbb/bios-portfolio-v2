@@ -8,6 +8,7 @@ import Spread from '@/components/Spread';
 import { galleries } from '@/lib/content';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
+import { share } from '@/lib/share';
 import type { Pic } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description:
     'Family photos in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes: in the studio, at the beach or in your own yard.',
   alternates: { canonical: '/maternity-family/' },
+  openGraph: share(galleries.families[0].photos[0], 'An expecting couple sitting close in warm window light, both laughing'),
 };
 
 const ALL = '/maternity-family/photos/';
