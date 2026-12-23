@@ -1530,6 +1530,8 @@ input[type='date']::-webkit-date-and-time-value {
 }
 .form-done {
   margin-top: clamp(48px, 5vw, 84px);
+  /* Sending moves the page here; the bar must not cover the heading. */
+  scroll-margin-top: 130px;
 }
 .form-done h2 {
   font-size: clamp(2.4rem, 4.6vw, 5rem);
