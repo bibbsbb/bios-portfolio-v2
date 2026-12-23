@@ -11,6 +11,7 @@ import type { Para } from '@/lib/places';
 import { coverOf, stories, venueStories, type Block } from '@/lib/content';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
+import { located } from '@/lib/geo';
 import { crumbs, PERSON } from '@/lib/schema';
 import { share } from '@/lib/share';
 import { pageTitle, photoUrl, SITE } from '@/lib/site';
@@ -145,6 +146,8 @@ export default async function StoryPage({ params }: Props) {
           description: story.description || undefined,
           image: cover ? photoUrl(cover) : undefined,
           url: `${SITE}/blog/${slug}/`,
+          // Meadowood's story covers two resorts. The point is Meadowood's.
+          about: story.name && { '@type': 'Place', name: slug === 'meadowood-napa-valley-wedding' ? 'Meadowood Napa Valley' : story.name, ...located(slug) },
           author: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', url: `${SITE}/about/` },
         }}
       />

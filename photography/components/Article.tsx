@@ -8,6 +8,7 @@ import MoreStories, { More } from '@/components/MoreStories';
 import Questions from '@/components/Questions';
 import type { Guide } from '@/lib/guides';
 import { story } from '@/lib/places';
+import { located } from '@/lib/geo';
 import { crumbs, PERSON } from '@/lib/schema';
 import { photoUrl, SITE, type Photo } from '@/lib/site';
 
@@ -94,7 +95,7 @@ export default function Article({ page, list: [name, base, back], near, about }:
           image: photoUrl(cover),
           datePublished: page.published,
           author: { '@id': PERSON },
-          about: about && { '@type': 'Place', name: about },
+          about: about && { '@type': 'Place', name: about, ...located(page.slug) },
           mainEntityOfPage: SITE + href,
         }}
       />

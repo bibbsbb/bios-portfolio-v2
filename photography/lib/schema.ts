@@ -1,3 +1,4 @@
+import { located } from '@/lib/geo';
 import { places } from '@/lib/places';
 import { photoUrl, SITE, social, type PhotoSet } from '@/lib/site';
 
@@ -36,6 +37,7 @@ export const site = {
         '@type': p.name === 'Palos Verdes' ? 'Place' : 'City',
         name: `${p.name}, California`,
         url: `${SITE}/${p.slug}/`,
+        ...located(p.slug),
       })),
       makesOffer: services.map(([name, path]) => ({
         '@type': 'Offer',
