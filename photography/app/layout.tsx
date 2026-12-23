@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     'Brandon Bibbins photographs weddings, families, portraits and fashion in Los Angeles and the South Bay, on film and digital. Now booking 2027.',
   openGraph: { ...OG, images: ['/og.jpg'] },
   twitter: { card: 'summary_large_image', images: ['/og.jpg'] },
+  // Proves to Google Search Console that this site is ours. Removing it ends the access.
+  verification: { google: 'PQUrzYidpRfQB569IR0dNISIFx2T_WsvEpQNGFbYiWI' },
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff' };

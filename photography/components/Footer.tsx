@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Letters } from '@/components/Mark';
+import Year from '@/components/Year';
 import { places } from '@/lib/places';
 import { social } from '@/lib/site';
 
@@ -32,7 +33,7 @@ export default function Footer() {
               </a>
             ))}
           </nav>
-          <p>© {new Date().getFullYear()} Brandon Bibbins Photography</p>
+          <p>© <Year built={new Date().getFullYear()} /> Brandon Bibbins Photography</p>
         </div>
       </div>
     </footer>
