@@ -1,6 +1,31 @@
 {
  "portraits": [
   {
+   "id": "shoot-50",
+   "kind": "editorial",
+   "paper": "#7a2f74",
+   "photos": [
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-b8d8f34353.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#413541"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-c677322df9.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#867972"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-6c1187dc70.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#725b6d"
+    }
+   ]
+  },
+  {
    "id": "shoot-9",
    "kind": "editorial",
    "paper": "#141414",
@@ -72,6 +97,31 @@
      "w": 1200,
      "h": 1800,
      "c": "#999999"
+    }
+   ]
+  },
+  {
+   "id": "shoot-51",
+   "kind": "editorial",
+   "paper": "#5a6138",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-c76610cf19.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#8e715a"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-1dc8ed8b22.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#b49175"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-84a5a87a31.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#a98a71"
     }
    ]
   },
@@ -151,6 +201,31 @@
    ]
   },
   {
+   "id": "shoot-52",
+   "kind": "editorial",
+   "paper": "#8a8a8a",
+   "photos": [
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-10aeb4eb3b.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#4f4f4f"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-891a96d66a.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#3b3b3b"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-60f9d8d434.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#3d3d3d"
+    }
+   ]
+  },
+  {
    "id": "shoot-2",
    "kind": "editorial",
    "paper": "#fefefe",
@@ -176,6 +251,31 @@
    ]
   },
   {
+   "id": "shoot-53",
+   "kind": "editorial",
+   "paper": "#6fcbdc",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-a9a72c7390.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#6d7b9c"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-58f38abc99.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#7686a0"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-4210969614.jpg",
+     "w": 1500,
+     "h": 2249,
+     "c": "#777c97"
+    }
+   ]
+  },
+  {
    "id": "shoot-11",
    "kind": "editorial",
    "paper": "#a4583f",
@@ -197,6 +297,25 @@
      "w": 1200,
      "h": 1500,
      "c": "#ad9e88"
+    }
+   ]
+  },
+  {
+   "id": "shoot-54",
+   "kind": "editorial",
+   "paper": "#9d9d9d",
+   "photos": [
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-5663d8423e.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#c6c6c6"
+    },
+    {
+     "src": "places/shoots/editorial-fashion-los-angeles-003a0bce46.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#a2a2a2"
     }
    ]
   },
@@ -1302,6 +1421,30 @@
      "w": 1200,
      "h": 1500,
      "c": "#c4b494"
+    }
+   ]
+  },
+  {
+   "id": "set-29",
+   "paper": "#2d3f7a",
+   "photos": [
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-db6b5322f1.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#7c696b"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-239f30bd8c.jpg",
+     "w": 1500,
+     "h": 2248,
+     "c": "#6d6a65"
+    },
+    {
+     "src": "places/shoots/millwick-wedding-los-angeles-a626418ed2.jpg",
+     "w": 1500,
+     "h": 2250,
+     "c": "#7c696b"
     }
    ]
   },

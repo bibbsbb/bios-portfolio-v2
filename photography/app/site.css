@@ -1176,6 +1176,29 @@ html[data-intro='on'] .stage {
 .wall img {
   width: 100%;
 }
+/* Boudoir: a row of pictures of the same shape, always captioned. */
+.mood-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(42vw, 260px), 1fr));
+  gap: clamp(4px, 0.6vw, 10px);
+}
+.mood-row img {
+  width: 100%;
+}
+.mood figcaption {
+  padding: 0.7em var(--edge) 0;
+  color: var(--quiet);
+}
+.story-body > .mood {
+  width: min(76rem, 100% - 2 * var(--edge));
+  margin: clamp(32px, 4vw, 64px) auto;
+}
+.story-body > .mood:has(img:only-child, img:nth-child(2):last-child) {
+  width: min(60rem, 100% - 2 * var(--edge));
+}
+.story-body > .mood figcaption {
+  padding-inline: 0;
+}
 /* Guides are for reading, so their photos keep to the text and sit centered. */
 .story-guide .wall {
   --h: 340px;

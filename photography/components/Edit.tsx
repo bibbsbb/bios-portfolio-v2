@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import Sheets from '@/components/Sheets';
 import type { PhotoSet } from '@/lib/site';
@@ -57,6 +58,9 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
         <p className="head-text">
           I’ve photographed Martha Stewart, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas
           and Nikki Howard.
+          <span>
+            I also shoot <Link href="/boudoir/">boudoir and bridal boudoir</Link>, kept private.
+          </span>
         </p>
       </header>
       <Sheets key={kind} sets={shown} subject={label} />

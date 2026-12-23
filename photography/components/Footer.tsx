@@ -19,7 +19,8 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-          <nav aria-label="Clients, guides and social">
+          <nav aria-label="Boudoir, clients, guides and social">
+            <Link href="/boudoir/">Boudoir</Link>
             <Link href="/clients/">Client galleries</Link>
             <Link href="/guides/">Guides</Link>
             <Link href="/wedding-venues/">Wedding venues</Link>
