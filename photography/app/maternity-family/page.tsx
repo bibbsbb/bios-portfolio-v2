@@ -11,7 +11,7 @@ import { crumbs, service } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Los Angeles Family & Maternity Photographer',
   description: 
-    'Family and maternity photos in Los Angeles, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes: in the studio, at the beach or in your own yard.',
+    'Family and maternity photos in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes: in the studio, at the beach or in your own yard.',
   alternates: { canonical: '/maternity-family/' },
 };
 
@@ -21,9 +21,10 @@ const questions: Question[] = [
   {
     q: 'Where do family sessions happen?',
     a: [
-      'In the studio, on the beach, in a park or in your own yard, around Los Angeles, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes.',
+      'In the studio, on the beach, in a park or in your own yard, around Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes.',
       [
         ['Los Angeles', '/los-angeles-photographer/'],
+        ['El Segundo', '/el-segundo-photographer/'],
         ['Manhattan Beach', '/manhattan-beach-photographer/'],
         ['Redondo Beach', '/redondo-beach-photographer/'],
         ['Torrance', '/torrance-photographer/'],

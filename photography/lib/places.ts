@@ -20,13 +20,14 @@ export type Place = {
 };
 
 const story = (slug: string) => stories.find((s) => s.slug === slug)!;
-const from = (set: 'weddings' | 'families' | 'aerials', id: string, n: number) =>
+const from = (set: 'weddings' | 'families' | 'aerials' | 'portraits', id: string, n: number) =>
   galleries[set].find((s) => s.id === id)!.photos[n];
 const wayfarers = photosOf(story('wayfarers-chapel-wedding'));
 
 const BEACH_WEDDINGS = 'https://beaches.lacounty.gov/la-county-beach-wedding-permits/';
 const BEACH_RULES = 'https://beaches.lacounty.gov/la-county-beach-rules/';
 const BEACH_PHOTOS = 'https://info.filmla.com/filming-requirements/filming-at-area-beaches';
+const EL_SEGUNDO_FILM = 'https://www.elsegundo.gov/government/departments/finance/business-services/film-permits';
 const GUIDE = '/blog/an-engagement-session-guide-for-couples-from-outfits-to-poses/';
 
 // Each page says only what is true of that place. Local facts were checked on the linked official
@@ -83,9 +84,10 @@ export const places: Place[] = [
         h: 'The coast',
         p: [
           [
-            'Amber and Nick married at the Adamson House in Malibu, under a big tree a few steps from the beach. South of the airport I work in Manhattan Beach, Redondo Beach, Torrance and Palos Verdes, close to where I grew up.',
+            'Amber and Nick married at the Adamson House in Malibu, under a big tree a few steps from the beach. South of the airport I work in El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes, close to where I grew up.',
             [
               ['the Adamson House', '/blog/the-adamson-house-wedding/'],
+              ['El Segundo', '/el-segundo-photographer/'],
               ['Manhattan Beach', '/manhattan-beach-photographer/'],
               ['Redondo Beach', '/redondo-beach-photographer/'],
               ['Torrance', '/torrance-photographer/'],
@@ -141,7 +143,10 @@ export const places: Place[] = [
       {
         h: 'The town',
         p: [
-          'Manhattan Beach sits between El Segundo and Hermosa Beach, with Redondo Beach just past that. The paved path makes it easy to reach the sand, and downtown has more than 150 shops and over 50 restaurants, coffeehouses and delis. Love & Salt, Fishbar, The Strand House and Calo Kitchen & Tequila are good places to eat after a shoot.',
+          [
+            'Manhattan Beach sits between El Segundo and Hermosa Beach, with Redondo Beach just past that. The paved path makes it easy to reach the sand, and downtown has more than 150 shops and over 50 restaurants, coffeehouses and delis. Love & Salt, Fishbar, The Strand House and Calo Kitchen & Tequila are good places to eat after a shoot.',
+            [['El Segundo', '/el-segundo-photographer/']],
+          ],
         ],
       },
       {
@@ -195,6 +200,80 @@ export const places: Place[] = [
       },
     ],
     more: ['wayfarers-chapel-wedding', 'the-odonnell-house-wedding-palm-springs'],
+  },
+  {
+    slug: 'el-segundo-photographer',
+    name: 'El Segundo',
+    title: 'El Segundo photographer',
+    line: 'Weddings, families and portraits between the airport and the beach',
+    description:
+      'El Segundo photographer for weddings, engagements, families, maternity and portraits. Where to shoot, and what the city and the county ask for on permits.',
+    cover: from('families', 'set-3', 0),
+    alt: 'An expecting mother in a long white dress standing in shallow water at golden hour',
+    parts: [
+      {
+        p: [
+          [
+            'I grew up in the South Bay, and El Segundo is one of the places I keep going back to. It sits between the airport and Manhattan Beach, and I photograph weddings, families and portraits here.',
+            [
+              ['Manhattan Beach', '/manhattan-beach-photographer/'],
+              ['weddings', '/weddings/'],
+              ['families', '/maternity-family/'],
+              ['portraits', '/portrait-branding/'],
+            ],
+          ],
+        ],
+      },
+      {
+        h: 'Three settings in one small city',
+        p: [
+          [
+            'The city’s own pitch to film crews is small-town charm, beaches and industrial settings. That is a useful list for photos too: quiet streets for a family, sand for a couple, and plain walls and hard shapes for a brand or an editorial portrait.',
+            [['The city’s own pitch', EL_SEGUNDO_FILM]],
+          ],
+        ],
+        photo: from('portraits', 'shoot-11', 0),
+        alt: 'A dancer mid-turn in front of a red brick wall, in window light',
+      },
+      {
+        h: 'The beach',
+        p: [
+          [
+            'The sand here faces west, so the last hour and a half before sunset is the time to come. The county looks after the beach. A wedding on it needs a Special Event Use Permit, which you apply for between 90 days and three weeks before the date.',
+            [['Special Event Use Permit', BEACH_WEDDINGS]],
+          ],
+        ],
+        photo: from('aerials', 'view-4', 1),
+        alt: 'An orange sunset over a dark, still ocean, from the air',
+      },
+      {
+        h: 'Streets and parks',
+        p: [
+          [
+            'The city likes ten business days’ notice to hold a park for a shoot. If you want photos on a public street or in a park, ask me early, so there is time to find out what the city needs. Your own house and yard are simpler.',
+            [['ten business days’ notice', EL_SEGUNDO_FILM]],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      {
+        q: 'Do you photograph weddings in El Segundo?',
+        a: ['Yes, and Manhattan Beach is next door if you want the pier in your photos.', [['Manhattan Beach', '/manhattan-beach-photographer/']]],
+      },
+      {
+        q: 'Do we need a permit for photos on the beach?',
+        a: [
+          'A paid shoot on a county beach can need one. FilmLA handles those for Dockweiler, the long state beach along this stretch of coast.',
+          [['FilmLA', BEACH_PHOTOS]],
+        ],
+      },
+      {
+        q: 'Can you fly a drone here?',
+        a: 'Not from the sand. Los Angeles County does not allow drones on its beaches, and the airport is next door. Ask me about aerial photos farther down the coast.',
+      },
+    ],
+    more: ['millwick-wedding-venue', 'vasquez-rocks-engagement'],
   },
   {
     slug: 'redondo-beach-photographer',

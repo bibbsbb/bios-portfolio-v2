@@ -2,6 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import DateInput from '@/components/DateInput';
+import { longDate } from '@/lib/dates';
 import { BOOKING, EMAIL } from '@/lib/site';
 import { SHOOT_TYPES } from '@/lib/shoots';
 
@@ -11,10 +13,14 @@ import { SHOOT_TYPES } from '@/lib/shoots';
  */
 const ASK = {
   type: 'Hi, what are we shooting?',
-  when: 'When and where? A rough idea is fine.',
+  date: 'What’s the event or shoot date?',
+  place: 'Where will it be? A city is fine.',
   about: 'Tell me a little about it.',
   who: 'Where should I send my reply?',
 };
+/** What each answer is called once it is given. */
+const NAMED = { type: 'Shoot', date: 'Date', place: 'Place', about: 'About', who: 'Reply to' };
+const UNSURE = 'Not sure yet';
 type Step = keyof typeof ASK;
 const steps = Object.keys(ASK) as Step[];
 type Said = Partial<Record<Step, string>>;
@@ -101,7 +107,9 @@ export default function Chat() {
           email: data.email,
           website: data.website,
           type: said.type,
-          when: said.when,
+          date: said.date,
+          undecided: said.date === UNSURE,
+          place: said.place,
           message: `${said.about}\n\n(From the booking chat)`,
           elapsed: Math.round(performance.now() - started.current),
         }),
@@ -140,12 +148,18 @@ export default function Chat() {
           </button>
         </div>
         <div className="chat-log" aria-live="polite">
-          {steps.slice(0, steps.indexOf(step) + 1).map((s) => (
-            <div key={s}>
-              <p className="chat-ask">{ASK[s]}</p>
-              {said[s] !== undefined && <p className="chat-said">{said[s]}</p>}
-            </div>
-          ))}
+          <dl>
+            {steps.map(
+              (s) =>
+                said[s] !== undefined && (
+                  <div key={s}>
+                    <dt>{NAMED[s]}</dt>
+                    <dd>{longDate(said[s]) || said[s]}</dd>
+                  </div>
+                ),
+            )}
+          </dl>
+          {state !== 'sent' && <p className="chat-ask">{ASK[step]}</p>}
           {state === 'sent' && <p className="chat-ask">Got it, thank you. I’ll reply by email.</p>}
         </div>
         {state === 'sent' ? (
@@ -154,16 +168,17 @@ export default function Chat() {
           </button>
         ) : step === 'type' ? (
           <div className="chat-pick">
-            {SHOOT_TYPES.map((t, i) => (
-              <button key={t} data-first={i === 0 || undefined} type="button" onClick={() => say(t)}>
+            {SHOOT_TYPES.map((t) => (
+              <button key={t} type="button" onClick={() => say(t)}>
                 {t}
               </button>
             ))}
           </div>
         ) : (
           <form key={step} onSubmit={submit}>
-            {step === 'when' && <input data-first name="answer" aria-label={ASK.when} required maxLength={200} />}
-            {step === 'about' && <textarea data-first name="answer" aria-label={ASK.about} rows={3} required maxLength={4000} />}
+            {step === 'date' && <DateInput data-first name="answer" aria-label={ASK.date} required />}
+            {step === 'place' && <input data-first name="answer" aria-label={ASK.place} required maxLength={200} />}
+            {step === 'about' && <textarea data-first className="lined" name="answer" aria-label={ASK.about} rows={4} required maxLength={4000} />}
             {step === 'who' && (
               <>
                 <label>
@@ -192,9 +207,9 @@ export default function Chat() {
               <button className="button" type="submit" disabled={state === 'sending'}>
                 {step !== 'who' ? 'Next' : state === 'sending' ? 'Sending' : 'Send'}
               </button>
-              {step === 'when' && (
-                <button type="button" onClick={() => say('Not sure yet')}>
-                  Not sure yet
+              {(step === 'date' || step === 'place') && (
+                <button type="button" onClick={() => say(UNSURE)}>
+                  {UNSURE}
                 </button>
               )}
               <button type="button" onClick={back}>
@@ -203,7 +218,7 @@ export default function Chat() {
             </div>
           </form>
         )}
-        {state !== 'sent' && <p className="chat-note">This is not a live chat. I reply by email.</p>}
+        {step === 'type' && <p className="chat-note">This is not a live chat. I reply by email.</p>}
       </div>
     </aside>
   );

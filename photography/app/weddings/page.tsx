@@ -13,7 +13,7 @@ import { crumbs, service } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Los Angeles Wedding Photographer',
   description:
-    'Weddings and engagements in Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu, on film and digital. Now booking 2027.',
+    'Weddings and engagements in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu, on film and digital. Now booking 2027.',
   alternates: { canonical: '/weddings/' },
 };
 
@@ -23,9 +23,10 @@ const questions: Question[] = [
   {
     q: 'Where do you photograph weddings?',
     a: [
-      'Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu. I have also photographed weddings in Palm Springs and Napa Valley.',
+      'Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu. I have also photographed weddings in Palm Springs and Napa Valley.',
       [
         ['Los Angeles', '/los-angeles-photographer/'],
+        ['El Segundo', '/el-segundo-photographer/'],
         ['Manhattan Beach', '/manhattan-beach-photographer/'],
         ['Redondo Beach', '/redondo-beach-photographer/'],
         ['Torrance', '/torrance-photographer/'],

@@ -1,5 +1,6 @@
 import { NextResponse, after, type NextRequest } from 'next/server';
 import { EMAIL_PATTERN, clean, confirmToClient, sendToBrandon } from '@/lib/email';
+import { longDate } from '@/lib/dates';
 import { SHOOT_TYPES } from '@/lib/shoots';
 
 export async function POST(request: NextRequest) {
@@ -19,7 +20,11 @@ export async function POST(request: NextRequest) {
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
-  const when = clean(body.when, 200);
+  const date = longDate(body.date);
+  const eventDate = date || (body.undecided === true ? 'Not set yet' : 'Not given');
+  const place = clean(body.place, 200);
+  // Pages opened before the date had its own field still send both together as `when`.
+  const whenAndWhere = [date, place].filter(Boolean).join(', ') || clean(body.when, 200) || 'Not given';
   const message = clean(body.message, 5000);
   const type = SHOOT_TYPES.includes(String(body.type)) ? String(body.type) : 'Not specified';
   if (!name || !EMAIL_PATTERN.test(email) || message.length < 10) {
@@ -28,8 +33,9 @@ export async function POST(request: NextRequest) {
 
   const result = await sendToBrandon({
     replyTo: email,
-    subject: `Photo inquiry: ${type}, ${name}`.replace(/[\r\n]+/g, ' '),
-    text: `${message}\n\nName: ${name}\nEmail: ${email}\nShoot: ${type}\nWhen and where: ${when || 'Not given'}\n\nSent from the form on brandonbibbins.com`,
+    subject: `Photo inquiry: ${[type, longDate(body.date, false), name].filter(Boolean).join(', ')}`.replace(/[\r\n]+/g, ' '),
+    // The inquiry assistant looks for these line names, so do not rename them.
+    text: `${message}\n\nName: ${name}\nEmail: ${email}\nShoot: ${type}\nEvent date: ${eventDate}\nWhen and where: ${whenAndWhere}\n\nSent from the form on brandonbibbins.com`,
   });
   if (result === 'not_configured') return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   if (result === 'failed') return NextResponse.json({ error: 'send_failed' }, { status: 502 });

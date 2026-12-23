@@ -280,6 +280,11 @@ html[data-walk='cover'] .bar:not([data-open='true']) .bar-name:not(:focus-visibl
   .bar-toggle {
     display: block;
   }
+  .bar-book,
+  .bar-toggle {
+    padding: 10px 0;
+    line-height: 1.5rem;
+  }
 }
 
 /* Full-screen slides: Weddings and Families.
@@ -1210,30 +1215,79 @@ html[data-snap] .foot {
 
 /* Bookings */
 .contact {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(36px, 7vw, 120px);
-  align-items: start;
-  min-height: 92svh;
-  padding: clamp(124px, 13vw, 210px) var(--edge) 0;
+  grid-template-columns: 46fr 54fr;
+  background: var(--page);
+  isolation: isolate;
 }
+.contact-photo {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+/* The next photo fades in over the last one, which leaves only once it is covered. */
+.contact-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s 0.9s;
+}
+.contact-photo img[data-on='true'] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.9s;
+}
+.contact-side {
+  min-width: 0;
+  padding: clamp(104px, 15svh, 170px) var(--edge) clamp(72px, 8vw, 130px) clamp(40px, 5.4vw, 100px);
+}
+/* The heading runs across the edge of the photo and inverts on it, as the name does on the cover. */
 .contact h1 {
-  margin: 0 0 0.4em -0.04em;
-  font-size: clamp(3.4rem, 9vw, 10.4rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  position: relative;
+  margin: 0 0 0.3em -17vw;
+  color: #fff;
+  font-size: 14.2vw;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.contact h1 span {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: difference;
+}
+/* Takes the color out of the inverted letters, so a warm photo does not turn them blue. */
+.contact h1::after {
+  content: 'Bookings';
+  content: 'Bookings' / '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  color: #000;
+  mix-blend-mode: saturation;
 }
 .contact .big {
-  max-width: 19em;
+  max-width: 23em;
 }
 .contact .big + p {
-  margin-top: 1.6em;
+  margin-top: 1em;
+}
+main:has(.contact) + .foot {
+  margin-top: 0;
 }
 .form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 34px 28px;
-  padding-top: clamp(0px, 1.6vw, 28px);
+  gap: 34px 32px;
+  margin-top: clamp(48px, 5vw, 84px);
 }
 .form label {
   display: grid;
@@ -1244,9 +1298,9 @@ html[data-snap] .foot {
 .form-wide {
   grid-column: 1 / -1;
 }
-.form :is(input, select, textarea) {
+.form :is(input, textarea) {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   padding: 8px 0;
   border: 0;
   border-bottom: 1px solid #767676;
@@ -1255,38 +1309,125 @@ html[data-snap] .foot {
   color: #000;
   font-size: 1.1875rem;
 }
-.form select {
-  padding-right: 28px;
-  appearance: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23000'/%3E%3C/svg%3E") right 2px center / 14px 8px no-repeat;
-}
-.form textarea {
-  resize: vertical;
-}
-.form :is(input, select, textarea):focus-visible {
+.form :is(input, textarea):focus-visible {
   border-color: #000;
   outline: none;
   box-shadow: 0 1px 0 #000;
+}
+.form input:disabled {
+  opacity: 0.35;
+}
+/* Phones center the date and shrink the field unless told otherwise. */
+input[type='date'] {
+  appearance: none;
+  text-align: left;
+}
+input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+/* Ruled paper: one line under every line of writing. */
+:is(.form, .chat) .lined {
+  --rule: 2.75rem;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(transparent calc(100% - 1px), #bdbdbd 0) 0 0 / 100% var(--rule) local;
+  box-shadow: inset 0 -1px #767676;
+  line-height: var(--rule);
+  resize: none;
+}
+:is(.form, .chat) .lined:focus-visible {
+  box-shadow: inset 0 -2px #000;
+}
+/* The kinds of shoot: a ruled list, and the one you pick turns black. */
+.form-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.form-types legend {
+  padding: 0 0 8px;
+  color: var(--quiet);
+}
+.form .form-types label {
+  position: relative;
+  padding: 13px 0 14px;
+  border-bottom: 1px solid #767676;
+  color: #000;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: padding 0.35s var(--slow), background-color 0.25s, color 0.25s;
+}
+/* Seven kinds in two columns: the last one takes the whole line. */
+.form-types label:last-child {
+  grid-column: 1 / -1;
+}
+.form .form-types label:hover {
+  padding-left: 12px;
+}
+.form .form-types label:has(:checked) {
+  padding-left: 16px;
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+.form .form-types label:has(:focus-visible) {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+.form-types input {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.form .form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #000;
+  cursor: pointer;
+}
+.form-check input {
+  width: 18px;
+  min-height: 0;
+  height: 18px;
+  margin: 0;
+  accent-color: #000;
+}
+.form-check input:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
 }
 .form .form-trap {
   position: absolute;
   left: -9999px;
 }
-.form-send {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 28px;
+.form-send .button {
+  width: 100%;
+  padding-block: 21px 22px;
+  font-size: 1.1875rem;
 }
-.form-send p {
-  flex: 1 1 16em;
+.form-send p:not(:empty) {
+  margin-top: 14px;
+}
+.form-done {
+  margin-top: clamp(48px, 5vw, 84px);
 }
 .form-done h2 {
-  font-size: clamp(2.2rem, 4.2vw, 4.6rem);
-  line-height: 1.1;
+  font-size: clamp(2.4rem, 4.6vw, 5rem);
+  line-height: 1.05;
 }
 .form-done p {
-  margin-top: 1em;
+  margin-top: 0.8em;
 }
 .form-done:focus {
   outline: none;
@@ -1366,9 +1507,9 @@ html[data-snap] .foot {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  width: min(400px, 100vw - 2 * var(--edge));
+  width: min(420px, 100vw - 2 * var(--edge));
   max-height: calc(100dvh - 110px);
-  padding: 20px 24px 18px;
+  padding: 26px 28px 26px;
   background: #fff;
   border: 1px solid #000;
   overscroll-behavior: contain;
@@ -1398,7 +1539,7 @@ html[data-snap] .foot {
   margin: -8px -14px -8px 0;
 }
 .chat-top h2 {
-  font-size: 1.75rem;
+  font-size: 2.125rem;
   line-height: 1.15;
 }
 .chat-send button:not(.button) {
@@ -1416,38 +1557,47 @@ html[data-snap] .foot {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.chat-log > div {
+/* What you have said so far, as a short ruled list. */
+.chat-log dl > div {
   display: grid;
-  gap: 8px;
-}
-.chat-ask {
-  font-size: 1.125rem;
+  grid-template-columns: 5.2em 1fr;
+  gap: 12px;
+  padding: 9px 0 10px;
+  border-bottom: 1px solid #c9c9c9;
   line-height: 1.4;
 }
-.chat-said {
-  justify-self: end;
-  max-width: 85%;
-  padding: 8px 14px 9px;
-  background: #000;
-  color: #fff;
-  line-height: 1.4;
+.chat-log dt {
+  color: var(--quiet);
+}
+.chat-log dd {
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+.chat-ask {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
 .chat-pick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  min-height: 0;
+  overflow-y: auto;
+  border-top: 1px solid #767676;
 }
 .chat-pick button {
-  padding: 10px 14px 11px;
-  border: 1px solid #000;
+  min-height: 48px;
+  padding: 11px 0 12px;
+  border: 0;
+  border-bottom: 1px solid #767676;
   background: #fff;
-  transition: background-color 0.25s, color 0.25s;
+  text-align: left;
+  transition: padding 0.35s var(--slow), background-color 0.25s, color 0.25s;
 }
-.chat-pick button:hover {
+.chat-pick button:is(:hover, :focus-visible) {
+  padding-left: 14px;
   background: #000;
   color: #fff;
+  outline: none;
 }
 .chat form {
   display: grid;
@@ -1483,6 +1633,9 @@ html[data-snap] .foot {
   align-items: center;
   gap: 22px;
 }
+.chat-send .button {
+  flex: 1;
+}
 .chat-note {
   color: var(--quiet);
   font-size: 0.9375rem;
@@ -1515,7 +1668,10 @@ html[data-snap] .foot {
     transform: translateY(100px);
   }
   .chat-panel {
-    padding: 16px 20px 14px;
+    padding: 20px 20px 18px;
+  }
+  .chat-top h2 {
+    font-size: 1.75rem;
   }
 }
 
@@ -1577,27 +1733,25 @@ main:has(.deck[data-live]) + .foot {
 .foot-ask a:last-child {
   font-size: clamp(1.1rem, 1.6vw, 1.6rem);
 }
-/* The bookings page already is the ask. */
-body:has(.contact) .foot-ask {
-  visibility: hidden;
+/* The bookings page already is the ask, so its footer is shorter and leaves the word out. */
+main:has(.contact) + .foot {
+  --tall: 30rem;
+}
+main:has(.contact) + .foot .foot-ask a:first-child {
+  display: none;
 }
 .foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px clamp(20px, 3vw, 44px);
+  display: grid;
+  gap: 10px;
+  max-width: 36rem;
 }
 .foot-links nav {
-  display: grid;
-  grid-template-rows: repeat(4, auto);
-  grid-auto-flow: column;
-  align-content: start;
-  gap: 0 clamp(20px, 3vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
 }
 .foot-links :is(nav a, p) {
-  padding: 4px 0;
-}
-.foot-links p {
-  width: 100%;
+  padding: 5px 0;
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -1615,31 +1769,41 @@ body:has(.contact) .foot-ask {
 }
 @media (max-width: 800px) {
   .foot {
-    --tall: 100svh;
+    --tall: max(100svh, 44rem);
+  }
+  main:has(.contact) + .foot {
+    --tall: 42rem;
   }
   /* The address sits with the links, on plain black. */
   .foot-in {
-    gap: 18px;
+    gap: 14px;
   }
   .foot-ask {
     display: contents;
   }
   .foot-ask a:last-child {
     margin-top: auto;
+    padding: 8px 0;
   }
-  .foot-links {
-    gap: 12px 24px;
-  }
-  .foot-links nav[aria-label='Social'] {
-    display: flex;
-    width: 100%;
+  .foot-links :is(nav a, p) {
+    padding: 9px 0;
   }
   /* Stops short of the address, and still runs past the right edge. */
   .letters {
-    --h: min(125vw, var(--tall) - 14svh - 21.5rem);
+    --h: min(125vw, var(--tall) - 14svh - 25rem);
     top: 14svh;
     left: max(28vw, 106vw - var(--h) * 0.898);
     height: var(--h);
+  }
+  main:has(.contact) + .foot .letters {
+    --h: min(100vw, var(--tall) - 26rem);
+    top: -1.5rem;
+  }
+}
+@media (max-width: 560px) {
+  .foot-links nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1657,8 +1821,29 @@ body:has(.contact) .foot-ask {
   .about-text {
     padding: 44px var(--edge) 0;
   }
-  .contact {
-    min-height: 0;
+  .contact-photo {
+    position: relative;
+    height: 60svh;
+  }
+  /* Keeps the faces in the frame when it is wide. */
+  .contact-photo img {
+    object-position: 50% 8%;
+  }
+  .contact-side {
+    padding: 0 var(--edge) 88px;
+  }
+  /* The photo falls to black under the heading, so it reads clean and white. */
+  .contact-photo::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, #000 72%);
+  }
+  /* Stands on the bottom edge of the photo. Only the tail of the g hangs over it. */
+  .contact h1 {
+    margin: -0.82em 0 0.3em -0.05em;
+    font-size: 23.6vw;
   }
 }
 
@@ -1756,10 +1941,12 @@ body:has(.contact) .foot-ask {
     max-height: none;
   }
   .story-body dl div {
-    grid-template-columns: 7.5em 1fr;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    overflow-wrap: anywhere;
   }
   .more ul,
-  .form {
+  .form,
+  .form-types {
     grid-template-columns: 1fr;
   }
 }
