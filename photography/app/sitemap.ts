@@ -7,7 +7,7 @@ import { SITE } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
 import { venueHref, venues } from '@/lib/venues';
 
-const pages = ['', 'portrait-branding/', 'weddings/', 'weddings/photos/', 'maternity-family/', 'maternity-family/photos/', 'aerials/', 'about/', 'contact/', 'clients/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+const pages = ['', 'portrait-branding/', 'weddings/', 'weddings/photos/', 'boudoir/', 'maternity-family/', 'maternity-family/photos/', 'aerials/', 'about/', 'contact/', 'clients/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -43,5 +43,6 @@ const covers: Record<string, number> = {
   'meadowood-napa-valley-wedding': 8,
   'vasquez-rocks-engagement': 0,
   'angeles-forest-engagement': 9,
+  'what-is-boudoir-photography': 3,
 };
 export const coverOf = (story: Story): Photo | undefined => photosOf(story)[covers[story.slug] ?? 0];

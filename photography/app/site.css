@@ -1340,7 +1340,7 @@ html[data-intro='on'] .stage {
 .story-body {
   padding-top: clamp(48px, 7vw, 120px);
 }
-.story-body > :is(p, h2, ul, dl, img) {
+.story-body > :is(p, h2, ul, ol, dl, img) {
   width: min(38rem, 100% - 2 * var(--edge));
   margin-inline: auto;
 }
@@ -1367,6 +1367,10 @@ html[data-intro='on'] .stage {
 .story-body ul {
   padding-left: 1.1em;
   list-style: disc;
+}
+.story-body ol {
+  padding-left: 1.3em;
+  list-style: decimal;
 }
 .story-body li + li {
   margin-top: 0.6em;
@@ -1397,6 +1401,7 @@ html[data-intro='on'] .stage {
 }
 .story-body dl.rows + img,
 .story-body ul + img,
+.story-body ol + img,
 .story-body .light-finder + img {
   margin-top: 2.4em;
 }

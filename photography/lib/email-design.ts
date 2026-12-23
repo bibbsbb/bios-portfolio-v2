@@ -53,7 +53,7 @@ const signature = `Brandon Bibbins<br>${small(`<a href="${SITE}/" style="color:#
 
 /** What Brandon gets when someone books. Everything typed into the form is escaped. */
 export function inquiryEmail(q: { name: string; first: string; email: string; type: string; date: string; day: string; place: string; message: string; light?: Light | null }) {
-  const mail = `mailto:${encodeURIComponent(q.email).replace('%40', '@')}?subject=${encodeURIComponent(`Your ${q.type === 'Not specified' || q.type === 'Something else' ? '' : `${q.type.toLowerCase()} `}photos`)}`;
+  const mail = `mailto:${encodeURIComponent(q.email).replace('%40', '@')}?subject=${encodeURIComponent(`Your ${['Not specified', 'Something else', 'Boudoir'].includes(q.type) ? '' : `${q.type.toLowerCase()} `}photos`)}`;
   const calendar = q.day && `https://calendar.google.com/calendar/r/day/${q.day.split('-').map(Number).join('/')}`;
   const rows = [
     picture(online('masthead.png'), 'Brandon Bibbins'),

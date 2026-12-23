@@ -139,6 +139,9 @@ export default function Weddings() {
           <Link className="on" href="/wedding-venues/">
             Wedding venues I know
           </Link>
+          <Link className="on" href="/boudoir/">
+            Bridal boudoir
+          </Link>
           <Link className="on" href="/guides/wedding-day-photo-timeline/">
             Plan your photo timeline
           </Link>

@@ -2,6 +2,7 @@ export const SHOOT_TYPES = [
   'Wedding',
   'Engagement',
   'Family or maternity',
+  'Boudoir',
   'Portrait or branding',
   'Fashion or editorial',
   'Aerial or commercial',
@@ -32,6 +33,12 @@ export const AFTER: Record<string, After> = {
     todo: ['Pick one outfit first, then build the rest around it.', 'Think of a place where you already feel at home.', 'Note anything we should plan around, like naps or a due date.'],
     guide: { href: '/guides/what-to-wear-for-family-photos/', label: 'Family photo guide' },
     also: { href: '/guides/maternity-photo-guide/', label: 'Maternity photo guide' },
+  },
+  Boudoir: {
+    key: 'other',
+    todo: ['Save a few photos that feel like you.', 'Write down anything that is off limits.', 'Pick two or three things you love wearing.'],
+    // Nothing here names the shoot, because the email may be seen by the person the photos are for.
+    guide: { href: '/guides/portrait-and-branding-shoot-prep/', label: 'Get ready for your shoot' },
   },
   'Portrait or branding': {
     key: 'portrait',
