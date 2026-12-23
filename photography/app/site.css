@@ -1743,7 +1743,7 @@ main:has(.contact) + .foot .foot-ask a:first-child {
 .foot-links {
   display: grid;
   gap: 10px;
-  max-width: 36rem;
+  max-width: 32rem;
 }
 .foot-links nav {
   display: flex;
