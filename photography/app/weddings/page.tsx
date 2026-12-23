@@ -16,7 +16,7 @@ import type { Pic } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Los Angeles Wedding Photographer',
   description:
-    'Weddings and engagements in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu, on film and digital. Now booking 2027.',
+    'Weddings in Los Angeles, El Segundo, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes and Malibu, on film and digital. Now booking 2027.',
   alternates: { canonical: '/weddings/' },
   openGraph: share(coverOf(stories.find((s) => s.slug === 'the-odonnell-house-wedding-palm-springs')!)!, 'A bride and groom kissing in a desert garden, her long veil lifted by the wind beside pink bougainvillea'),
 };
@@ -197,7 +197,7 @@ export default function Weddings() {
             </Link>
             <Link href={ALL}>All the wedding photos</Link>
             <Link href="/engagements/">Engagement photos</Link>
-            <Link href="/guides/wedding-photography-cost-los-angeles/">What it costs</Link>
+            <Link href="/guides/wedding-photography-cost-los-angeles/">What wedding photography costs</Link>
             <Link href="/boudoir/">Bridal boudoir</Link>
             <Link href="/guides/wedding-day-photo-timeline/">Plan your photo timeline</Link>
           </p>

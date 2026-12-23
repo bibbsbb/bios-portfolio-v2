@@ -73,7 +73,7 @@ const pages: Record<string, string> = {
   '/portraits': EDITORIAL,
   '/lifestyle': EDITORIAL,
   '/commissioned': '/commercial-events/',
-  '/commissioned/boris-kodjoe': EDITORIAL,
+  '/commissioned/boris-kodjoe': `${EDITORIAL}#shoot-3`,
   '/aerial': '/aerials/',
   '/landscape-1': '/aerials/',
   '/landscape-1-1': '/aerials/',

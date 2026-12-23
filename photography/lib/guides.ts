@@ -741,7 +741,7 @@ export const newGuides: Guide[] = [
       {
         p: [
           [
-            'Those are national numbers from The Knot, updated in May 2026. I have not found a Los Angeles figure that shows how it was counted, so I won’t give you one. Three quotes from photographers whose work you like will tell you more.',
+            'Those are national numbers from The Knot, updated in May 2026. I have not found a Los Angeles figure that shows how it was counted, so I have left it out. Three quotes from photographers whose work you like will tell you more.',
             [['The Knot', 'https://www.theknot.com/content/average-cost-wedding-photographer']],
           ],
         ],

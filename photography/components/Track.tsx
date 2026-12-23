@@ -4,7 +4,14 @@ import { Analytics } from '@vercel/analytics/next';
 import { useEffect } from 'react';
 import { track } from '@/lib/track';
 
-/** Page views without the part after ? or #, and clicks on links that matter. */
+/** Keeps the tags on links from the Google profile (utm_…) and drops everything else after ? or #. */
+const clean = (href: string) => {
+  const url = new URL(href);
+  const tags = new URLSearchParams([...url.searchParams].filter(([k]) => /^utm_(source|medium|campaign|content)$/.test(k)));
+  return url.origin + url.pathname + (tags.size ? `?${tags}` : '');
+};
+
+/** Page views, and clicks on links that matter. */
 export default function Track() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -18,5 +25,5 @@ export default function Track() {
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, []);
-  return <Analytics beforeSend={(e) => ({ ...e, url: e.url.split(/[?#]/)[0] })} />;
+  return <Analytics beforeSend={(e) => ({ ...e, url: clean(e.url) })} />;
 }

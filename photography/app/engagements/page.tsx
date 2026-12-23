@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   openGraph: share(set('set-12')[2], 'A man spinning his partner in a yellow dress on a hillside of wildflowers'),
 };
 
+/** Spots whose cover shows a couple before the wedding day. The others are linked in the questions. */
+const ELSEWHERE = ['el-segundo-beach', 'downtown-los-angeles', 'pasadena-city-hall'];
+const forCouples = spots.filter((s) => !ELSEWHERE.includes(s.slug));
+
 const questions: Question[] = [
   {
     q: 'When should we do it?',
@@ -44,6 +48,17 @@ const questions: Question[] = [
   {
     q: 'We are not good in front of a camera. Is that a problem?',
     a: 'No. I give you direction, so you don’t have to know what to do. Forget the camera and look at each other.',
+  },
+  {
+    q: 'Where else can we go?',
+    a: [
+      'I also have notes on El Segundo, downtown Los Angeles and Pasadena City Hall. If you have a place of your own, tell me.',
+      [
+        ['El Segundo', spotHref('el-segundo-beach')],
+        ['downtown Los Angeles', spotHref('downtown-los-angeles')],
+        ['Pasadena City Hall', spotHref('pasadena-city-hall')],
+      ],
+    ],
   },
   {
     q: 'Do we need a permit?',
@@ -96,13 +111,13 @@ export default function Engagements() {
         <p>These are places I have photographed. Each one has notes on the light and the permits.</p>
       </section>
       <div className="guides-list">
-        <Venues venues={spots.map(({ slug, name, line, cover }) => ({ slug, name, place: line, cover, href: spotHref(slug) }))} />
+        <Venues venues={forCouples.map(({ slug, name, line, cover }) => ({ slug, name, place: line, cover, href: spotHref(slug) }))} />
       </div>
       <div className="facts">
         <section>
           <h2>Your light</h2>
           <div>
-            <p>Pick your date to see when to start.</p>
+            <p>Start when the light turns soft, about an hour and a half before sunset.</p>
             <LightFinder />
           </div>
         </section>

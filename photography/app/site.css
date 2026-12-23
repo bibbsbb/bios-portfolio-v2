@@ -1319,6 +1319,9 @@ html[data-intro='on'] .stage {
   justify-self: start;
   max-width: 38rem;
 }
+.facts section > div:has(.light) {
+  width: 100%;
+}
 .facts li + li {
   margin-top: 0.7em;
 }
@@ -1619,6 +1622,15 @@ html[data-intro='on'] .stage {
   flex-wrap: wrap;
   gap: 0.2em 1.6em;
   margin-top: 1.1em;
+}
+.clip-go a {
+  position: relative;
+}
+/* Easier to tap, same look. */
+.clip-go a::after {
+  position: absolute;
+  inset: -9px -6px;
+  content: '';
 }
 .clips-more {
   padding: var(--air) var(--edge);
@@ -2697,6 +2709,7 @@ input[type='date']::-webkit-date-and-time-value {
 .light dl {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  column-gap: 16px;
   margin-top: 10px;
 }
 .light dt {

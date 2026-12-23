@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Article from '@/components/Article';
 import Data from '@/components/Data';
@@ -155,6 +156,13 @@ export default async function StoryPage({ params }: Props) {
             <Linked>{facts.source}</Linked>
           </>
         )}
+        {story.kind === 'wedding' && (
+          <p>
+            <Link className="button" href="/contact/#wedding">
+              Ask about your date
+            </Link>
+          </p>
+        )}
       </div>
       <MoreStories of={next} />
       <Data
@@ -169,7 +177,7 @@ export default async function StoryPage({ params }: Props) {
           ...(story.updated && { dateModified: story.updated }),
           ...(press.length && { citation: press.map(published) }),
           // Meadowood's story covers two resorts. The point is Meadowood's.
-          about: story.name && { '@type': 'Place', name: slug === 'meadowood-napa-valley-wedding' ? 'Meadowood Napa Valley' : story.name, ...located(slug) },
+          about: story.name ? { '@type': 'Place', name: slug === 'meadowood-napa-valley-wedding' ? 'Meadowood Napa Valley' : story.name, ...located(slug) } : undefined,
           author: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', url: `${SITE}/about/` },
         }}
       />

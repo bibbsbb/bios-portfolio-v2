@@ -25,6 +25,8 @@ export type Clip = {
   alt?: string;
   /** The page on this site that goes with it. */
   here?: { href: string; label: string };
+  /** Set when `here` is the same place but not the published wedding, so its page does not claim the article. */
+  elsewhere?: true;
   /** The day the credit was last seen. */
   checked: string;
 };
@@ -49,7 +51,7 @@ export const clips: Clip[] = [
     kind: 'photos',
     line: 'Jon M. Chu and Kristin Hodge’s wedding in Napa Valley. The photos are credited to Meg Sexton Photography and me.',
     photo: coverOf(story(MEADOWOOD)),
-    alt: 'A bride from behind on a dark lawn, her long veil and train spread over the grass, in black and white',
+    alt: 'A bride and groom seen from behind on a dark lawn, her veil and train spread over the grass, in black and white',
     here: { href: `/blog/${MEADOWOOD}/`, label: 'See the wedding' },
     checked,
   },
@@ -61,7 +63,7 @@ export const clips: Clip[] = [
     href: 'https://edgemagonline.com/wp-content/uploads/2019/11/Parker-and-Kodjoe-09_19-1.pdf',
     credit: 'Brandon Bibbins',
     kind: 'photos',
-    line: 'Three of the photos in this interview are mine. The portrait here is not one of them.',
+    line: 'Three of my photos run with this interview. Shown here is another portrait of Boris Kodjoe.',
     photo: galleries.portraits.find((s) => s.id === 'shoot-3')!.photos[0],
     alt: 'Boris Kodjoe kneeling in a sunlit living room in a dark shirt, smiling',
     here: { href: '/portrait-branding/#shoot-3', label: 'See my portraits of Boris Kodjoe' },
@@ -89,10 +91,11 @@ export const clips: Clip[] = [
     href: 'https://www.100layercake.com/2022/10/06/stunning-wedding-venues-in-southern-california-with-the-best-views/',
     credit: 'photo by Brandon Bibbins',
     kind: 'photos',
-    line: 'The photo for the O’Donnell House in Palm Springs.',
+    line: 'My photo of a ceremony at the O’Donnell House in Palm Springs. Shown here is another wedding I photographed there.',
     photo: photosOf(story(ODONNELL))[48],
     alt: 'A bride and groom kissing in a desert garden beside a wall of pink bougainvillea',
-    here: { href: `/blog/${ODONNELL}/`, label: 'See the wedding' },
+    here: { href: `/blog/${ODONNELL}/`, label: 'See another wedding there' },
+    elsewhere: true,
     checked,
   },
   {
@@ -229,4 +232,4 @@ export const featured: { name: string; id?: string }[] = [
 ];
 
 /** Where a page on this site has been published. */
-export const clipsFor = (href: string) => clips.filter((c) => c.here?.href === href);
+export const clipsFor = (href: string) => clips.filter((c) => c.here?.href === href && !c.elsewhere);

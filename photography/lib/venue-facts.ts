@@ -23,7 +23,7 @@ export const venueFacts: Record<string, Facts> = {
       ['The building', 'Put up in the 1940s as a livery, then used for cold storage'],
       ['Address', '800 E 4th Place, Los Angeles'],
     ],
-    source: ['From Marvimon, which runs it, December 2026.', [['Marvimon', 'https://marvimon.com/venues/millwick/weddings']]],
+    source: ['From Marvimon, which runs it, and its wedding page, December 2026.', [['Marvimon', 'https://marvimon.com/venues/millwick/'], ['wedding page', 'https://marvimon.com/venues/millwick/weddings']]],
   },
   'smogshoppe-wedding': {
     rows: [
@@ -38,18 +38,17 @@ export const venueFacts: Record<string, Facts> = {
     rows: [
       ['Ceremony', 'By a large oak'],
       ['Dinner', 'Outdoors, under bistro lights'],
-      ['Guests', 'Around 200. Its site gives two numbers, so ask'],
+      ['Guests', 'Up to 200'],
       ['The house', 'Spanish style, built in 1933'],
       ['Visits', 'By appointment. It is a private working ranch'],
     ],
-    source: ['From Quail Ranch, December 2026.', [['Quail Ranch', 'https://quailranchevents.com/tour/']]],
+    source: ['From Quail Ranch and its tour page, December 2026.', [['Quail Ranch', 'https://quailranchevents.com/'], ['tour page', 'https://quailranchevents.com/tour/']]],
   },
   'virginia-country-club-wedding': {
     rows: [
       ['Booking', 'A club member has to sponsor your event'],
-      ['Guests', '250 or more'],
+      ['Guests', 'Up to 250 or more, says the club'],
       ['Rooms', 'The main dining room looks over the 10th hole. The bistro patio looks over the 18th green'],
-      ['The course', 'Opened here in August 1921'],
       ['Address', '4602 N Virginia Road, Long Beach'],
     ],
     source: ['From the club, December 2026.', [['the club', 'https://www.vcc1909.org/web/pages/special-events']]],
@@ -60,13 +59,12 @@ export const venueFacts: Record<string, Facts> = {
       ['Dinner', 'Outdoors, looking over downtown Palm Springs'],
       ['Getting there', 'A short walk uphill or a golf cart from The Willows hotel, which runs it'],
       ['Vendors', 'It has its own list, and no outside coordinators. Ask about photographers before you book one'],
-      ['The house', 'Built in 1925'],
     ],
-    source: ['From The Willows, December 2026.', [['The Willows', 'https://thewillowspalmsprings.com/events-and-weddings/']]],
+    source: ['From The Willows and its wedding brochure, December 2026.', [['The Willows', 'https://thewillowspalmsprings.com/events-and-weddings/'], ['wedding brochure', 'https://willowspalmsprings.com/wp-content/uploads/2025/10/ODonnell_House_Weddings_Brochure.pdf']]],
   },
   'meadowood-napa-valley-wedding': {
     rows: [
-      ['Meadowood', 'Open, and still rebuilding after the 2020 Glass Fire. Its event spaces list 6 to 80 people, so ask what it can do for a wedding'],
+      ['Meadowood', 'Open. Parts of it burned in the 2020 Glass Fire. Its event spaces list 6 to 80 people, so ask what it can do for a wedding'],
       ['Calistoga Ranch', 'Destroyed in the same fire. It has not reopened'],
     ],
     source: ['From Meadowood and Hotel Online, December 2026.', [['Meadowood', 'https://meadowood.com/groups-meetings/'], ['Hotel Online', 'https://www.hotel-online.com/news/napa-county-receives-application-to-rebuild-calistoga-ranch-resort']]],
