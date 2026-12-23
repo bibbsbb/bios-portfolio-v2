@@ -7,11 +7,11 @@ import { at } from '@/lib/studio';
 
 /** Fashion and brides take turns. */
 const prints: Print[] = [
-  { href: '/portrait-branding/#shoot-68', src: 'places/shoots/editorial-fashion-los-angeles-f6a3cf3aa7.jpg', w: 1500, h: 2249, alt: 'A woman in a turquoise draped top, its hem flying behind her, against a black wall' },
-  { href: '/film/#studio', src: 'film/medium-format-film-wedding-los-angeles-a89d4d6446.jpg', w: 1500, h: 1955, alt: 'A bride in a satin gown seen from behind in an empty concrete room, in black and white' },
+  { href: '/portrait-branding/#shoot-69', src: 'places/shoots/editorial-fashion-los-angeles-5c30136e4d.jpg', w: 1500, h: 1875, alt: 'A woman laughing over the collar of a green velvet suit as the jacket flies around her, on white' },
+  { href: '/blog/the-odonnell-house-wedding-palm-springs/', src: 'elementfield/977842622/the-odonnell-house-wedding-palm-springs-58-926572e5.jpg', w: 2000, h: 1332, tall: 0.6, alt: 'A bride and groom kissing in a desert garden, her long veil lifted by the wind beside bright pink bougainvillea' },
   { href: '/portrait-branding/#shoot-8', src: 'elementfield/90671422/los-angeles-portrait-photographer023-f9533d0f.jpg', w: 1200, h: 1600, alt: 'A woman striding across a rooftop in a striped silk two-piece under a deep blue sky' },
   { href: '/film/#hacienda', src: 'film/medium-format-film-wedding-los-angeles-f5c17bca45.jpg', w: 1500, h: 1955, alt: 'A bride in a tulle gown standing in a dark hotel room, her train across the floor, a wide window behind her' },
-  { href: '/portrait-branding/#shoot-69', src: 'places/shoots/editorial-fashion-los-angeles-d471736298.jpg', w: 1500, h: 1875, alt: 'A woman in a green velvet suit leaning back on a yellow chair, a hand on her head, against a yellow backdrop' },
+  { href: '/portrait-branding/#shoot-68', src: 'places/shoots/editorial-fashion-los-angeles-f6a3cf3aa7.jpg', w: 1500, h: 2249, alt: 'A woman in a turquoise draped top, its hem flying behind her, against a black wall' },
   { href: '/film/#loft', src: 'film/film-bridal-portrait-los-angeles-bb7f10edcf.jpg', w: 1500, h: 1879, alt: 'A bride sitting between two mirrors in a long sheer skirt, in black and white' },
 ].map((p) => ({ ...p, src: photoUrl(p) }));
 

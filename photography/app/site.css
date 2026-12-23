@@ -653,9 +653,13 @@ html[data-intro='on'] .stage {
     height: min(calc(var(--tall) * 78svh), calc(var(--tall) * 150vw));
     transform: translate(-50%, -50%) perspective(150vh) rotateY(calc(var(--turn) * 0.4deg));
   }
-  /* Photos cross the middle of a phone, so the next one waits for the last to leave. */
+  /* A wide photo fits the width of the phone. */
+  .print.wide img {
+    height: calc(76vw / var(--r));
+  }
+  /* Photos cross the middle of a phone, so the next one comes in as the last one leaves. */
   .walk:has(.model) .print + .print {
-    opacity: min(clamp(0, (1.15 - var(--d)) * 5, 1), clamp(0, (var(--d) - 0.36) * 5, 1));
+    opacity: min(clamp(0, (1.32 - var(--d)) * 5, 1), clamp(0, (var(--d) - 0.36) * 5, 1));
   }
   /* The last photo is straight ahead here, so the closing line waits until it has passed. */
   .line {

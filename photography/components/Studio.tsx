@@ -12,7 +12,7 @@ import { at } from '@/lib/studio';
  *
  * x and y are measured from the middle of the screen (1 is the edge), z is depth.
  */
-export type Print = { href?: string; src: string; w: number; h: number; alt: string };
+export type Print = { href?: string; src: string; w: number; h: number; alt: string; /** Height, if not the usual for its place. */ tall?: number };
 
 /** Where the six prints hang. */
 const spots = [
@@ -142,7 +142,7 @@ export default function Studio({ label, prints, line, path = straight, named = f
         {children}
         {prints.map((p, i) => {
           const { x, y, z, tall } = spots[i];
-          const look = { className: 'thing print', style: at(x, y, z, { '--tall': tall, '--r': p.w / p.h, '--turn': x > 0 ? -9 : 9 }) };
+          const look = { className: p.w > p.h ? 'thing print wide' : 'thing print', style: at(x, y, z, { '--tall': p.tall ?? tall, '--r': p.w / p.h, '--turn': x > 0 ? -9 : 9 }) };
           const photo = <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-aspect-ratio: 4 / 5) 120vw, 60vw" quality={82} loading="eager" fetchPriority="low" />;
           return p.href ? (
             <Link key={p.src} href={p.href} {...look}>
