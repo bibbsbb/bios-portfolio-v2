@@ -8,10 +8,9 @@ export default function Footer() {
     <footer className="foot">
       <Letters />
       <div className="foot-in">
-        <div className="foot-ask">
-          <Link href="/contact/">Bookings</Link>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </div>
+        <a className="foot-mail" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
         <div className="foot-links">
           <nav aria-label="Places">
             {places.map((p) => (
