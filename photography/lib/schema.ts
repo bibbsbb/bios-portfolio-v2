@@ -1,5 +1,5 @@
 import { places } from '@/lib/places';
-import { EMAIL, photoUrl, SITE, social, type PhotoSet } from '@/lib/site';
+import { photoUrl, SITE, social, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
 const BUSINESS = `${SITE}/#business`;
@@ -14,6 +14,11 @@ const services = [
   ['Fashion and editorial photography', '/portrait-branding/'],
   ['Film photography', '/film/'],
   ['Aerial photography', '/aerials/'],
+  ['Event photography', '/commercial-events/#event'],
+  ['Product photography', '/commercial-events/#product'],
+  ['Real estate photography', '/commercial-events/#real-estate'],
+  ['School portrait photography', '/commercial-events/#school'],
+  ['Video production', '/commercial-events/#video'],
 ];
 
 export const site = {
@@ -26,7 +31,6 @@ export const site = {
       name: 'Brandon Bibbins Photography',
       description: 'Wedding, family, portrait, fashion and editorial photographer in Los Angeles and the South Bay.',
       url: `${SITE}/`,
-      email: EMAIL,
       image: `${SITE}/og.jpg`,
       areaServed: places.map((p) => ({
         '@type': p.name === 'Palos Verdes' ? 'Place' : 'City',
@@ -69,6 +73,6 @@ export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
   url: SITE + path,
   author: { '@id': PERSON },
   image: sets.flatMap((s) =>
-    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: photoUrl(p), width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins' })),
+    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: new URL(photoUrl(p), SITE).href, width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins' })),
   ),
 });

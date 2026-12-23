@@ -1,4 +1,5 @@
 export const CDN = 'https://8zs6ejuohswzs6ld.public.blob.vercel-storage.com/';
+// Where a client's reply to the automatic note goes. Never shown on the site.
 export const EMAIL = 'photo@brandonbibbins.com';
 /** On the tab in the corner of every page. Change the year here. */
 export const BOOKING = 'Now booking 2027';
@@ -31,7 +32,8 @@ export const SIZES = {
   right: '(max-width: 800px) 100vw, 60vw',
 };
 
-export const photoUrl = (p: Pick<Photo, 'src'>) => CDN + p.src;
+/** Most photos live on the CDN. The ones in public/ start with a slash and are used as they are. */
+export const photoUrl = (p: Pick<Photo, 'src'>) => (p.src.startsWith('/') ? p.src : CDN + p.src);
 
 export const nav = [
   { href: '/portrait-branding/', label: 'Editorial' },

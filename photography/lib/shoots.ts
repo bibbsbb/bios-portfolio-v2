@@ -5,7 +5,12 @@ export const SHOOT_TYPES = [
   'Boudoir',
   'Portrait or branding',
   'Fashion or editorial',
-  'Aerial or commercial',
+  'Aerial',
+  'Event or party',
+  'Product',
+  'Real estate',
+  'School',
+  'Video',
   'Something else',
 ];
 
@@ -50,11 +55,38 @@ export const AFTER: Record<string, After> = {
     todo: ['Count the looks.', 'Put your references in one folder.', 'Write down who is booking models, hair and makeup.'],
     guide: { href: '/guides/how-to-brief-a-fashion-shoot/', label: 'Write the brief' },
   },
-  'Aerial or commercial': {
+  Aerial: {
     key: 'aerial',
     light: 'Low sun shows the shape of water, sand and buildings.',
     todo: ['Drop a pin on the exact place.', 'Decide whether you need stills, video or both.', 'Pick a second date in case of wind or fog.'],
     guide: { href: '/guides/how-to-plan-an-aerial-shoot/', label: 'Plan the flight' },
+  },
+  'Event or party': {
+    key: 'other',
+    todo: ['Write down the hours you want covered.', 'List the people and moments you cannot miss.', 'Ask the venue about parking and when I can get in.'],
+    guide: { href: '/commercial-events/#event', label: 'About event photos' },
+  },
+  Product: {
+    key: 'other',
+    todo: ['Count the products and the angles you need of each.', 'List every place the photos will run, with sizes if you have them.', 'Save a few product photos you like.'],
+    guide: { href: '/commercial-events/#product', label: 'About product photos' },
+  },
+  'Real estate': {
+    key: 'other',
+    light: 'Tell me which way the front faces, so we can pick the hour.',
+    todo: ['Clear the counters and put the cars away.', 'Open the blinds and check that every light works.', 'List the rooms and views that sell the place.'],
+    guide: { href: '/commercial-events/#real-estate', label: 'About real estate photos' },
+    also: { href: '/guides/how-to-plan-an-aerial-shoot/', label: 'Plan the flight' },
+  },
+  School: {
+    key: 'other',
+    todo: ['Count the students, by class if you can.', 'For portraits, pick a room or a shady spot.', 'Check your school’s photo permission forms.'],
+    guide: { href: '/commercial-events/#school', label: 'About school photos' },
+  },
+  Video: {
+    key: 'other',
+    todo: ['Write down in one sentence what the video is for.', 'Decide roughly how long it should run.', 'Save one or two videos you like.'],
+    guide: { href: '/commercial-events/#video', label: 'About video' },
   },
   'Something else': {
     key: 'other',

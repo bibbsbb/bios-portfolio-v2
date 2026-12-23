@@ -19,7 +19,7 @@ export default function Aerials() {
       <PageHead title="Aerials">
         <p>
           Drone photography and video of the coast and the city, from the Manhattan Beach Pier to Dodger Stadium.
-          Available as wall art and for commercial work.
+          Available as wall art and for <Link href="/commercial-events/">commercial work</Link>.
         </p>
         <p>
           Need something shot? Read <Link href="/guides/how-to-plan-an-aerial-shoot/">how to plan an aerial shoot</Link>.

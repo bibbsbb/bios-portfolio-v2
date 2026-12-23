@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { coverOf, film, galleries, maternity, stories } from '@/lib/content';
+import { work } from '@/lib/commercial';
 import { newGuides } from '@/lib/guides';
 import { places } from '@/lib/places';
 import { posts } from '@/lib/posts';
@@ -22,13 +23,14 @@ const sheets: [string, PhotoSet[]][] = [
 const entry = (path: string, photos: Photo[] = [], published?: string) => ({
   url: `${SITE}/${path}`,
   ...(published && { lastModified: published }),
-  ...(photos.length && { images: photos.map(photoUrl) }),
+  ...(photos.length && { images: photos.map((p) => new URL(photoUrl(p), SITE).href) }),
 });
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((p) => entry(p)),
     ...sheets.map(([path, sets]) => entry(path, sets.flatMap((s) => s.photos))),
+    entry('commercial-events/', Object.values(work)),
     ...places.map((p) => entry(`${p.slug}/`, [p.cover])),
     ...spots.map((s) => entry(spotHref(s.slug).slice(1), [s.cover], s.published)),
     ...venues.map((v) => entry(venueHref(v.slug).slice(1), [v.cover], v.published)),

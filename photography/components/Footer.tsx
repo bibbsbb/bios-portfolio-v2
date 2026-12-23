@@ -20,9 +20,10 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-          <nav aria-label="Maternity, boudoir, clients, guides and social">
+          <nav aria-label="More pages and social">
             <Link href="/maternity/">Maternity</Link>
             <Link href="/boudoir/">Boudoir</Link>
+            <Link href="/commercial-events/">Commercial, events</Link>
             <Link href="/clients/">Client galleries</Link>
             <Link href="/guides/">Guides</Link>
             <Link href="/wedding-venues/">Wedding venues</Link>

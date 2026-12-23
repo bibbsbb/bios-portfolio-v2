@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import DateInput from '@/components/DateInput';
 import Finish from '@/components/Finish';
 import { longDate } from '@/lib/dates';
-import { BOOKING, EMAIL } from '@/lib/site';
+import { BOOKING } from '@/lib/site';
 import { SHOOT_TYPES } from '@/lib/shoots';
 
 /**
@@ -199,11 +199,7 @@ export default function Chat() {
             )}
             <p className="chat-note" role="status">
               {state === 'invalid' && 'Check your name and email, then send again.'}
-              {state === 'failed' && (
-                <>
-                  It did not go through. Try again, or email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-                </>
-              )}
+              {state === 'failed' && 'It did not go through. Wait a minute and send it again.'}
             </p>
             <div className="chat-send">
               <button className="button" type="submit" disabled={state === 'sending'}>

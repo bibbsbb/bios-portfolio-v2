@@ -15,7 +15,7 @@ const FROM = process.env.CONTACT_FROM || SHARED;
 
 export type SendResult = 'sent' | 'not_configured' | 'failed';
 
-async function send(mail: { to: string; subject: string; text: string; html: string; replyTo: string; onceKey?: string }): Promise<SendResult> {
+async function send(mail: { to: string | string[]; subject: string; text: string; html: string; replyTo: string; onceKey?: string }): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return 'not_configured';
 
@@ -27,7 +27,7 @@ async function send(mail: { to: string; subject: string; text: string; html: str
         'Content-Type': 'application/json',
         ...(mail.onceKey && { 'Idempotency-Key': mail.onceKey }),
       },
-      body: JSON.stringify({ from: FROM, to: [mail.to], reply_to: mail.replyTo, subject: mail.subject, text: mail.text, html: mail.html }),
+      body: JSON.stringify({ from: FROM, to: [mail.to].flat(), reply_to: mail.replyTo, subject: mail.subject, text: mail.text, html: mail.html }),
     });
     // 409 means this key was already used in the last 24 hours, so the email went out before.
     if (res.ok || (mail.onceKey && res.status === 409)) return 'sent';
@@ -39,8 +39,8 @@ async function send(mail: { to: string; subject: string; text: string; html: str
 }
 
 export async function sendToBrandon(mail: { subject: string; text: string; html: string; replyTo: string }): Promise<SendResult> {
-  const to = process.env.CONTACT_TO;
-  return to ? send({ ...mail, to }) : 'not_configured';
+  const to = (process.env.CONTACT_TO ?? '').split(',').map((a) => a.trim()).filter(Boolean);
+  return to.length ? send({ ...mail, to }) : 'not_configured';
 }
 
 // Different spellings that reach the same inbox: capitals, +tags, and dots in Gmail addresses.

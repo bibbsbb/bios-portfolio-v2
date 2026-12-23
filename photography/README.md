@@ -33,7 +33,7 @@ npm run build
 - The opening: `components/Intro.tsx`, timed in `app/site.css` and started in `lib/intro.ts`. Its wall of photos is made by `node scripts/intro-wall.mjs`; run that again when the galleries change.
 - How the emails look: `lib/email-design.ts`, with pictures in `public/email`. `scripts/reply-email.mjs` writes the letterhead the inquiry assistant uses for reply drafts.
 - Business facts for search engines are in `lib/schema.ts`. Keep them the same as the words on the pages.
-- Links to `/contact/#wedding`, `#engagement`, `#family`, `#portrait`, `#fashion` or `#aerial` open the form with that shoot picked.
+- Links to `/contact/#wedding`, `#engagement`, `#family`, `#portrait`, `#fashion`, `#aerial`, `#event`, `#product`, `#real`, `#school` or `#video` open the form with that shoot picked.
 - The BB icon and name in the bar: `components/Mark.tsx`. Fonts: `app/layout.tsx` (Bodoni Moda and
   Hanken Grotesk). Everything else you see: `app/site.css`.
 - The picture shown when a link is shared: `public/og.jpg` (1200 x 630).
@@ -42,8 +42,8 @@ npm run build
 
 | Name | What it is |
 | --- | --- |
-| `RESEND_API_KEY` | Sends the contact form. Without it the form tells people to email instead. |
-| `CONTACT_TO` | Where form messages go. |
+| `RESEND_API_KEY` | Sends the contact form. Without it no message goes out. |
+| `CONTACT_TO` | Where form messages go. Several addresses can be listed, with commas between them. |
 | `CONTACT_FROM` | Optional sender, once the domain is verified in Resend. |
 
 ## Photos

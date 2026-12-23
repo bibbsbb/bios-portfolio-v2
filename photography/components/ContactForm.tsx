@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import DateInput from '@/components/DateInput';
 import Finish, { type Sent } from '@/components/Finish';
-import { EMAIL } from '@/lib/site';
 import { SHOOT_TYPES } from '@/lib/shoots';
 
 type State = 'idle' | 'sending' | 'sent' | 'invalid' | 'failed';
@@ -134,12 +133,7 @@ export default function ContactForm({ photos, children }: { photos: Record<strin
               </button>
               <p role="status">
                 {state === 'invalid' && 'Check your name and email, and write at least a sentence about the shoot.'}
-                {state === 'failed' && (
-                  <>
-                    The message did not go through. Your text is still here, so try again, or email it to{' '}
-                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-                  </>
-                )}
+                {state === 'failed' && 'The message did not go through. Your text is still here, so wait a minute and send it again.'}
               </p>
             </div>
           </form>

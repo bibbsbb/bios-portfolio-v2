@@ -1326,6 +1326,13 @@ html[data-intro='on'] .stage {
   padding-left: 1.3em;
   list-style: decimal;
 }
+/* Commercial and events: a few words between the spreads, which already have room around them. */
+.kind {
+  padding-block: 0;
+}
+.kind section {
+  scroll-margin-top: 120px;
+}
 .mood-note {
   padding: 0 var(--edge) 32px;
   color: var(--quiet);
@@ -2351,8 +2358,8 @@ input[type='date']::-webkit-date-and-time-value {
   cursor: pointer;
   transition: padding 0.35s var(--slow), background-color 0.25s, color 0.25s;
 }
-/* Seven kinds in two columns: the last one takes the whole line. */
-.form-types label:last-child {
+/* An odd number of kinds in two columns: the last one takes the whole line. */
+.form-types label:last-child:nth-of-type(odd) {
   grid-column: 1 / -1;
 }
 .form .form-types label:hover {
@@ -3142,9 +3149,18 @@ input[type='date']::-webkit-date-and-time-value {
     overflow-wrap: anywhere;
   }
   .more ul,
-  .form,
-  .form-types {
+  .form {
     grid-template-columns: 1fr;
+  }
+  /* Two short columns, so the date is not a long way down. */
+  .form-types {
+    gap: 0 18px;
+  }
+  .form .form-types label {
+    font-size: 1rem;
+  }
+  .form .form-types label:has(:checked) {
+    padding-left: 10px;
   }
 }
 /* Questions: a list on place pages, columns on a slide. */
