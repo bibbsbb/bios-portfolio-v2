@@ -181,7 +181,7 @@ export default function Weddings() {
           pics={[
             shot('set-32', 0, 'A bride and groom crossing a small footbridge hand in hand, sunlight coming through very tall trees'),
             shot('set-32', 1, 'A bride and groom forehead to forehead among dark trees, in black and white'),
-            shot('set-32', 2, 'A groom twirling his bride in a patch of sun under a great dark arch'),
+            shot('set-32', 2, 'A groom twirling his bride in a patch of sun under a great dark arch', '50% 100%'),
           ]}
         />
         <Spread
