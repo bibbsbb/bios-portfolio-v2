@@ -82,6 +82,7 @@ const pages: Record<string, string> = {
   '/couples-': '/engagements/',
   '/love': '/weddings/',
   '/family': '/maternity-family/',
+  '/maternity-family/photos': '/maternity-family/',
   '/contact-me': '/contact/',
   '/contactform': '/contact/',
   '/info-contact': '/contact/',

@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Data from '@/components/Data';
 import Linked from '@/components/Linked';
-import Moving from '@/components/Moving';
 import Questions from '@/components/Questions';
 import Round from '@/components/Round';
-import Spread from '@/components/Spread';
+import Sheets from '@/components/Sheets';
 import { galleries } from '@/lib/content';
 import type { Question } from '@/lib/places';
-import { crumbs, service } from '@/lib/schema';
+import { crumbs, gallery, service } from '@/lib/schema';
 import { share } from '@/lib/share';
 import type { Pic } from '@/lib/site';
 
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
   openGraph: share(galleries.families[0].photos[0], 'An expecting couple sitting close in warm window light, both laughing'),
 };
 
-const ALL = '/maternity-family/photos/';
 const BOOK = '/contact/#family';
 const where = [
   ['Manhattan Beach', '/manhattan-beach-photographer/', 'The sand a little way from the pier, where there is room to run.'],
@@ -39,7 +37,7 @@ const questions: Question[] = [
 ];
 const shot = (id: string, n: number, alt: string, at?: string): Pic => ({
   photo: galleries.families.find((s) => s.id === id)!.photos[n],
-  href: `${ALL}#${id}`,
+  href: `#${id}`,
   alt,
   at,
 });
@@ -55,6 +53,11 @@ const circle = [
   shot('set-5', 1, 'Parents running across the lawn with their daughter between them'),
   shot('set-6', 1, 'A toddler in a green romper and leopard boots on stone steps'),
 ];
+
+/** Every family shoot, in the order they come down the page. A shoot missing from this list still shows, at the end. */
+const order = ['woods-1', 'expecting-1', 'beach-1', 'set-1', 'set-6', 'set-8', 'set-5', 'set-2', 'woods-3', 'set-4', 'set-0', 'set-7', 'set-3'];
+const place = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+const sets = [...galleries.families].sort((a, b) => place(a.id) - place(b.id));
 
 export default function Families() {
   return (
@@ -80,33 +83,7 @@ export default function Families() {
         </Link>
       </section>
 
-      <Moving>
-        <Spread
-          shape="row"
-          label="Under the trees"
-          pics={[
-            shot('woods-1', 0, 'A boy running ahead of his parents under tall trees, all of them laughing'),
-            shot('woods-1', 1, 'Parents kissing their son on both cheeks among the trees'),
-          ]}
-        />
-        <Spread
-          shape="row"
-          label="Expecting"
-          pics={[
-            shot('expecting-1', 0, 'An expecting mother leaning back against her partner on a low wicker sofa, his arms around her belly'),
-            shot('expecting-1', 1, 'An expecting mother on her partner’s lap, foreheads together, big green leaves behind them'),
-          ]}
-        />
-        <Spread
-          shape="row"
-          label="Held close"
-          pics={[
-            shot('woods-3', 0, 'Parents holding their son between them in soft light under the trees'),
-            shot('woods-3', 1, 'A boy in a cardigan running toward the camera while his parents kiss behind him'),
-          ]}
-        />
-        <Spread shape="wide" label="At home" pics={[shot('set-5', 0, 'Parents swinging their daughter between them on the lawn, a baby on the mother’s arm', '50% 50%')]} />
-      </Moving>
+      <Sheets sets={sets} subject="Family" moving lead={false} />
 
       <div className="facts">
         <section>
@@ -135,12 +112,12 @@ export default function Families() {
             <Link className="button" href={BOOK}>
               Book a session
             </Link>
-            <Link href={ALL}>All the family photos</Link>
             <Link href="/maternity/">Maternity</Link>
           </p>
         </section>
       </div>
       <Data of={service('Family photography', '/maternity-family/')} />
+      <Data of={gallery('Family photos', '/maternity-family/', sets)} />
       <Data of={crumbs(['Families', '/maternity-family/'])} />
     </div>
   );

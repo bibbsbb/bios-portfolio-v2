@@ -21,8 +21,8 @@ npm run build
   time by `lib/cutouts.ts`, which also makes the shape that turns the letters white.
 - The full-screen slides: `app/weddings/page.tsx` and `app/maternity-family/page.tsx`, one `<section>`
   per slide. `lead` marks the photo shown on phones, `data-ink="light"` turns the menu white. The
-  movement is in `components/Deck.tsx`. Every photo is still on `/weddings/photos/` and
-  `/maternity-family/photos/`.
+  movement is in `components/Deck.tsx`. Every wedding photo is still on `/weddings/photos/`.
+  Families is one page: the opening, then every family shoot. The order is `order` in its `page.tsx`.
 - The booking tab in the corner says `BOOKING` in `lib/site.ts`. Change the year there. The panel is `components/Chat.tsx` and sends through the same form as Bookings.
 - Place pages (Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes) are in `lib/places.ts`. Each must say things that are only true of that place. Do not copy one and swap the town. Venue, permit and opening-hours facts were checked in December 2026, so check them again each year.
 - Photoshoot locations: `lib/spots.ts`, with their photos in `content/spots.json`. Only places Brandon has photographed, with photos taken there. Check permits, fees and closures each year; Leo Carrillo was closed in December 2026.

@@ -24,8 +24,8 @@ function layouts(sets: PhotoSet[]) {
 /** A small copy of the photo, blurred by site.css to carry its background out to the sides of the screen. */
 const backdrop = (p: PhotoSet['photos'][number]) => `url("${getImageProps({ src: photoUrl(p), alt: '', width: 320, height: Math.round((320 * p.h) / p.w) }).props.src}")`;
 
-/** A gallery page, laid out like magazine spreads: one spread per shoot. `moving` opens each spread as you reach it. */
-export default function Sheets({ sets, subject, moving = false }: { sets: PhotoSet[]; subject: string; moving?: boolean }) {
+/** A gallery, laid out like magazine spreads: one spread per shoot. `moving` opens each spread as you reach it. `lead` is off when something else opens the page. */
+export default function Sheets({ sets, subject, moving = false, lead = true }: { sets: PhotoSet[]; subject: string; moving?: boolean; lead?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const shots = useMemo<Shot[]>(
     () =>
@@ -53,7 +53,7 @@ export default function Sheets({ sets, subject, moving = false }: { sets: PhotoS
               const n = firstOf[s] + i;
               return (
                 <button key={p.src} type="button" onClick={() => setOpen(n)} style={{ '--r': p.w / p.h, ...(shapes[s] === 'full' && { '--pic': backdrop(p) }) } as React.CSSProperties}>
-                  <Image src={photoUrl(p)} alt={shots[n].alt} width={p.w} height={p.h} sizes={SIZES[shapes[s]]} loading={s === 0 ? 'eager' : 'lazy'} fetchPriority={n === 0 ? 'high' : undefined} />
+                  <Image src={photoUrl(p)} alt={shots[n].alt} width={p.w} height={p.h} sizes={SIZES[shapes[s]]} loading={lead && s === 0 ? 'eager' : 'lazy'} fetchPriority={lead && n === 0 ? 'high' : undefined} />
                 </button>
               );
             })}

@@ -11,19 +11,20 @@ import { headshots } from '@/lib/headshots';
 import { spotHref, spots } from '@/lib/spots';
 import { venueHref, venues } from '@/lib/venues';
 
-const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'maternity-family/', 'about/', 'contact/', 'clients/', 'press/', 'engagements/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'about/', 'contact/', 'clients/', 'press/', 'engagements/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
 
 /** The day a page's words or photos last really changed. Update it with the page, and leave out the ones nobody knows. */
 const CHANGED: Record<string, string> = Object.fromEntries(
   ['', 'weddings/', 'about/', 'press/', 'engagements/', 'commercial-events/', 'corporate-headshots/', 'portrait-branding/', 'aerials/', 'boudoir/', 'guides/', 'blog/'].map((p) => [p, '2026-12-23']),
 );
+CHANGED['maternity-family/'] = '2026-12-24';
 
 /** Gallery pages list their photos too, so image search can find them. */
 const sheets: [string, PhotoSet[]][] = [
   ['portrait-branding/', galleries.portraits],
   ['weddings/photos/', galleries.weddings],
   ['maternity/photos/', maternity],
-  ['maternity-family/photos/', galleries.families],
+  ['maternity-family/', galleries.families],
   ['aerials/', galleries.aerials],
   ['film/', film],
 ];
