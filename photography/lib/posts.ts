@@ -78,7 +78,7 @@ export const posts: Guide[] = [
       {
         h: 'Terranea, Rancho Palos Verdes',
         p: [['A resort on the point, with ceremony lawns above the ocean and rooms for everyone who flies in. You can get ready, get married and sleep in the same place, so nobody has to drive. One couple I photographed got ready here and took photos by the beach before their ceremony.', [['ceremony lawns', TERRANEA]]]],
-        photo: photosOf(story('wayfarers-chapel-wedding'))[30],
+        photo: photosOf(story('wayfarers-chapel-wedding'))[31],
         alt: 'A bride and groom kissing on a sandy path by the beach',
       },
       { h: 'Ask every one of them', list: ['What time does the music have to stop?', 'Where does the ceremony move if it rains or the wind is strong?', 'Which way does the ceremony face at our hour?', 'Can we use the grounds for portraits before guests arrive?', 'Is there anything about land movement or road closures we should know?'] },

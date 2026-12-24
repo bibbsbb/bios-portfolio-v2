@@ -92,7 +92,7 @@ export const clips: Clip[] = [
     credit: 'photo by Brandon Bibbins',
     kind: 'photos',
     line: 'My photo of a ceremony at the O’Donnell House in Palm Springs. Shown here is another wedding I photographed there.',
-    photo: photosOf(story(ODONNELL))[47],
+    photo: photosOf(story(ODONNELL))[48],
     alt: 'A bride and groom kissing in a desert garden beside a wall of pink bougainvillea',
     here: { href: `/blog/${ODONNELL}/`, label: 'See another wedding there' },
     elsewhere: true,

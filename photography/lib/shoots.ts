@@ -4,6 +4,7 @@ export const SHOOT_TYPES = [
   'Family or maternity',
   'Boudoir',
   'Portrait or branding',
+  'Corporate headshots',
   'Fashion or editorial',
   'Aerial',
   'Event or party',
@@ -49,6 +50,11 @@ export const AFTER: Record<string, After> = {
     key: 'portrait',
     todo: ['List every place the photos will be used.', 'Pull three outfits and try them on sitting down.', 'Save a few portraits you like, and one you don’t.'],
     guide: { href: '/guides/portrait-and-branding-shoot-prep/', label: 'Get ready for your shoot' },
+  },
+  'Corporate headshots': {
+    key: 'portrait',
+    todo: ['Count the people, and pick two dates that work for everyone.', 'Find a room with some space, or ask me about a studio.', 'List every place the photos will be used.'],
+    guide: { href: '/corporate-headshots/#ready', label: 'Get your team ready' },
   },
   'Fashion or editorial': {
     key: 'fashion',

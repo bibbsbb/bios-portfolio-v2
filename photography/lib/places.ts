@@ -335,6 +335,7 @@ export const places: Place[] = [
       {
         h: 'Portraits and brands',
         p: [
+          ['For companies, I photograph corporate headshots, teams and people at work, at your office or in a studio.', [['corporate headshots', '/corporate-headshots/']]],
           [
             'The city’s own pitch to film crews is small-town charm, beaches and industrial settings. For a brand that means brick walls and open water in one day. The prep guide helps you plan it.',
             [
@@ -542,7 +543,7 @@ export const places: Place[] = [
     line: 'Weddings, engagements and families above the ocean',
     description:
       'Palos Verdes photographer for weddings, engagements and families, with photos from a Wayfarers Chapel wedding and what to know now the chapel is closed.',
-    cover: wayfarers[60],
+    cover: wayfarers[61],
     alt: 'A bride and groom standing close under the trees at Wayfarers Chapel in late sun',
     parts: [
       {
@@ -567,7 +568,7 @@ export const places: Place[] = [
             ],
           ],
         ],
-        photo: wayfarers[59],
+        photo: wayfarers[60],
         alt: 'A groom kissing a bride in the aisle of the glass Wayfarers Chapel',
       },
       {
@@ -575,7 +576,7 @@ export const places: Place[] = [
         p: [
           'That couple got ready at Terranea Resort, then walked down to the beach for portraits before the ceremony. The order still works without the chapel: get ready by the water, then take the portraits on the path to the sand.',
         ],
-        photo: wayfarers[29],
+        photo: wayfarers[30],
         alt: 'A bride and groom walking hand in hand on a sandy path by the beach',
       },
       {

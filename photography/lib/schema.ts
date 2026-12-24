@@ -14,6 +14,7 @@ const services = [
   ['Family photography', '/maternity-family/'],
   ['Maternity photography', '/maternity/'],
   ['Portrait and branding photography', '/portrait-branding/'],
+  ['Corporate headshot photography', '/corporate-headshots/'],
   ['Fashion and editorial photography', '/portrait-branding/'],
   ['Film photography', '/film/'],
   ['Aerial photography', '/aerials/'],

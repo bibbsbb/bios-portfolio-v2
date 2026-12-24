@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Letters } from '@/components/Mark';
 import Year from '@/components/Year';
 import { places } from '@/lib/places';
-import { social } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -20,20 +19,16 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-          <nav aria-label="More pages and social">
+          <nav aria-label="More pages">
             <Link href="/maternity/">Maternity</Link>
             <Link href="/boudoir/">Boudoir</Link>
+            <Link href="/corporate-headshots/">Corporate headshots</Link>
             <Link href="/commercial-events/">Commercial, events</Link>
             <Link href="/press/">Press</Link>
             <Link href="/clients/">Client galleries</Link>
             <Link href="/guides/">Guides</Link>
             <Link href="/wedding-venues/">Wedding venues</Link>
             <Link href="/photoshoot-locations/">Photoshoot locations</Link>
-            {social.map((s) => (
-              <a key={s.href} href={s.href}>
-                {s.label}
-              </a>
-            ))}
           </nav>
           <p>© <Year built={new Date().getFullYear()} /> Brandon Bibbins Photography</p>
         </div>

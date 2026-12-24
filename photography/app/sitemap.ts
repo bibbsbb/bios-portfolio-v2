@@ -7,6 +7,7 @@ import { places } from '@/lib/places';
 import { posts } from '@/lib/posts';
 import { VINEXPO } from '@/lib/press';
 import { photoUrl, SITE, type Photo, type PhotoSet } from '@/lib/site';
+import { headshots } from '@/lib/headshots';
 import { spotHref, spots } from '@/lib/spots';
 import { venueHref, venues } from '@/lib/venues';
 
@@ -14,7 +15,7 @@ const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'maternity-family/', '
 
 /** The day a page's words or photos last really changed. Update it with the page, and leave out the ones nobody knows. */
 const CHANGED: Record<string, string> = Object.fromEntries(
-  ['', 'weddings/', 'about/', 'press/', 'engagements/', 'commercial-events/', 'portrait-branding/', 'aerials/', 'boudoir/', 'guides/', 'blog/'].map((p) => [p, '2026-12-23']),
+  ['', 'weddings/', 'about/', 'press/', 'engagements/', 'commercial-events/', 'corporate-headshots/', 'portrait-branding/', 'aerials/', 'boudoir/', 'guides/', 'blog/'].map((p) => [p, '2026-12-23']),
 );
 
 /** Gallery pages list their photos too, so image search can find them. */
@@ -38,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages.map((p) => entry(p)),
     ...sheets.map(([path, sets]) => entry(path, sets.flatMap((s) => s.photos))),
     entry('commercial-events/', Object.values(work)),
+    entry('corporate-headshots/', Object.values(headshots)),
     entry(VINEXPO.slice(1), Object.values(vinexpo), '2026-12-23'),
     ...places.map((p) => entry(`${p.slug}/`, [p.cover])),
     ...spots.map((s) => entry(spotHref(s.slug).slice(1), [s.cover], s.published)),

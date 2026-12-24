@@ -10,7 +10,7 @@ import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Book a Los Angeles Photographer',
-  description: 'Ask about dates and prices for weddings, families, portraits, fashion, events, products or aerial work in Los Angeles and the South Bay. Now booking 2027.',
+  description: 'Ask about dates and prices for weddings, families, portraits, headshots, fashion, events, products or aerial work in Los Angeles and the South Bay. Now booking 2027.',
   alternates: { canonical: '/contact/' },
   openGraph: shareCrop('book-los-angeles-wedding-photographer-bride-veil', 'A bride in a veil, in profile against a bright window, in black and white'),
 };
@@ -31,6 +31,7 @@ const photos: Record<string, BookingPhoto> = {
   'Family or maternity': from('families', 'set-6', 0, 'A mother walking through a garden with a toddler on her arm and her son by the hand'),
   Boudoir: { url: photoUrl(bed), w: bed.w, h: bed.h, alt: 'A white bed beside a brick wall and a tall window' },
   'Portrait or branding': from('portraits', 'shoot-2', 2, 'A woman with short silver hair in a black blazer, one hand on her hip'),
+  'Corporate headshots': from('portraits', 'shoot-36', 0, 'A woman in a blue silk shirt with her arms crossed, smiling'),
   'Fashion or editorial': from('portraits', 'shoot-9', 0, 'A model in an oversized blazer, seated against a black backdrop, in black and white'),
   Aerial: from('aerials', 'view-4', 2, 'The white wake of a boat on black water, from the air'),
   'Event or party': at(work.tasting),

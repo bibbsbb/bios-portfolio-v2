@@ -34,7 +34,7 @@ export default function Home() {
     const cover = coverOf(s);
     return cover && s.name && s.place ? [{ slug: s.slug, name: s.name, place: s.place, cover }] : [];
   });
-  const veil = photosOf(stories.find((s) => s.slug === 'the-adamson-house-wedding')!)[32];
+  const veil = photosOf(stories.find((s) => s.slug === 'the-adamson-house-wedding')!)[33];
 
   const others = [
     { href: '/maternity-family/', name: 'Families', photo: galleries.families[0].photos[0], alt: 'An expecting couple sitting close in warm window light, both laughing' },

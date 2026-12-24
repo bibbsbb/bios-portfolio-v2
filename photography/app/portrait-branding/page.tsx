@@ -24,10 +24,11 @@ const questions: Question[] = [
   {
     q: 'Do you photograph headshots and branding?',
     a: [
-      'Yes. Tell me where the photos will be used, so we shoot the right shapes. The portrait and branding guide covers what to wear and bring.',
+      'Yes. Tell me where the photos will be used, so we shoot the right shapes. The portrait and branding guide covers what to wear and bring. For a team, see corporate headshots.',
       [
         ['Tell me where the photos will be used', '/contact/#portrait'],
         ['portrait and branding guide', '/guides/portrait-and-branding-shoot-prep/'],
+        ['corporate headshots', '/corporate-headshots/'],
       ],
     ],
   },

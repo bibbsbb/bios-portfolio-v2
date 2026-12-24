@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Data from '@/components/Data';
+import Kind from '@/components/Kind';
 import Linked from '@/components/Linked';
 import Moving from '@/components/Moving';
 import PageHead from '@/components/PageHead';
@@ -31,22 +32,6 @@ const questions: Question[] = [
   { q: 'Can you do photos and video on the same job?', a: 'Yes. Tell me both when you write, so I can plan the time.' },
   { q: 'Do you shoot from the air?', a: ['Yes. I shoot drone photos and video. The aerials page shows the coast and the city.', [['aerials page', '/aerials/']]] },
 ];
-
-function Kind({ id, title, book, children }: { id: string; title: string; book: string; children: React.ReactNode }) {
-  return (
-    <div className="facts kind">
-      <section id={id}>
-        <h2>{title}</h2>
-        <div>
-          <p>{children}</p>
-          <p className="facts-go">
-            <Link href={`/contact/#${book}`}>Ask for a quote</Link>
-          </p>
-        </div>
-      </section>
-    </div>
-  );
-}
 
 export default function Commercial() {
   return (
@@ -110,6 +95,7 @@ export default function Commercial() {
             <Link className="button" href="/contact/">
               Ask for a quote
             </Link>
+            <Link href="/corporate-headshots/">Corporate headshots</Link>
             <Link href="/portrait-branding/">Portraits and branding</Link>
           </p>
         </section>

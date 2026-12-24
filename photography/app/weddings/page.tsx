@@ -117,7 +117,7 @@ export default function Weddings() {
       <Aisle
         title={['Wed', 'dings']}
         heading="Weddings, photographed in Los Angeles and the South Bay"
-        door={scene('the-adamson-house-wedding', 32, 'A bride under a veil lifted wide by the wind, in black and white', '38% 50%')}
+        door={scene('the-adamson-house-wedding', 33, 'A bride under a veil lifted wide by the wind, in black and white', '38% 50%')}
         pairs={aisle}
         end={scene('millwick-wedding-venue', 44, 'A bride and groom walking away hand in hand up a wide concrete ramp, in black and white', '53.5% 60%')}
       >
@@ -150,7 +150,7 @@ export default function Weddings() {
         <Spread
           shape="wide"
           label="Your friends"
-          pics={[scene('the-adamson-house-wedding', 28, 'A bride and her bridesmaids in bright dresses walking beside a pool under a tiled roof', '48.5% 50%')]}
+          pics={[scene('the-adamson-house-wedding', 29, 'A bride and her bridesmaids in bright dresses walking beside a pool under a tiled roof', '48.5% 50%')]}
         />
         <Spread
           shape="left"
