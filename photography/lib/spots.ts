@@ -487,8 +487,8 @@ export const spots: Spot[] = [
   },
   {
     slug: 'malibu-beaches',
-    city: 'los-angeles-photographer',
-    name: 'Malibu',
+    city: 'malibu-photographer',
+    name: 'Malibu beaches',
     title: 'Malibu Beach Engagement Photos',
     line: 'Sea rocks, sandy paths and low sun',
     description:
@@ -545,7 +545,7 @@ export const spots: Spot[] = [
   },
   {
     slug: 'malibu-creek',
-    city: 'los-angeles-photographer',
+    city: 'malibu-photographer',
     name: 'Malibu Creek State Park',
     title: 'Malibu Creek State Park Engagement Photos',
     line: 'Golden grass, old oaks and mountains',

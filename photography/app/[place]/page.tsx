@@ -48,9 +48,21 @@ export default async function PlacePage({ params }: Props) {
       </header>
       <Image className="story-cover" src={photoUrl(cover)} alt={page.alt} width={cover.w} height={cover.h} sizes="100vw" quality={82} priority />
       <div className="story-body">
-        {page.parts.flatMap(({ h, p, photo, alt }, i) => [
+        {page.parts.flatMap(({ h, p, rows, photo, alt }, i) => [
           h && <h2 key={h}>{h}</h2>,
           ...p.map((text, n) => <Linked key={`${i}-${n}`}>{text}</Linked>),
+          rows && (
+            <dl className="rows" key={`${i}-rows`}>
+              {rows.map(([name, text]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>
+                    <Linked>{text}</Linked>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ),
           photo && (
             <Image key={photo.src} src={photoUrl(photo)} alt={alt!} width={photo.w} height={photo.h} sizes="(max-width: 700px) 94vw, 640px" />
           ),

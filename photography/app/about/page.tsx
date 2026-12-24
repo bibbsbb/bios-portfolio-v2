@@ -56,7 +56,8 @@ export default function About() {
             your photos into a personalized book or custom wall art.
           </p>
           <p>
-            I grew up in the South Bay and keep going back to the places I know: Palos Verdes and Malaga Cove, El
+            I’m from <Link href="/carson-photographer/">Carson</Link>, grew up in the{' '}
+            <Link href="/south-bay-photographer/">South Bay</Link> and keep going back to the places I know: Palos Verdes and Malaga Cove, El
             Segundo, Manhattan Beach, Torrance, Malibu, Pasadena and Angeles National Forest. Work has also taken me to
             Palm Springs, Joshua Tree, Santa Barbara, Orange County and St. Lucia.
           </p>

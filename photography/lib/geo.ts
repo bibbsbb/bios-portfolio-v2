@@ -9,6 +9,8 @@ const POINTS: Record<string, [lat: number, lon: number]> = {
   'redondo-beach-photographer': [33.8398, -118.3845],
   'torrance-photographer': [33.8371, -118.3413],
   'palos-verdes-photographer': [33.7872, -118.4018],
+  'malibu-photographer': [34.0355, -118.6894],
+  'carson-photographer': [33.8317, -118.2817],
   // Photoshoot locations
   'malaga-cove': [33.804, -118.3953],
   'malaga-cove-library': [33.7987, -118.3892],

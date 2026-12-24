@@ -6,7 +6,7 @@ import type { Photo } from '@/lib/site';
 /** Text with links laid over some of its words: ['Read the guide', [['guide', '/blog/…/']]] */
 export type Para = string | [string, [string, string][]];
 export type Question = { q: string; a: Para };
-export type Part = { h?: string; p: Para[]; photo?: Photo; alt?: string };
+export type Part = { h?: string; p: Para[]; rows?: [string, Para][]; photo?: Photo; alt?: string };
 export type Place = {
   slug: string;
   name: string;
@@ -84,12 +84,22 @@ export const places: Place[] = [
         alt: 'A couple on an engagement shoot in Angeles National Forest',
       },
       {
+        h: 'The Culver City Arts District',
+        p: [
+          [
+            'SmogShoppe, on La Cienega, used to be a smog-check center. Now it has a courtyard with walls of plants and garage doors that open to the hall. I photographed a wedding there.',
+            [['a wedding there', '/blog/smogshoppe-wedding/']],
+          ],
+        ],
+      },
+      {
         h: 'The coast',
         p: [
           [
             'Amber and Nick married at the Adamson House in Malibu, under a big tree a few steps from the beach. South of the airport I work in El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes, close to where I grew up.',
             [
               ['the Adamson House', '/blog/the-adamson-house-wedding/'],
+              ['Malibu', '/malibu-photographer/'],
               ['El Segundo', '/el-segundo-photographer/'],
               ['Manhattan Beach', '/manhattan-beach-photographer/'],
               ['Redondo Beach', '/redondo-beach-photographer/'],
@@ -479,10 +489,11 @@ export const places: Place[] = [
       {
         p: [
           [
-            'Torrance is one of the South Bay places I keep going back to. It has 33 parks and one beach, so I photograph families, engagements and weddings here in very different settings.',
+            'Torrance is one of the South Bay places I keep going back to. It has 33 parks and one beach, so I photograph families, engagements and weddings here in very different settings. Families from Carson meet me here too.',
             [
               ['families', '/maternity-family/'],
               ['weddings', '/weddings/'],
+              ['Families from Carson', '/carson-photographer/'],
             ],
           ],
         ],
@@ -614,6 +625,243 @@ export const places: Place[] = [
         q: 'What do you shoot with?',
         a: 'Medium format film, 35mm film and digital, whichever suits the picture.',
       },
+    ],
+    more: ['la-venta-inn-wedding', 'wayfarers-chapel-wedding'],
+  },
+  {
+    slug: 'malibu-photographer',
+    name: 'Malibu',
+    title: 'Malibu wedding photographer',
+    line: 'Weddings on the ranches and by the beach, engagements between the rocks',
+    description:
+      'Malibu wedding photographer Brandon Bibbins started out at Calamigos Ranch. See weddings at Saddlerock and the Adamson House, and engagements by the ocean.',
+    cover: venues['calamigos-vines'],
+    alt: 'A bride and groom kissing between rows of grapevines at Calamigos Ranch in Malibu',
+    parts: [
+      {
+        p: [
+          [
+            'My wedding career started here, at Calamigos Ranch. Malibu is really two places, the canyons and the coast, and the first thing to decide is which one you want behind you.',
+            [['at Calamigos Ranch', '/wedding-venues/calamigos-ranch/']],
+          ],
+        ],
+      },
+      {
+        h: 'Getting married in the hills',
+        p: [
+          [
+            'Choose Calamigos for old trees and shade, and Saddlerock for a big sky. Calamigos has five wedding spaces on one ranch, and I have photographed a lot of weddings there. Saddlerock is all outdoors. Its hilltop holds up to 150 guests and the main lawn up to 500, and the last hour of sun is the reason to be there.',
+            [
+              ['Calamigos has five wedding spaces', '/wedding-venues/calamigos-ranch/'],
+              ['Saddlerock is all outdoors', '/wedding-venues/saddlerock-ranch/'],
+            ],
+          ],
+        ],
+        photo: venues['saddlerock-hills'],
+        alt: 'A bride and groom embracing on a dirt overlook at Saddlerock Ranch with hills behind them',
+      },
+      {
+        h: 'Getting married by the water',
+        p: [
+          [
+            'Amber and Nick married at the Adamson House, under a big tree a few steps from the sand, with a mariachi band at cocktail hour. The house lists its weddings from April through October, and there is no parking on site. Down the coast in Pacific Palisades, the Bel-Air Bay Club has a lawn that runs straight to the sea.',
+            [
+              ['at the Adamson House', '/blog/the-adamson-house-wedding/'],
+              ['from April through October', 'https://www.adamsonhouse.org/weddings.html'],
+              ['the Bel-Air Bay Club', '/wedding-venues/bel-air-bay-club/'],
+            ],
+          ],
+        ],
+        photo: spots['adamson-mariachi'],
+        alt: 'A groom dipping a bride in front of a mariachi band at the Adamson House in Malibu',
+      },
+      {
+        h: 'Engagements',
+        p: [
+          'On the beach we work around the tide. At low tide the wet sand reflects the sky and there is room between the rocks. Inland, the grass at Malibu Creek is green in spring and gold from about June.',
+        ],
+        photo: spots['malibu-tide'],
+        alt: 'A couple kissing barefoot on wet sand in Malibu, with tall sea rocks behind them',
+      },
+      {
+        h: 'Before you pick a place',
+        p: [
+          [
+            'State parks count any photographer you pay as commercial, so plan on a permit for an engagement session at Malibu Creek. County beaches such as Zuma go through FilmLA and the city. Parks here also close after fires and storms. Leo Carrillo, the state beach with the caves, was closed when I checked on December 24, 2026. I look again close to the day.',
+            [
+              ['count any photographer you pay as commercial', 'https://parks.ca.gov/?page_id=30234'],
+              ['FilmLA', BEACH_PHOTOS],
+              ['was closed when I checked', 'https://www.parks.ca.gov/?page_id=616'],
+            ],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      { q: 'Which Malibu wedding venues have you photographed?', a: ['Calamigos Ranch, Saddlerock Ranch and the Adamson House. Just down the coast, I have also photographed the Bel-Air Bay Club. They are all on my wedding venues page.', [['wedding venues page', '/wedding-venues/']]] },
+      { q: 'How much time do we need for portraits?', a: 'At Saddlerock, fifteen minutes in the last hour of sun is enough. At Calamigos, plan half an hour about two hours before sunset, because the sun goes behind the hills early.' },
+    ],
+    more: ['the-adamson-house-wedding', 'quail-ranch-wedding-simi-valley'],
+  },
+  {
+    slug: 'carson-photographer',
+    name: 'Carson',
+    title: 'Carson photographer',
+    line: 'I’m from here. Carson families meet me in Torrance or Redondo Beach.',
+    description:
+      'Carson family and wedding photographer Brandon Bibbins is from Carson. Where Carson families meet for photos in Torrance and Redondo Beach, and shoots at home.',
+    cover: from('families', 'woods-3', 0),
+    alt: 'Parents holding their son between them in soft light under the trees at Wilderness Park in Redondo Beach',
+    parts: [
+      {
+        p: [
+          [
+            'I’m from Carson, on the east side of the South Bay. When I photograph a family from there, we meet in Torrance or Redondo Beach, because that is where the sand and the tall trees are. Both family photos on this page were taken at Wilderness Park in Redondo Beach.',
+            [
+              ['Torrance', '/torrance-photographer/'],
+              ['Redondo Beach', '/redondo-beach-photographer/'],
+            ],
+          ],
+        ],
+      },
+      {
+        h: 'Where Carson families meet me',
+        p: [
+          [
+            'For trees and grass, go to Wilderness Park in Redondo Beach. It has shade, a meadow and room for kids to run, which is most of what a family shoot needs. It is closed on Wednesdays, and from Labor Day to Memorial Day the gates close at 4:30 PM, so we start earlier there.',
+            [['Wilderness Park in Redondo Beach', '/redondo-beach-photographer/']],
+          ],
+          [
+            'For the ocean, Torrance Beach has open sand with the hills of Palos Verdes behind it. Come late in the day. My South Bay guide has the best hour for each month.',
+            [
+              ['Torrance Beach', '/torrance-photographer/'],
+              ['South Bay guide', '/guides/south-bay-beach-photos/'],
+            ],
+          ],
+        ],
+        photo: from('families', 'woods-1', 1),
+        alt: 'Parents kissing their son on both cheeks among the trees at Wilderness Park in Redondo Beach',
+      },
+      {
+        h: 'At home in Carson',
+        p: [
+          'If grandparents are coming, or there is a new baby, let me come to you. A front step, a driveway in the shade or the living room window is enough. These are often the photos that mean the most later, because the house is in them.',
+        ],
+      },
+      {
+        h: 'Weddings',
+        p: [
+          [
+            'The Carson Event Center on East Carson Street hosts weddings in a ballroom or outside in its garden, from 25 guests up to 800. If your party is there, think about taking the portraits by the water in Redondo Beach or Palos Verdes first, then driving back for the reception.',
+            [
+              ['The Carson Event Center', 'https://carsoncenter.com/index.php'],
+              ['Palos Verdes', '/palos-verdes-photographer/'],
+            ],
+          ],
+          ['You can see how I photograph a wedding day on the weddings page.', [['weddings page', '/weddings/']]],
+        ],
+      },
+      {
+        h: 'Companies and teams',
+        p: [['For headshots I can come to your office in Carson, so nobody has to leave work for long. The headshots page shows how a team day goes.', [['headshots page', '/corporate-headshots/']]]],
+      },
+      {
+        h: 'Permits',
+        p: [['A paid shoot on the sand in Torrance or Redondo Beach can need a permit from FilmLA and the city, so ask me early. Carson has a city permit for filming too, and I’ll check what a photo shoot needs before we choose a public place there.', [['FilmLA', BEACH_PHOTOS], ['a city permit for filming', 'https://www.carsonca.gov/filmingpermit']]]],
+      },
+    ],
+    questions: [
+      { q: 'Where can we take family photos near Carson?', a: 'Wilderness Park in Redondo Beach for trees, Torrance Beach for the ocean, or your own house.' },
+      { q: 'Will you come to our house in Carson?', a: 'Yes. It works well for new babies, grandparents and small children.' },
+      { q: 'Do you photograph weddings in Carson?', a: ['Yes. Send me the date and the place on the booking page and I’ll reply with a quote.', [['booking page', '/contact/']]] },
+    ],
+    more: ['virginia-country-club-wedding', 'la-venta-inn-wedding'],
+  },
+  {
+    slug: 'south-bay-photographer',
+    name: 'South Bay',
+    title: 'South Bay photographer',
+    line: 'Which place suits your photos, whichever town you live in',
+    description:
+      'South Bay photographer from Carson. The closest photo spots from Hermosa Beach, Gardena, Hawthorne, Lawndale, Lomita, Inglewood, San Pedro and nearby towns.',
+    cover: spots['hermosa-air'],
+    alt: 'The end of the Hermosa Beach Pier from the air, with its shadow on bright blue water',
+    parts: [
+      {
+        p: [
+          [
+            'I’m from Carson, on the east side of the South Bay, and I photograph weddings, families, portraits and teams all over the South Bay. You don’t have to shoot in the town you live in. Pick the kind of picture you want first, then the drive.',
+            [
+              ['Carson', '/carson-photographer/'],
+              ['weddings', '/weddings/'],
+              ['families', '/maternity-family/'],
+              ['portraits', '/portrait-branding/'],
+              ['teams', '/corporate-headshots/'],
+            ],
+          ],
+        ],
+      },
+      {
+        h: 'Start with the picture',
+        p: [],
+        rows: [
+          ['Open sand', ['El Segundo has the most room. Manhattan Beach has the pier.', [['El Segundo', '/photoshoot-locations/el-segundo-beach/'], ['Manhattan Beach', '/photoshoot-locations/manhattan-beach-pier/']]]],
+          ['Tall trees', ['Wilderness Park in Redondo Beach.', [['Wilderness Park in Redondo Beach', '/redondo-beach-photographer/']]]],
+          ['Cliffs', ['Malaga Cove for the shore, or the Palos Verdes cliffs for the view.', [['Malaga Cove', '/photoshoot-locations/malaga-cove/'], ['the Palos Verdes cliffs', '/photoshoot-locations/palos-verdes-cliffs/']]]],
+          ['Brick and old workshops', ['The streets of Smoky Hollow in El Segundo.', [['Smoky Hollow in El Segundo', '/photoshoot-locations/el-segundo-beach/']]]],
+          ['Boats and old walls', ['The harbor and the Historic Library in Redondo Beach. Most docks are private, so we need permission to go on them.', [['The harbor and the Historic Library', '/photoshoot-locations/redondo-beach-harbor/']]]],
+          ['Your own life', 'Your house. I come to you.'],
+        ],
+        photo: spots['wilderness-swing'],
+        alt: 'Parents swinging their baby between them on the grass at Wilderness Park in Redondo Beach',
+      },
+      {
+        h: 'The closest spots from your town',
+        p: ['These are places I have photographed, matched to the towns around them. You can pick any of them.'],
+        rows: [
+          ['Hermosa Beach', ['You are between two of them: the harbor in Redondo Beach and the pier in Manhattan Beach.', [['the harbor in Redondo Beach', '/photoshoot-locations/redondo-beach-harbor/'], ['the pier in Manhattan Beach', '/photoshoot-locations/manhattan-beach-pier/']]]],
+          ['Lawndale', ['Manhattan Beach Pier is the closest, then the harbor in Redondo Beach.', [['Manhattan Beach Pier', '/photoshoot-locations/manhattan-beach-pier/']]]],
+          ['Hawthorne', ['Manhattan Beach and El Segundo are about as close as each other. For fewer people, go to El Segundo.', [['go to El Segundo', '/photoshoot-locations/el-segundo-beach/']]]],
+          ['Inglewood', ['El Segundo, for the beach and for brick on the same day.', [['El Segundo', '/el-segundo-photographer/']]]],
+          ['Gardena', ['The harbor in Redondo Beach and the pier in Manhattan Beach are about the same distance. Wilderness Park is just as good a choice with small kids.', [['The harbor in Redondo Beach', '/photoshoot-locations/redondo-beach-harbor/']]]],
+          ['Carson', ['Families meet me in Torrance or Redondo Beach. Carson has its own page.', [['its own page', '/carson-photographer/']]]],
+          ['Lomita and Harbor City', ['Wilderness Park for trees, Malaga Cove for the shore.', [['Malaga Cove', '/photoshoot-locations/malaga-cove/']]]],
+          ['Rolling Hills Estates and Rancho Palos Verdes', ['Malaga Cove and the cliffs are your side of the hill.', [['the cliffs', '/photoshoot-locations/palos-verdes-cliffs/']]]],
+          ['San Pedro and Wilmington', ['The hills of San Pedro turn yellow in spring, and the photo below is from a trail there.', [['The hills of San Pedro', '/photoshoot-locations/palos-verdes-cliffs/']]]],
+        ],
+        photo: spots['san-pedro-trail'],
+        alt: 'A couple dancing on a trail in San Pedro among yellow flowers, one in a long yellow dress',
+      },
+      {
+        h: 'Getting married here',
+        p: [
+          [
+            'I have photographed weddings at the Redondo Beach Historic Library, the Neighborhood Church and La Venta Inn. All three have the ocean close by, so you don’t lose an hour in the car between the ceremony and the portraits.',
+            [
+              ['the Redondo Beach Historic Library', '/wedding-venues/redondo-beach-historic-library/'],
+              ['the Neighborhood Church', '/wedding-venues/neighborhood-church-palos-verdes/'],
+              ['La Venta Inn', '/blog/la-venta-inn-wedding/'],
+            ],
+          ],
+        ],
+      },
+      {
+        h: 'Permits change at the city line',
+        p: [
+          [
+            'Each city has its own rules for a paid shoot. Gardena, for one, asks for a permit for commercial photos in public places, parks included. San Pedro and Wilmington are part of the City of Los Angeles, so those go through FilmLA. Tell me the spot you like and I’ll find out before we fix the date.',
+            [
+              ['a permit for commercial photos', 'https://gardenaca.gov/film-production/'],
+              ['FilmLA', 'https://info.filmla.com/area-requirements-city-of-los-angeles'],
+            ],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      { q: 'Which South Bay towns do you work in?', a: 'All of them, from El Segundo and Inglewood down to San Pedro, including Carson, Gardena, Hawthorne, Lawndale, Lomita and the Palos Verdes hill.' },
+      { q: 'Do we have to take photos in our own town?', a: 'No. Most people choose the place for the picture. A family from Carson will often meet me in Torrance or Redondo Beach.' },
+      { q: 'What time should we start?', a: ['For the beach, about an hour and a half before sunset. The South Bay guide has the hour for each month.', [['The South Bay guide', '/guides/south-bay-beach-photos/']]] },
     ],
     more: ['la-venta-inn-wedding', 'wayfarers-chapel-wedding'],
   },

@@ -37,7 +37,7 @@ export const site = {
       url: `${SITE}/`,
       image: `${SITE}/og.jpg`,
       areaServed: places.map((p) => ({
-        '@type': p.name === 'Palos Verdes' ? 'Place' : 'City',
+        '@type': ['Palos Verdes', 'South Bay'].includes(p.name) ? 'Place' : 'City',
         name: `${p.name}, California`,
         url: `${SITE}/${p.slug}/`,
         ...located(p.slug),
