@@ -2457,22 +2457,22 @@
    ]
   },
   {
-   "id": "woods-2",
-   "paper": "#b3a262",
+   "id": "beach-1",
+   "paper": "#9ab0bb",
    "photos": [
     {
-     "src": "places/shoots/family-photos-wilderness-park-redondo-beach-4bc8bb9710.jpg",
-     "w": 1600,
-     "h": 1067,
-     "c": "#b3a262",
-     "alt": "Parents swinging their baby between them on the grass, trees behind them"
-    },
-    {
-     "src": "places/shoots/family-photos-wilderness-park-redondo-beach-c796a974fe.jpg",
+     "src": "/images/families/family-photos-beach-toddler-in-the-air.jpg",
      "w": 1600,
      "h": 1280,
-     "c": "#a89569",
-     "alt": "Parents crouching in the grass with their laughing baby"
+     "c": "#9ab0bb",
+     "alt": "A dad holding his toddler high over his head at the beach, the mom reaching up for him"
+    },
+    {
+     "src": "/images/families/family-photos-beach-walking-hand-in-hand.jpg",
+     "w": 1600,
+     "h": 1067,
+     "c": "#c8b99b",
+     "alt": "Parents walking their toddler along wet sand, one hand each, green cliffs behind them"
     }
    ]
   },

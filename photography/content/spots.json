@@ -256,5 +256,12 @@
     "w": 2200,
     "h": 1468,
     "c": "#e5cba9"
+  },
+  "wilderness-swing": {
+    "src": "places/shoots/family-photos-wilderness-park-redondo-beach-4bc8bb9710.jpg",
+    "w": 1600,
+    "h": 1067,
+    "c": "#b3a262",
+    "alt": "Parents swinging their baby between them on the grass, trees behind them"
   }
 }

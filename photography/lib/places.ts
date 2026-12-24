@@ -188,7 +188,7 @@ export const places: Place[] = [
             [['Maternity photos', '/maternity/']],
           ],
         ],
-        photo: from('families', 'woods-2', 0),
+        photo: spots['wilderness-swing'],
         alt: 'Parents swinging their baby between them on the grass at Wilderness Park in Redondo Beach',
       },
       {

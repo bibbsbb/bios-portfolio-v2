@@ -49,7 +49,7 @@ const circle = [
   shot('set-1', 0, 'An expecting couple sitting close in warm window light, both laughing'),
   shot('woods-1', 2, 'An expecting mother holding her laughing son under tall trees'),
   shot('set-6', 0, 'A mother walking through a garden with a toddler on her arm and her son by the hand'),
-  shot('woods-2', 1, 'Parents crouching in the grass with their laughing baby'),
+  shot('beach-1', 0, 'A dad holding his toddler high over his head at the beach, the mom reaching up for him'),
   shot('set-2', 0, 'An expecting couple barefoot on the sand, holding each other'),
   shot('set-6', 2, 'A boy in a denim jacket sitting on stone steps, smiling'),
   shot('set-5', 1, 'Parents running across the lawn with their daughter between them'),
