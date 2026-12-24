@@ -231,15 +231,19 @@ export const featured: { name: string; id?: string }[] = [
   { name: 'Inside Weddings' },
 ];
 
-/** The logos on the homepage, only from publications whose credit is on the press page. Files are public/press/<id>.webp, all black. */
-export const logos = [
+/** The logos on the homepage. Files are public/press/<id>.webp, all black. "print" marks the ones without an entry of their own on the press page, which names them in one line. */
+export const logos: { id: string; name: string; w: number; h: number; print?: true }[] = [
   { id: 'style-me-pretty', name: 'Style Me Pretty', w: 605, h: 180 },
+  { id: 'hollywood-reporter', name: 'The Hollywood Reporter', w: 773, h: 180, print: true },
   { id: 'the-knot', name: 'The Knot', w: 812, h: 180 },
   { id: 'edge', name: 'EDGE', w: 235, h: 83 },
+  { id: 'brides', name: 'Brides', w: 739, h: 180, print: true },
   { id: 'martha-blog', name: 'The Martha Blog', w: 84, h: 84 },
   { id: '100-layer-cake', name: '100 Layer Cake', w: 479, h: 180 },
+  { id: 'inside-weddings', name: 'Inside Weddings', w: 1155, h: 99, print: true },
   { id: 'the-black-tux', name: 'The Black Tux', w: 1128, h: 170 },
   { id: 'chilled', name: 'Chilled', w: 817, h: 180 },
+  { id: 'martha-stewart-wine-co', name: 'Martha Stewart Wine Co.', w: 1084, h: 180, print: true },
   { id: 'voyage-la', name: 'Voyage LA', w: 530, h: 113 },
   { id: 'santa-barbara-wedding', name: 'Santa Barbara Wedding', w: 586, h: 180 },
   { id: 'popped', name: 'Popped', w: 773, h: 180 },

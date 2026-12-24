@@ -1602,7 +1602,7 @@ html[data-intro='on'] .stage {
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: seen 70s linear infinite;
+  animation: seen 98s linear infinite;
 }
 .seen-window:is(:hover, :focus-within) ul {
   animation-play-state: paused;
@@ -1617,7 +1617,7 @@ html[data-intro='on'] .stage {
   height: auto;
 }
 /* A solid seal weighs more than letters do. */
-.seen img[src*='martha'] {
+.seen img[src*='martha-blog'] {
   width: clamp(56px, 4.8vw, 74px);
 }
 @keyframes seen {
@@ -1721,6 +1721,7 @@ html[data-intro='on'] .stage {
 }
 .clips-more > p {
   margin-top: 2.4em;
+  scroll-margin-top: 90px;
 }
 .sheet-still {
   flex: var(--r) 1 0;

@@ -88,6 +88,7 @@ export default function PressPage() {
             </li>
           ))}
         </ul>
+        <p id="also">Also featured by The Hollywood Reporter, Inside Weddings, Brides and Martha Stewart Wine Co.</p>
         <p>
           For permission to publish a photo, <Link href="/contact/">write to me</Link> with the picture and where it will run.
         </p>
