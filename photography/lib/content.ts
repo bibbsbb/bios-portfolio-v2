@@ -37,7 +37,7 @@ export const film: PhotoSet[] = filmJson.map((r) => ({ id: r.id, paper: '#000', 
 
 const expecting = [...galleries.maternity, ...galleries.families];
 /** The maternity gallery, in page order. Some shoots are in the family gallery too. */
-export const maternity = ['arch', 'sea', 'set-1', 'silk', 'peach', 'tulle', 'set-2', 'yellow', 'pink', 'curls', 'dusk'].map((id) => {
+export const maternity = ['arch', 'sea', 'set-1', 'silk', 'peach', 'tulle', 'set-2', 'yellow', 'set-7', 'curls', 'dusk'].map((id) => {
   const set = expecting.find((s) => s.id === id)!;
   return id === 'set-1' ? { ...set, photos: set.photos.slice(0, 2) } : set;
 });

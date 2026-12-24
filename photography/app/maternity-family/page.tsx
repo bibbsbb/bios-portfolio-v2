@@ -91,6 +91,14 @@ export default function Families() {
         />
         <Spread
           shape="row"
+          label="Expecting"
+          pics={[
+            shot('expecting-1', 0, 'An expecting mother leaning back against her partner on a low wicker sofa, his arms around her belly'),
+            shot('expecting-1', 1, 'An expecting mother on her partner’s lap, foreheads together, big green leaves behind them'),
+          ]}
+        />
+        <Spread
+          shape="row"
           label="Held close"
           pics={[
             shot('woods-3', 0, 'Parents holding their son between them in soft light under the trees'),

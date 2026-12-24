@@ -2403,6 +2403,33 @@
    ]
   },
   {
+   "id": "expecting-1",
+   "paper": "#c6bbae",
+   "photos": [
+    {
+     "src": "/images/families/maternity-photos-couple-wicker-sofa.jpg",
+     "w": 1600,
+     "h": 1067,
+     "c": "#c6bbae",
+     "alt": "An expecting mother leaning back against her partner on a low wicker sofa, his arms around her belly"
+    },
+    {
+     "src": "/images/families/maternity-photos-couple-green-leaves.jpg",
+     "w": 1600,
+     "h": 2400,
+     "c": "#aea695",
+     "alt": "An expecting mother on her partner’s lap, foreheads together, big green leaves behind them"
+    },
+    {
+     "src": "/images/families/maternity-photos-couple-in-jeans.jpg",
+     "w": 1600,
+     "h": 2400,
+     "c": "#b9b0a0",
+     "alt": "An expecting couple barefoot in jeans and white tops, laughing, his hand on her belly"
+    }
+   ]
+  },
+  {
    "id": "woods-1",
    "paper": "#988664",
    "photos": [
@@ -2870,26 +2897,6 @@
      "h": 2250,
      "c": "#e9ebe8",
      "alt": "A man holding his partner in a yellow dress, both hands on her pregnant belly"
-    }
-   ]
-  },
-  {
-   "id": "pink",
-   "paper": "#ece8e7",
-   "photos": [
-    {
-     "src": "places/shoots/maternity-photographer-los-angeles-754058da12.jpg",
-     "w": 1500,
-     "h": 2249,
-     "c": "#ece8e7",
-     "alt": "An expecting couple in pink laughing on a stony beach"
-    },
-    {
-     "src": "places/shoots/maternity-photographer-los-angeles-0383cee73a.jpg",
-     "w": 1600,
-     "h": 1067,
-     "c": "#f7f6f5",
-     "alt": "A man leading his partner in a long pink dress along a stony beach"
     }
    ]
   },

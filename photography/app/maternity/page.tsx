@@ -27,10 +27,11 @@ export const metadata: Metadata = {
   openGraph: share({ ...light, c: '' }, light.alt),
 };
 
-const shot = (id: string, n: number, alt: string): Pic => ({
+const shot = (id: string, n: number, alt: string, at?: string): Pic => ({
   photo: maternity.find((s) => s.id === id)!.photos[n],
   href: `/maternity/photos/#${id}`,
   alt,
+  at,
 });
 
 /** One roll, in the order it was laid out. */
@@ -112,9 +113,9 @@ export default function Maternity() {
           shape="strip"
           label="On the beach"
           pics={[
+            shot('set-7', 1, 'An expecting couple holding hands in the waves beside tall rocks, the sun low behind them', '78% 50%'),
             shot('set-2', 1, 'An expecting mother in white lace and a flower crown on a pebble beach at sunset'),
             shot('yellow', 0, 'An expecting mother in a long yellow gown on a bluff above the ocean'),
-            shot('pink', 0, 'An expecting couple in pink on a pebble beach, holding each other'),
           ]}
         />
         <Spread
