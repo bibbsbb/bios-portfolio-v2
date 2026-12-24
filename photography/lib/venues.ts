@@ -286,7 +286,14 @@ export const venues: Venue[] = [
     alt: 'A bride and groom in white holding hands beside a tall waterfall at the Los Angeles Arboretum',
     published,
     parts: [
-      { p: ['The arboretum is big enough that guests can ride a tram across it. In one evening we had a waterfall, a white arbor, palm trees and the San Gabriel Mountains turning pink.'] },
+      {
+        p: [
+          [
+            'The arboretum is big enough that guests can ride a tram across it. In one evening we had a waterfall, a white arbor, palm trees and the San Gabriel Mountains turning pink. See Sydney and Jason’s wedding here, from start to finish.',
+            [['Sydney and Jason’s wedding here', '/blog/la-arboretum-wedding/']],
+          ],
+        ],
+      },
       {
         h: 'The waterfall',
         p: ['It sits in deep shade, so it is the best place to be early, while the sun is still high. A white suit and a white dress both glow against the dark rock.'],
@@ -295,14 +302,14 @@ export const venues: Venue[] = [
       },
       {
         h: 'The white arbor',
-        p: ['The couple I photographed married in front of a long white arbor covered in green, with palms behind it. Before the guests sat down we had the rows of empty chairs to ourselves.'],
+        p: ['Sydney and Jason married in front of a long white arbor covered in green and pink roses, with palms behind it. Once the guests had left for the party, we had the rows of empty chairs to ourselves.'],
         photo: venuePhoto('arboretum-pergola'),
         alt: 'A bride and groom kissing in front of empty white chairs and a white arbor',
       },
       { photo: venuePhoto('arboretum-ceremony'), alt: 'A wedding ceremony under a white arbor, seen from behind the guests' },
       {
         h: 'The mountains, last',
-        p: ['Save the open lawn for the end. The mountains catch the last color, and it is a quiet place to read private vows.'],
+        p: ['Save the open lawn for the end. The mountains catch the last color, and it is a quiet place to read private vows. Ask the arboretum first if you can be out there after 4:30pm.'],
         photo: venuePhoto('arboretum-vows'),
         alt: 'A bride and groom reading vows on a lawn with mountains behind them',
       },

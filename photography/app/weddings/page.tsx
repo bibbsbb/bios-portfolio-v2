@@ -139,6 +139,28 @@ export default function Weddings() {
 
       <Moving>
         <Spread
+          shape="wide"
+          label="The wedding party"
+          pics={[scene('la-arboretum-wedding', 25, 'Sydney and Jason kissing on a lawn as their wedding party runs past in a blur, mountains behind them', '66% 50%')]}
+        />
+        <Spread
+          shape="strip"
+          label="Sydney and Jason"
+          pics={[
+            scene('la-arboretum-wedding', 53, 'Sydney and Jason smiling under her veil, in black and white'),
+            scene('la-arboretum-wedding', 0, 'Sydney laughing at the camera as Jason leans his forehead against hers'),
+            scene('la-arboretum-wedding', 23, 'Sydney and Jason from behind, holding hands, in black and white'),
+          ]}
+        />
+        <Spread
+          shape="row"
+          label="In green and gray"
+          pics={[
+            scene('la-arboretum-wedding', 27, 'Sydney and her friends in shades of green, laughing as they walk down a tree-lined road'),
+            scene('la-arboretum-wedding', 28, 'Jason in a white suit with six friends in gray suits and a green dress'),
+          ]}
+        />
+        <Spread
           shape="strip"
           label="Chubi and Carl"
           pics={[

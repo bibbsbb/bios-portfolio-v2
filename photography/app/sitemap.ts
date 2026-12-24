@@ -18,7 +18,7 @@ const CHANGED: Record<string, string> = Object.fromEntries(
   ['', 'weddings/', 'about/', 'press/', 'engagements/', 'commercial-events/', 'corporate-headshots/', 'portrait-branding/', 'aerials/', 'boudoir/', 'guides/', 'blog/'].map((p) => [p, '2026-12-23']),
 );
 CHANGED['maternity-family/'] = '2026-12-24';
-CHANGED['about/'] = '2026-12-24';
+for (const p of ['', 'weddings/', 'about/', 'blog/']) CHANGED[p] = '2026-12-24';
 CHANGED['malibu-photographer/'] = '2026-12-24';
 CHANGED['carson-photographer/'] = '2026-12-24';
 CHANGED['south-bay-photographer/'] = '2026-12-24';

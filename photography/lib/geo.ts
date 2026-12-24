@@ -40,6 +40,7 @@ const POINTS: Record<string, [lat: number, lon: number]> = {
   'heritage-museum-of-orange-county': [33.7218, -117.9097],
   'hilton-santa-barbara-beachfront': [34.4171, -119.6757],
   // Stories
+  'la-arboretum-wedding': [34.1433, -118.0527],
   'the-adamson-house-wedding': [34.0345, -118.6805],
   'la-venta-inn-wedding': [33.7951, -118.4],
   'millwick-wedding-venue': [34.0442, -118.2368],
