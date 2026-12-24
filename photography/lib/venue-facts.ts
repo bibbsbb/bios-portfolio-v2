@@ -15,6 +15,16 @@ export const venueFacts: Record<string, Facts> = {
     ],
     source: ['From the Adamson House and California State Parks, December 2026. Ask them about guest limits and end times.', [['the Adamson House', 'https://www.adamsonhouse.org/weddings.html'], ['California State Parks', 'https://www.parks.ca.gov/?page_id=672']]],
   },
+  'la-venta-inn-wedding': {
+    rows: [
+      ['Ceremony', 'On the lawn, looking north along the curve of the bay'],
+      ['Guests', 'The venue has ceremony seats for up to 200'],
+      ['Ceremony only', 'There is a package with two hours on the property, if your party is somewhere else'],
+      ['The house', 'Spanish style, built in 1923'],
+      ['Address', '796 Via del Monte, Palos Verdes Estates'],
+    ],
+    source: ['From La Venta Inn and its ceremony-only page, December 2026. Ask them when the music has to stop.', [['La Venta Inn', 'https://laventa.com/'], ['ceremony-only page', 'https://laventa.com/ceremony-only-package/']]],
+  },
   'millwick-wedding-venue': {
     rows: [
       ['Ceremony', 'In the courtyard'],

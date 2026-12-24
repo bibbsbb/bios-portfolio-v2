@@ -3,18 +3,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Article from '@/components/Article';
+import Byline from '@/components/Byline';
 import Data from '@/components/Data';
 import Kern from '@/components/Kern';
 import Linked from '@/components/Linked';
 import MoreStories from '@/components/MoreStories';
 import Wall from '@/components/Wall';
 import type { Para } from '@/lib/places';
-import { coverOf, stories, venueStories, type Block } from '@/lib/content';
+import { coverOf, photosOf, stories, venueStories, type Block } from '@/lib/content';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { located } from '@/lib/geo';
 import { clipsFor } from '@/lib/press';
-import { crumbs, PERSON, published } from '@/lib/schema';
+import { AUTHOR, crumbs, published, PUBLISHER } from '@/lib/schema';
 import { share, shareCrop } from '@/lib/share';
 import { pageTitle, photoUrl, SITE } from '@/lib/site';
 import { venueFacts } from '@/lib/venue-facts';
@@ -34,6 +35,9 @@ const notes: Record<string, Para> = {
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Lets Google show the photos large. */
+const LARGE: Metadata['robots'] = { index: true, follow: true, 'max-image-preview': 'large' };
+
 export function generateStaticParams() {
   return [...posts, ...stories].map((s) => ({ slug: s.slug }));
 }
@@ -52,7 +56,7 @@ function brief(text: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
-  if (post) return articleMeta(post, '/blog/');
+  if (post) return { ...articleMeta(post, '/blog/'), robots: LARGE };
   const story = stories.find((s) => s.slug === slug);
   if (!story) return {};
   const cover = coverOf(story);
@@ -60,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageTitle(story.title),
     description: brief(story.description),
     alternates: { canonical: `/blog/${slug}/` },
+    robots: LARGE,
     // The one post without photos borrows a portrait.
     openGraph: { ...(cover ? share(cover, cover.alt ?? story.title) : shareCrop('los-angeles-portrait-photographer-painter-studio', 'A painter in a dark scarf standing in his studio')), type: 'article' },
   };
@@ -81,6 +86,7 @@ export default async function StoryPage({ params }: Props) {
   const facts = venueFacts[slug];
   const press = clipsFor(`/blog/${slug}/`);
   const isGuide = story.kind === 'guide';
+  const ask = isGuide ? slug.startsWith('an-engagement') && 'engagement' : story.kind;
   const at = venueStories.findIndex((s) => s.slug === slug);
   const next = [1, 2].map((n) => venueStories[(at + n + venueStories.length) % venueStories.length]);
   const shownBefore = (i: number) =>
@@ -133,7 +139,7 @@ export default async function StoryPage({ params }: Props) {
         )}
       </header>
       {cover && !isGuide && (
-        <Image className="story-cover" src={photoUrl(cover)} alt={`${story.name}, ${story.place}`} width={cover.w} height={cover.h} sizes="100vw" quality={82} priority />
+        <Image className="story-cover" src={photoUrl(cover)} alt={cover.alt ?? `${story.name}, ${story.place}`} width={cover.w} height={cover.h} sizes="100vw" quality={82} priority />
       )}
       <div className="story-body">
         {notes[slug] && (
@@ -156,13 +162,14 @@ export default async function StoryPage({ params }: Props) {
             <Linked>{facts.source}</Linked>
           </>
         )}
-        {story.kind === 'wedding' && (
+        {ask && (
           <p>
-            <Link className="button" href="/contact/#wedding">
+            <Link className="button" href={`/contact/#${ask}`}>
               Ask about your date
             </Link>
           </p>
         )}
+        <Byline photos={!isGuide} published={story.published} updated={story.updated} />
       </div>
       <MoreStories of={next} />
       <Data
@@ -171,14 +178,16 @@ export default async function StoryPage({ params }: Props) {
           '@type': 'BlogPosting',
           headline: story.title,
           description: story.description || undefined,
-          image: cover ? photoUrl(cover) : undefined,
+          image: cover ? [cover, ...photosOf(story).filter((p) => p !== cover)].slice(0, 3).map(photoUrl) : undefined,
           url: `${SITE}/blog/${slug}/`,
           mainEntityOfPage: { '@id': `${SITE}/blog/${slug}/` },
+          datePublished: story.published,
           ...(story.updated && { dateModified: story.updated }),
           ...(press.length && { citation: press.map(published) }),
           // Meadowood's story covers two resorts. The point is Meadowood's.
           about: story.name ? { '@type': 'Place', name: slug === 'meadowood-napa-valley-wedding' ? 'Meadowood Napa Valley' : story.name, ...located(slug) } : undefined,
-          author: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', url: `${SITE}/about/` },
+          author: AUTHOR,
+          publisher: PUBLISHER,
         }}
       />
       <Data of={crumbs(['Stories', '/blog/'], [story.name ?? story.title, `/blog/${slug}/`])} />

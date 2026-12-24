@@ -14,7 +14,7 @@ npm run build
 
 - Photos and their order: `content/galleries.json`. The first shoot in each list leads its page.
   Portrait shoots also have a `kind` (`editorial`, `portraits`, `branding` or `athletes`) for the filter.
-- Posts and wedding stories: `content/stories.json`. Cover photos are picked in `lib/content.ts`.
+- Posts and wedding stories: `content/stories.json`. Cover photos are picked in `lib/content.ts`. Every photo needs an `alt` that says what is in it. `published` is the first day a story was online, `updated` the last real change to its words. Other pages pick story photos by number, so check them after moving photos around.
 - Menu, social links, press and client quotes: `lib/site.ts`.
 - The opening on the home page, and the weddings and editorial photos that come at you as you
   scroll: `components/Walk.tsx`. The cover model is cut out of the photo at build

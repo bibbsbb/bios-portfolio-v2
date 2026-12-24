@@ -2279,6 +2279,13 @@ html[data-intro='on'] .stage {
 .story-body strong {
   font-weight: 500;
 }
+.byline {
+  font-size: 0.875rem;
+  color: var(--quiet);
+}
+.story-body > * + .byline {
+  margin-top: 2.6em;
+}
 .story-body dl {
   display: grid;
   gap: 0.35em;

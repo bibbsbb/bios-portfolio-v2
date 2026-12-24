@@ -9,7 +9,7 @@ import { photoUrl, type Photo } from '@/lib/site';
 export default function Wall({ photos, title, start = 0, total }: { photos: Photo[]; title: string; start?: number; total: number }) {
   const [open, setOpen] = useState<number | null>(null);
   const shots = useMemo<Shot[]>(
-    () => photos.map((p, i) => ({ ...p, alt: `${title}, photo ${start + i + 1} of ${total}` })),
+    () => photos.map((p, i) => ({ ...p, alt: p.alt ?? `${title}, photo ${start + i + 1} of ${total}` })),
     [photos, start, title, total],
   );
   return (

@@ -62,11 +62,11 @@ export const places: Place[] = [
         h: 'Downtown and the Arts District',
         p: [
           [
-            'Millwick is a garden venue in the Arts District. At Karen and Jason’s wedding we did the first look in the courtyard, crossed the street for portraits on top of the parking garage and got back for the family photos, all in 30 minutes.',
-            [['Karen and Jason’s wedding', '/blog/millwick-wedding-venue/']],
+            'Millwick is a garden venue in the Arts District. At one wedding there we did the first look in the courtyard, crossed the street for portraits on top of the parking garage and got back for the family photos, all in 30 minutes. See two weddings at Millwick.',
+            [['two weddings at Millwick', '/blog/millwick-wedding-venue/']],
           ],
         ],
-        photo: photosOf(story('millwick-wedding-venue'))[59],
+        photo: photosOf(story('millwick-wedding-venue'))[44],
         alt: 'A bride and groom walking up a wide concrete ramp downtown, in black and white',
       },
       {
@@ -542,7 +542,7 @@ export const places: Place[] = [
     line: 'Weddings, engagements and families above the ocean',
     description:
       'Palos Verdes photographer for weddings, engagements and families, with photos from a Wayfarers Chapel wedding and what to know now the chapel is closed.',
-    cover: wayfarers[64],
+    cover: wayfarers[60],
     alt: 'A bride and groom standing close under the trees at Wayfarers Chapel in late sun',
     parts: [
       {
@@ -567,7 +567,7 @@ export const places: Place[] = [
             ],
           ],
         ],
-        photo: wayfarers[63],
+        photo: wayfarers[59],
         alt: 'A groom kissing a bride in the aisle of the glass Wayfarers Chapel',
       },
       {
@@ -575,7 +575,7 @@ export const places: Place[] = [
         p: [
           'That couple got ready at Terranea Resort, then walked down to the beach for portraits before the ceremony. The order still works without the chapel: get ready by the water, then take the portraits on the path to the sand.',
         ],
-        photo: wayfarers[39],
+        photo: wayfarers[29],
         alt: 'A bride and groom walking hand in hand on a sandy path by the beach',
       },
       {

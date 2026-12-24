@@ -66,7 +66,7 @@ export const newGuides: Guide[] = [
     line: 'How long photos take, and where to put them in the day',
     description:
       'How to plan a wedding day photo timeline around sunset: first look, family photos, portraits and a sample schedule, from a Los Angeles wedding photographer.',
-    cover: adamson[25],
+    cover: adamson[28],
     alt: 'A bride and her bridesmaids in bright dresses walking beside a pool under a tiled roof',
     published: '2026-12-22',
     parts: [
@@ -110,7 +110,7 @@ export const newGuides: Guide[] = [
             [['Millwick', '/blog/millwick-wedding-venue/']],
           ],
         ],
-        photo: millwick[59],
+        photo: millwick[44],
         alt: 'A bride and groom walking away hand in hand up a wide concrete ramp, in black and white',
       },
       {
@@ -660,7 +660,7 @@ export const newGuides: Guide[] = [
     line: 'What to look at, what to ask and what to get in writing',
     description:
       'How to choose a wedding photographer: why to ask for a full wedding, ten questions to ask on the call, what the contract should say and warning signs.',
-    cover: adamson[28],
+    cover: adamson[31],
     at: '50% 45%',
     alt: 'A bride by a tiled fireplace at the Adamson House in Malibu, her long veil spread over the floor',
     published: '2026-12-22',

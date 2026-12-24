@@ -16,6 +16,8 @@ export type Block =
 export type Story = {
   /** Goes under the title in place of "A wedding in…". */
   line?: string;
+  /** The day it first went up, on this site or an older version of it. */
+  published: string;
   /** The day the words last changed in a way a reader would notice. */
   updated?: string;
   slug: string;
@@ -47,17 +49,17 @@ export const photosOf = (story: Story) => story.body.flatMap((b) => (b.t === 'ph
 
 /** The photo that stands for a story in lists and at the top of its page. */
 const covers: Record<string, number> = {
-  'the-adamson-house-wedding': 28,
-  'la-venta-inn-wedding': 31,
-  'millwick-wedding-venue': 77,
+  'the-adamson-house-wedding': 31,
+  'la-venta-inn-wedding': 32,
+  'millwick-wedding-venue': 49,
   'smogshoppe-wedding': 18,
-  'wayfarers-chapel-wedding': 64,
+  'wayfarers-chapel-wedding': 60,
   'quail-ranch-wedding-simi-valley': 44,
   'virginia-country-club-wedding': 39,
-  'the-odonnell-house-wedding-palm-springs': 50,
+  'the-odonnell-house-wedding-palm-springs': 49,
   'meadowood-napa-valley-wedding': 11,
   'vasquez-rocks-engagement': 6,
-  'angeles-forest-engagement': 34,
+  'angeles-forest-engagement': 33,
   'what-is-boudoir-photography': 3,
 };
 export const coverOf = (story: Story): Photo | undefined => photosOf(story)[covers[story.slug] ?? 0];

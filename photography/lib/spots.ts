@@ -679,7 +679,7 @@ export const spots: Spot[] = [
       {
         h: 'Light',
         p: ['Mountains hide the sun early. Plan to be shooting two hours before sunset and treat anything after that as extra. Open ridges facing west keep the light longest.'],
-        photo: photosOf(story('angeles-forest-engagement'))[33],
+        photo: photosOf(story('angeles-forest-engagement'))[32],
         alt: 'A couple holding each other in a green clearing between the pines, with sun on the mountain behind',
       },
       {

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import vinexpo from '@/content/vinexpo.json';
-import { coverOf, film, galleries, maternity, stories } from '@/lib/content';
+import { film, galleries, maternity, photosOf, stories } from '@/lib/content';
 import { work } from '@/lib/commercial';
 import { newGuides } from '@/lib/guides';
 import { places } from '@/lib/places';
@@ -44,6 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...venues.map((v) => entry(venueHref(v.slug).slice(1), [v.cover], v.published)),
     ...newGuides.map((g) => entry(`guides/${g.slug}/`, [g.cover], g.published)),
     ...posts.map((p) => entry(`blog/${p.slug}/`, [p.cover], p.published)),
-    ...stories.map((s) => entry(`blog/${s.slug}/`, [coverOf(s)].filter((c) => c !== undefined), s.updated)),
+    ...stories.map((s) => entry(`blog/${s.slug}/`, photosOf(s), s.updated ?? s.published)),
   ];
 }

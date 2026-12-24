@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Byline from '@/components/Byline';
 import Data from '@/components/Data';
 import Kern from '@/components/Kern';
 import { LightFinder } from '@/components/Light';
@@ -9,7 +10,7 @@ import Questions from '@/components/Questions';
 import type { Guide } from '@/lib/guides';
 import { story } from '@/lib/places';
 import { located } from '@/lib/geo';
-import { crumbs, PERSON } from '@/lib/schema';
+import { AUTHOR, crumbs, PUBLISHER } from '@/lib/schema';
 import { photoUrl, SITE, type Photo } from '@/lib/site';
 
 type Props = {
@@ -83,6 +84,7 @@ export default function Article({ page, list: [name, base, back], near, about }:
         <p>
           <Link href={base}>{back}</Link>
         </p>
+        {base === '/blog/' && <Byline published={page.published} updated={page.updated} />}
       </div>
       {near && <More title="More places" of={near} />}
       {page.more && <MoreStories of={page.more.map(story)} />}
@@ -95,7 +97,8 @@ export default function Article({ page, list: [name, base, back], near, about }:
           image: photoUrl(cover),
           datePublished: page.published,
           ...(page.updated && { dateModified: page.updated }),
-          author: { '@id': PERSON },
+          author: AUTHOR,
+          publisher: PUBLISHER,
           about: about && { '@type': 'Place', name: about, ...located(page.slug) },
           mainEntityOfPage: { '@id': SITE + href },
         }}

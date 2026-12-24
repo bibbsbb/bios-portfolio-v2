@@ -95,6 +95,10 @@ export const crumbs = (...trail: [string, string][]) => {
   };
 };
 
+/** Who wrote a story or a guide. Google wants the name and a page about them, not only a pointer. */
+export const AUTHOR = { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', url: `${SITE}/about/` };
+export const PUBLISHER = { '@type': 'Organization', '@id': BUSINESS, name: 'Brandon Bibbins Photography', url: `${SITE}/` };
+
 /** Published work elsewhere that credits Brandon. It says who published it and who took the photos, nothing more. */
 export const published = (c: Clip) => ({
   '@type': 'Article',
