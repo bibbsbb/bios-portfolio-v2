@@ -42,6 +42,7 @@ export const nav = [
   { href: '/maternity-family/', label: 'Families' },
   { href: '/aerials/', label: 'Aerials' },
   { href: '/blog/', label: 'Stories' },
+  { href: '/press/', label: 'Press' },
   { href: '/about/', label: 'About' },
 ];
 

@@ -231,5 +231,19 @@ export const featured: { name: string; id?: string }[] = [
   { name: 'Inside Weddings' },
 ];
 
+/** The logos on the homepage, only from publications whose credit is on the press page. Files are public/press/<id>.webp, all black. */
+export const logos = [
+  { id: 'style-me-pretty', name: 'Style Me Pretty', w: 605, h: 180 },
+  { id: 'the-knot', name: 'The Knot', w: 812, h: 180 },
+  { id: 'edge', name: 'EDGE', w: 235, h: 83 },
+  { id: 'martha-blog', name: 'The Martha Blog', w: 84, h: 84 },
+  { id: '100-layer-cake', name: '100 Layer Cake', w: 479, h: 180 },
+  { id: 'the-black-tux', name: 'The Black Tux', w: 1128, h: 170 },
+  { id: 'chilled', name: 'Chilled', w: 817, h: 180 },
+  { id: 'voyage-la', name: 'Voyage LA', w: 530, h: 113 },
+  { id: 'santa-barbara-wedding', name: 'Santa Barbara Wedding', w: 586, h: 180 },
+  { id: 'popped', name: 'Popped', w: 773, h: 180 },
+];
+
 /** Where a page on this site has been published. */
 export const clipsFor = (href: string) => clips.filter((c) => c.here?.href === href && !c.elsewhere);

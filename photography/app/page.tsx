@@ -6,7 +6,7 @@ import Kern from '@/components/Kern';
 import Venues from '@/components/Venues';
 import Walk from '@/components/Walk';
 import Data from '@/components/Data';
-import { Press } from '@/components/Words';
+import { SeenIn } from '@/components/Words';
 import { coverOf, galleries, photosOf, stories, venueStories } from '@/lib/content';
 import { webPage } from '@/lib/schema';
 import { photoUrl, SITE } from '@/lib/site';
@@ -45,6 +45,7 @@ export default function Home() {
     <>
       <Intro />
       <Walk />
+      <SeenIn />
 
       <section className="veil">
         <Image src={photoUrl(veil)} alt="A bride under a veil lifted wide by the wind, in black and white" width={veil.w} height={veil.h} sizes="(max-aspect-ratio: 4 / 5) 170vw, 100vw" quality={82} />
@@ -101,7 +102,6 @@ export default function Home() {
         ))}
       </section>
 
-      <Press />
       <Data of={{ '@context': 'https://schema.org', ...webPage('Brandon Bibbins Photography', '/', { about: { '@id': `${SITE}/#business` } }) }} />
     </>
   );

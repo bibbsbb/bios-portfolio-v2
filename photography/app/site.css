@@ -1579,6 +1579,66 @@ html[data-intro='on'] .stage {
   text-underline-offset: 0.16em;
 }
 
+/* The logos of the publications, drifting past. Wider ones stand lower, so all of them look the same size. */
+.seen {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: var(--page);
+}
+.seen h2 {
+  color: var(--quiet);
+  font: 400 1rem/1.62 var(--text);
+  letter-spacing: 0;
+  text-align: center;
+}
+.seen-window {
+  display: flex;
+  margin-top: clamp(20px, 2.4vw, 36px);
+  overflow: hidden;
+}
+.seen ul {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: seen 70s linear infinite;
+}
+.seen-window:is(:hover, :focus-within) ul {
+  animation-play-state: paused;
+}
+.seen a {
+  display: block;
+  padding: 10px clamp(20px, 3.2vw, 56px);
+}
+.seen img {
+  display: block;
+  width: calc(clamp(72px, 6.6vw, 104px) * sqrt(var(--r)));
+  height: auto;
+}
+/* A solid seal weighs more than letters do. */
+.seen img[src*='martha'] {
+  width: clamp(56px, 4.8vw, 74px);
+}
+@keyframes seen {
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* Without motion they stand still, all in view. */
+@media (prefers-reduced-motion: reduce) {
+  .seen ul {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 14px;
+    animation: none;
+  }
+  .seen ul + ul {
+    display: none;
+  }
+}
+
 /* Press: each publication beside a photo, then the rest as a list. */
 .clips {
   display: grid;

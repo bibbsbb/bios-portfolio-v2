@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Kern from '@/components/Kern';
-import { featured } from '@/lib/press';
+import { featured, logos } from '@/lib/press';
 import { quotes } from '@/lib/site';
 
 export function Quotes({ show = quotes.length }: { show?: number }) {
@@ -30,6 +30,30 @@ export function Press() {
           </span>
         ))}
       </p>
+    </section>
+  );
+}
+
+/** The logos drift past in a loop. The second set only fills the loop, so it is hidden from screen readers and the keyboard. */
+export function SeenIn() {
+  return (
+    <section className="seen" aria-labelledby="seen">
+      <h2 id="seen">As seen in</h2>
+      <div className="seen-window">
+        {[false, true].map((copy) => (
+          <ul key={String(copy)} aria-hidden={copy || undefined} inert={copy}>
+            {logos.map(({ id, name, w, h }) => (
+              <li key={id}>
+                <Link href={`/press/#${id}`} tabIndex={copy ? -1 : undefined}>
+                  {/* Small, all one color and already compressed. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/press/${id}.webp`} alt={copy ? '' : name} width={w} height={h} loading="lazy" style={{ '--r': w / h } as React.CSSProperties} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </section>
   );
 }
