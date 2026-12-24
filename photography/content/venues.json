@@ -329,17 +329,59 @@
   "h": 2000,
   "c": "#9e9786"
  },
- "calamigos-veil": {
-  "src": "places/venues/calamigos-veil-f3cbd679.jpg",
-  "w": 1600,
-  "h": 1280,
-  "c": "#888888"
- },
  "calamigos-arbor": {
   "src": "places/venues/calamigos-arbor-d3618bd5.jpg",
   "w": 1600,
   "h": 1068,
   "c": "#757d42"
+ },
+ "calamigos-lawn": {
+  "src": "/images/weddings/calamigos-ranch-redwood-room-lawn.jpg",
+  "w": 1600,
+  "h": 1068,
+  "c": "#54604c"
+ },
+ "calamigos-hall": {
+  "src": "/images/weddings/calamigos-ranch-redwood-room-first-dance.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#ada598"
+ },
+ "calamigos-vows": {
+  "src": "/images/weddings/calamigos-ranch-pavilion-oak-ceremony.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#72796d"
+ },
+ "calamigos-tent": {
+  "src": "/images/weddings/calamigos-ranch-reception-tables.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#a4968d"
+ },
+ "calamigos-vines": {
+  "src": "/images/weddings/calamigos-ranch-vines-couple.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#949778"
+ },
+ "calamigos-path": {
+  "src": "/images/weddings/calamigos-ranch-garden-path.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#686c60"
+ },
+ "calamigos-drive": {
+  "src": "/images/weddings/calamigos-ranch-tree-lined-drive.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#878d73"
+ },
+ "calamigos-exit": {
+  "src": "/images/weddings/calamigos-ranch-sparkler-exit.jpg",
+  "w": 1600,
+  "h": 1067,
+  "c": "#3d3d3d"
  },
  "saddlerock-ceremony": {
   "src": "places/venues/saddlerock-ceremony-dc665947.jpg",

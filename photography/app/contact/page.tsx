@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Data from '@/components/Data';
-import ContactForm, { type BookingPhoto } from '@/components/ContactForm';
+import ContactForm from '@/components/ContactForm';
+import type { Slide } from '@/components/Slides';
 import { work } from '@/lib/commercial';
 import { galleries, photosOf } from '@/lib/content';
 import { story } from '@/lib/places';
@@ -15,37 +16,57 @@ export const metadata: Metadata = {
   openGraph: shareCrop('book-los-angeles-wedding-photographer-bride-veil', 'A bride in a veil, in profile against a bright window, in black and white'),
 };
 
-const from = (set: keyof typeof galleries, id: string, n: number, alt: string): BookingPhoto => {
-  const { src, w, h } = galleries[set].find((s) => s.id === id)!.photos[n];
-  return { url: photoUrl({ src }), w, h, alt };
+/** A photo from the galleries. `at` is the part to keep in view when it is cropped. */
+const from = (set: keyof typeof galleries, id: string, n: number, at?: string): Slide => {
+  const { src, w, h, alt = '' } = galleries[set].find((s) => s.id === id)!.photos[n];
+  return { url: photoUrl({ src }), w, h, alt, at };
 };
-
-const at = ({ src, w, h, alt }: (typeof work)[keyof typeof work]): BookingPhoto => ({ url: src, w, h, alt });
+const wedding = (n: number, i = 0, at?: string) => from('weddings', `set-${n}`, i, at);
+const family = (n: number, i = 0, at?: string) => from('families', `set-${n}`, i, at);
+const portrait = (n: number, i = 0, at?: string) => from('portraits', `shoot-${n}`, i, at);
+const job = ({ src, w, h, alt }: (typeof work)[keyof typeof work], at?: string): Slide => ({ url: src, w, h, alt, at });
+/** For a photo that is dark where the heading crosses it, so the letters there turn white. */
+const dark = (slide: Slide): Slide => ({ ...slide, dark: true });
 
 const bed = photosOf(story('what-is-boudoir-photography'))[3];
 
-// One photo for each kind of shoot in lib/shoots.ts. The first is the one the page opens with.
-const photos: Record<string, BookingPhoto> = {
-  Wedding: from('weddings', 'set-27', 0, 'A bride in a lace gown and veil, in profile against a bright window, in black and white'),
-  Engagement: from('weddings', 'set-13', 0, 'A man carrying his partner on his back on a sunlit canyon trail'),
-  'Family or maternity': from('families', 'set-6', 0, 'A mother walking through a garden with a toddler on her arm and her son by the hand'),
-  Boudoir: { url: photoUrl(bed), w: bed.w, h: bed.h, alt: 'A white bed beside a brick wall and a tall window' },
-  'Portrait or branding': from('portraits', 'shoot-2', 2, 'A woman with short silver hair in a black blazer, one hand on her hip'),
-  'Corporate headshots': from('portraits', 'shoot-36', 0, 'A woman in a blue silk shirt with her arms crossed, smiling'),
-  'Fashion or editorial': from('portraits', 'shoot-9', 0, 'A model in an oversized blazer, seated against a black backdrop, in black and white'),
-  Aerial: from('aerials', 'view-4', 2, 'The white wake of a boat on black water, from the air'),
-  'Event or party': at(work.tasting),
-  Product: at(work.wheel),
-  'Real estate': at(work.courtyard),
-  School: at(work.library),
-  Video: from('aerials', 'view-3', 0, 'Surfers waiting for a wave in gold and pink evening light, from the air'),
-  'Something else': from('portraits', 'shoot-26', 0, 'A dancer seen from behind with both arms raised, in black and white'),
+const velvet = portrait(69, 1);
+const redSuit = { ...portrait(31, 1), alt: 'A woman in a red suit smiling on a red velvet sofa' };
+const painter = portrait(5, 2);
+const veil = wedding(27);
+const lift = wedding(3, 2);
+const purple = dark(wedding(30));
+const laughing = dark(family(1));
+const gold = from('maternity', 'yellow', 0);
+const court = dark(portrait(21, 2));
+const leap = portrait(27);
+const woods = from('families', 'woods-1', 2);
+
+/** What the page opens with, before anyone picks a kind of shoot. */
+const opening = [velvet, lift, redSuit, woods, veil, painter, laughing, court, leap, purple];
+
+// The photos for each kind of shoot in lib/shoots.ts.
+const photos: Record<string, Slide[]> = {
+  Wedding: [veil, lift, dark(wedding(32, 1)), purple, wedding(28)],
+  Engagement: [wedding(13), wedding(2), wedding(14), wedding(10)],
+  'Family or maternity': [laughing, woods, gold, dark(family(6)), family(2, 2)],
+  Boudoir: [{ url: photoUrl(bed), w: bed.w, h: bed.h, alt: 'A white bed beside a brick wall and a tall window' }],
+  'Portrait or branding': [portrait(2, 2), redSuit, painter, portrait(16, 1), portrait(17, 1)],
+  'Corporate headshots': [portrait(36), portrait(12), portrait(49), portrait(16)],
+  'Fashion or editorial': [velvet, dark(portrait(9)), dark(portrait(8)), dark(portrait(64)), portrait(1, 1)],
+  Aerial: [dark(from('aerials', 'view-4', 2)), dark(from('aerials', 'view-4', 0)), dark(from('aerials', 'view-4', 1))],
+  'Event or party': [job(work.tasting), job(work.booth)],
+  Product: [dark(job(work.wheel)), job(work.bottles), job(work.headlight, '100% 50%'), job(work.cups)],
+  'Real estate': [job(work.courtyard), job(work.kitchen), job(work.fromAbove)],
+  School: [job(work.library), job(work.graduation)],
+  Video: [from('aerials', 'view-3', 0), dark(from('aerials', 'view-2', 0)), from('aerials', 'view-1', 0)],
+  'Something else': [portrait(26), portrait(7, 2), court, leap],
 };
 
 export default function Contact() {
   return (
     <>
-    <ContactForm photos={photos}>
+    <ContactForm opening={opening} photos={photos}>
       <h1>
         <span>Bookings</span>
       </h1>

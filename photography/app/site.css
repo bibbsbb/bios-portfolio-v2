@@ -2409,20 +2409,77 @@ html[data-intro='on'] .stage {
   background: #000;
   isolation: isolate;
 }
-/* The next photo fades in over the last one, which leaves only once it is covered. */
-.contact-photo img {
+/* Each photo slides over the last one, which is pushed a little way ahead of it. */
+.slides,
+.slides > span {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+.slides > span {
+  visibility: hidden;
+}
+.slides > [data-is] {
+  visibility: visible;
+}
+.slides > [data-is='now'] {
+  z-index: 1;
+}
+.slides img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0s 0.9s;
 }
-.contact-photo img[data-on='true'] {
-  z-index: 1;
-  opacity: 1;
-  transition: opacity 0.9s;
+.slides[data-way] > [data-is='now'] {
+  animation: slide-in 1.1s var(--slow) both;
+}
+.slides[data-way] > [data-is='now'] img {
+  animation: slide-settle 3.4s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.slides[data-way] > [data-is='was'] {
+  animation: slide-out 1.1s var(--slow) both;
+}
+.slides[data-way='up'] {
+  --from: 0 100%;
+  --to: 0 -32%;
+}
+.slides[data-way='across'] {
+  --from: 100% 0;
+  --to: -32% 0;
+}
+@keyframes slide-in {
+  from {
+    translate: var(--from);
+  }
+}
+@keyframes slide-out {
+  to {
+    translate: var(--to);
+  }
+}
+@keyframes slide-settle {
+  from {
+    scale: 1.14;
+  }
+}
+.slides button {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slides[data-way] > [data-is],
+  .slides[data-way] > [data-is] img {
+    animation: none;
+  }
 }
 .contact-side {
   min-width: 0;
@@ -2453,6 +2510,31 @@ html[data-intro='on'] .stage {
   inset: 0;
   color: #000;
   mix-blend-mode: saturation;
+}
+/* On a wide screen the letters are black or white on the photo, whichever reads best on the one in view. */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@media (min-width: 901px) {
+  .contact h1 {
+    --edge-of-photo: calc(17vw - clamp(40px, 5.4vw, 100px));
+    transition: --ink 0.5s 0.35s;
+  }
+  .contact:has([data-dark]) h1 {
+    --ink: #fff;
+  }
+  .contact h1 span {
+    background: linear-gradient(90deg, var(--ink) var(--edge-of-photo), #000 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    mix-blend-mode: normal;
+  }
+  .contact h1::after {
+    content: none;
+  }
 }
 .contact .big {
   max-width: 23em;
@@ -3206,8 +3288,18 @@ input[type='date']::-webkit-date-and-time-value {
     height: 60svh;
   }
   /* Keeps the faces in the frame when it is wide. */
-  .contact-photo img {
+  .slides {
+    top: 66px;
+  }
+  .slides img {
     object-position: 50% 8%;
+  }
+  /* The heading stands at the bottom, so the button moves to the top corner. */
+  .slides button {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
   }
   .contact-side {
     padding: 0 var(--edge) 88px;

@@ -30,6 +30,7 @@ const GREYSTONE_PHOTOS =
   'https://www.beverlyhills.org/departments/communityservices/cityparks/greystonemansiongardens/youreventatgreystone/noncommercialphotography';
 const LANGHAM = 'https://www.langhamhotels.com/en/the-langham/los-angeles/events/weddings/';
 const CALAMIGOS = 'https://www.calamigosevents.com/weddings';
+const REDWOOD = 'https://www.calamigosevents.com/venues/the-redwood-room';
 const PAVILION = 'https://www.calamigosevents.com/venues/the-pavilion';
 const SADDLEROCK = 'https://www.saddlerock-ranch.com/weddings-and-events';
 const FRANCISCAN = 'https://www.franciscangardens.com/faq/';
@@ -440,42 +441,76 @@ export const venues: Venue[] = [
     area: 'Malibu and the west side',
     line: 'Wedding photographer at Calamigos Ranch, Malibu',
     description:
-      'Calamigos Ranch wedding photos from two different parts of the Malibu ranch: the oak, the waterfall, the vines and the Ferris wheel, with light tips.',
+      'I started my wedding career at Calamigos Ranch in Malibu. See photos from the Redwood Room, the Pavilion, the vines and the Ferris wheel, with light tips.',
     cover: venuePhoto('calamigos-falls'),
     alt: 'A bride and groom kissing on a lawn in front of a rock waterfall at Calamigos Ranch',
     published,
+    updated: '2026-12-24',
     parts: [
-      { p: ['Calamigos is several venues on one ranch, and they don’t look alike. I have photographed weddings on two sides of it. Ask which space you are being shown, because the photos depend on it.'] },
       {
-        h: 'The waterfall side',
-        p: ['Tall trees, a wooden bridge and a lawn in front of the falls. The trees block the sun early, so it stays cool and even all afternoon.'],
-        photo: venuePhoto('calamigos-bridge'),
-        alt: 'A bride and groom on a wooden bridge under tall trees',
+        p: [
+          'I started my wedding career at Calamigos Ranch, and I have photographed a lot of weddings here. It is several venues on one ranch, each with its own ceremony site, and they don’t look alike.',
+          'These photos come from three weddings in two of those spaces, the Redwood Room and the Pavilion, and from the grounds around them. When you tour, ask which space you are standing in. The light and the backdrop change with each one.',
+        ],
       },
-      { photo: venuePhoto('calamigos-arbor'), alt: 'A chandelier hanging in a tunnel of green branches' },
-      { photo: venuePhoto('calamigos-veil'), alt: 'A bride and groom forehead to forehead under a veil, in black and white' },
       {
-        h: 'The oak',
-        p: [['At the Pavilion you marry under a wide old oak, with ivy behind you. It has room for up to 500.', [['the Pavilion', PAVILION]]]],
-        photo: venuePhoto('calamigos-oak'),
-        alt: 'White chairs and a white aisle under the long branch of an old oak',
+        h: 'The five wedding spaces on the ranch',
+        rows: [
+          ['The Redwood Room', 'Up to 250 guests. A lawn with a white arbor, and a white hall with tall windows'],
+          ['The Pavilion', 'Up to 500 guests. The ceremony is under a wide old oak'],
+          ['The Oak Room', 'Up to 160 guests. A stone waterfall and a pond'],
+          ['The Vineyards', 'Up to 250 guests. Outdoors, beside the vines'],
+          ['The Birchwood Room', 'Up to 120 guests. A stone waterfall under oak trees'],
+        ],
       },
+      { p: [['The guest numbers are the ranch’s own, from its website in December 2026.', [['its website', CALAMIGOS]]]] },
+      {
+        h: 'The Redwood Room',
+        p: [['The Redwood Room has a lawn with a white wooden arbor at one end and a rock waterfall close by. Tall trees shade much of it, with patches of sun coming through.', [['the Redwood Room', REDWOOD]]]],
+        photo: venuePhoto('calamigos-lawn'),
+        alt: 'Rows of white chairs on the Redwood Room lawn at Calamigos Ranch, facing a white wooden arbor',
+      },
+      { photo: venuePhoto('calamigos-bridge'), alt: 'A bride and groom on a wooden bridge under tall trees' },
+      {
+        p: ['The hall is white with wood beams and tall windows, so there is still daylight on the first dance if you start early.'],
+        photo: venuePhoto('calamigos-hall'),
+        alt: 'A first dance in the Redwood Room, a white hall with wood beams and tall windows',
+      },
+      {
+        h: 'The Pavilion',
+        p: [['At the Pavilion a brick aisle leads to a wide old oak, with ivy on the stone walls and lights hanging from the branches.', [['the Pavilion', PAVILION]]]],
+        photo: venuePhoto('calamigos-vows'),
+        alt: 'A couple kissing under a huge oak at the Pavilion, Calamigos Ranch, with their wedding party on both sides',
+      },
+      { photo: venuePhoto('calamigos-oak'), alt: 'White chairs and a white aisle under the long branch of an old oak' },
       { photo: venuePhoto('calamigos-ivy'), alt: 'A couple exchanging vows in front of a stone wall covered in ivy' },
+      { photo: venuePhoto('calamigos-tent'), alt: 'Round tables set for dinner under a draped ceiling, a chandelier and small lights' },
+      {
+        h: 'Around the ranch',
+        p: ['The best portraits are often a short walk from the ceremony: the vines, a path between clipped trees, the long drive with branches meeting overhead. Leave half an hour for it, and ask the ranch if you can use the grounds outside the space you rent.'],
+        photo: venuePhoto('calamigos-vines'),
+        alt: 'A bride and groom kissing between rows of grapevines',
+      },
+      { photo: venuePhoto('calamigos-path'), alt: 'A bride and groom walking hand in hand between round clipped trees and lavender' },
+      { photo: venuePhoto('calamigos-drive'), alt: 'A bride and groom on a long drive, the trees meeting over their heads' },
+      { photo: venuePhoto('calamigos-arbor'), alt: 'A chandelier hanging in a tunnel of green branches' },
       {
         h: 'The Ferris wheel and the lights',
-        p: ['Yes, there is a Ferris wheel. Five minutes there gives you something nobody else’s album has. After sunset, stand close to the string lights and let them blur.'],
+        p: ['Yes, there is a Ferris wheel. Give it five minutes. After sunset, stand close to the string lights and let them blur.'],
         photo: venuePhoto('calamigos-wheel'),
         alt: 'A bride and groom kissing in front of a small Ferris wheel',
       },
       { photo: venuePhoto('calamigos-lights'), alt: 'A couple close together at dusk with string lights glowing beside them' },
+      { photo: venuePhoto('calamigos-exit'), alt: 'A bride and groom leaving under an arch of lights while guests hold sparklers, in black and white' },
       {
         h: 'Good to know',
-        list: ['Each ceremony site has an indoor hall with a fireplace beside it.', 'Dressing rooms open two hours before the ceremony, so do hair and makeup somewhere else.', 'Bring a wrap. The hills get cold after dark.'],
+        list: ['The ranch says each ceremony site has an indoor hall with a fireplace beside it. If you are looking at the Vineyards, ask where that hall is.', 'Dressing rooms open two hours before the ceremony, so do hair and makeup somewhere else.', 'Bring a wrap. The hills get cold after dark.'],
         p: [['The first two are from the ranch’s wedding page, December 2026.', [['wedding page', CALAMIGOS]]]],
       },
     ],
     questions: [
-      { q: 'Which part of Calamigos is best for photos?', a: 'The oak for the ceremony, the waterfall side for portraits. Ask if you can use the grounds outside the space you rent.' },
+      { q: 'Have you photographed weddings at Calamigos Ranch before?', a: 'Yes, many. The ones on this page were in the Redwood Room and the Pavilion.' },
+      { q: 'Which part of Calamigos is best for photos?', a: 'The Pavilion’s oak for the ceremony, the vines and the trees by the Redwood Room for portraits.' },
       { q: 'Is there a sunset view?', a: 'Not one I would count on. The trees and hills hide the sun early, so plan portraits about two hours before the listed sunset.' },
     ],
     near: ['saddlerock-ranch', 'the-adamson-house-wedding'],

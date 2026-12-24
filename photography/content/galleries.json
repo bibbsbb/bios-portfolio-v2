@@ -1618,6 +1618,33 @@
    ]
   },
   {
+   "id": "set-32",
+   "paper": "#8a8a63",
+   "photos": [
+    {
+     "src": "/images/weddings/bride-groom-tall-trees-footbridge.jpg",
+     "w": 1600,
+     "h": 2400,
+     "c": "#8e8963",
+     "alt": "A bride and groom hand in hand on a small wooden footbridge under very tall trees"
+    },
+    {
+     "src": "/images/weddings/bride-groom-forest-bouquet-black-and-white.jpg",
+     "w": 1600,
+     "h": 1280,
+     "c": "#323232",
+     "alt": "A bride and groom forehead to forehead in a dark forest, her bouquet over his shoulder, in black and white"
+    },
+    {
+     "src": "/images/weddings/groom-twirling-bride-stone-arch.jpg",
+     "w": 1600,
+     "h": 2394,
+     "c": "#242215",
+     "alt": "A groom twirling his bride in a patch of sun under a great dark arch"
+    }
+   ]
+  },
+  {
    "id": "set-29",
    "paper": "#2d3f7a",
    "photos": [
