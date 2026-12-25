@@ -45,6 +45,15 @@ export const nav = [
   { href: '/about/', label: 'About' },
 ];
 
+/** The studio, written exactly as on the Google listing. In the footer and in the structured data. */
+export const STUDIO = {
+  street: '516 N Sepulveda Blvd #114',
+  city: 'Manhattan Beach',
+  state: 'CA',
+  zip: '90266',
+  map: 'https://www.google.com/maps/search/?api=1&query=Brandon+Bibbins+Photography%2C+516+N+Sepulveda+Blvd+%23114%2C+Manhattan+Beach%2C+CA+90266',
+};
+
 export const social = [
   { href: 'https://www.facebook.com/bibbsphoto', label: 'Facebook' },
   { href: 'https://www.pinterest.com/brandonbibbins/', label: 'Pinterest' },

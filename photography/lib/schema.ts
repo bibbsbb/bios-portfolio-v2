@@ -2,7 +2,7 @@ import { located } from '@/lib/geo';
 import { sharedWith, takenAt } from '@/lib/photo-places';
 import { places } from '@/lib/places';
 import type { Clip } from '@/lib/press';
-import { photoUrl, SITE, social, type Photo, type PhotoSet } from '@/lib/site';
+import { photoUrl, SITE, social, STUDIO, type Photo, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
 const BUSINESS = `${SITE}/#business`;
@@ -37,13 +37,12 @@ export const site = {
       description: 'Wedding, family, portrait, fashion and editorial photographer in Los Angeles and the South Bay.',
       url: `${SITE}/`,
       image: `${SITE}/og.jpg`,
-      // Written exactly as on the Google listing. By the owner's choice it is only here, not on a page.
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '516 N Sepulveda Blvd #114',
-        addressLocality: 'Manhattan Beach',
-        addressRegion: 'CA',
-        postalCode: '90266',
+        streetAddress: STUDIO.street,
+        addressLocality: STUDIO.city,
+        addressRegion: STUDIO.state,
+        postalCode: STUDIO.zip,
         addressCountry: 'US',
       },
       areaServed: places.map((p) => ({

@@ -3237,6 +3237,16 @@ input[type='date']::-webkit-date-and-time-value {
 .foot-links :is(nav a, p) {
   padding: 5px 0;
 }
+/* The address, very small, right under the copyright line. */
+.foot-links .foot-at {
+  margin-top: -14px;
+  padding: 0;
+  font-size: 0.75rem;
+}
+.foot-at a {
+  display: inline-block;
+  padding: 4px 0;
+}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .letters {

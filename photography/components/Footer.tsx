@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Letters } from '@/components/Mark';
 import Year from '@/components/Year';
 import { places } from '@/lib/places';
+import { STUDIO } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -31,6 +32,11 @@ export default function Footer() {
             <Link href="/photoshoot-locations/">Photoshoot locations</Link>
           </nav>
           <p>© <Year built={new Date().getFullYear()} /> Brandon Bibbins Photography</p>
+          <p className="foot-at">
+            <a href={STUDIO.map}>
+              {STUDIO.street}, {STUDIO.city}, {STUDIO.state}&nbsp;{STUDIO.zip}
+            </a>
+          </p>
         </div>
       </div>
     </footer>
