@@ -665,10 +665,6 @@ html[data-intro='on'] .stage {
   .line {
     opacity: clamp(0, (1.4 - var(--d)) * 4, 1);
   }
-  /* The bride stands left of the middle of the picture. */
-  .veil img {
-    object-position: 38% 50%;
-  }
 }
 /* Without motion the opening is simply the cover. */
 @media (prefers-reduced-motion: reduce) {
@@ -1488,6 +1484,29 @@ html[data-intro='on'] .stage {
 .veil-ask:hover {
   background: #000;
   color: #fff;
+}
+/* The home page: a wide photo of the kiss, and an upright one on phones. The foot is darkened so the white letters read over the dress. */
+.kiss-tall {
+  display: none;
+}
+.kiss::before {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.62) 75%);
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 4 / 5) {
+  .kiss-wide {
+    display: none;
+  }
+  .kiss-tall {
+    display: block;
+  }
+  .kiss::before {
+    inset: 38% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.7) 60%);
+  }
 }
 /* The whole picture is the link. */
 .veil h2 a::after {

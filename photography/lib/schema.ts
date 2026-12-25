@@ -37,6 +37,15 @@ export const site = {
       description: 'Wedding, family, portrait, fashion and editorial photographer in Los Angeles and the South Bay.',
       url: `${SITE}/`,
       image: `${SITE}/og.jpg`,
+      // Written exactly as on the Google listing. By the owner's choice it is only here, not on a page.
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '516 N Sepulveda Blvd #114',
+        addressLocality: 'Manhattan Beach',
+        addressRegion: 'CA',
+        postalCode: '90266',
+        addressCountry: 'US',
+      },
       areaServed: places.map((p) => ({
         '@type': ['Palos Verdes', 'South Bay'].includes(p.name) ? 'Place' : 'City',
         name: `${p.name}, California`,

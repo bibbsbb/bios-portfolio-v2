@@ -30,11 +30,15 @@ function Plate({ id, alt, sizes, ...from }: PlateProps) {
 }
 
 export default function Home() {
+  // Kia and Sean kissing: the wide photo, and the upright one from the same moment for phones.
+  const palmSprings = photosOf(stories.find((s) => s.slug === 'the-odonnell-house-wedding-palm-springs')!);
+  const [wide, tall] = [palmSprings[50], palmSprings[48]];
+
   const venues = venueStories.flatMap((s) => {
-    const cover = coverOf(s);
+    // Their cover is the kiss above, so the list shows them by the palm instead.
+    const cover = s.slug === 'the-odonnell-house-wedding-palm-springs' ? palmSprings[24] : coverOf(s);
     return cover && s.name && s.place ? [{ slug: s.slug, name: s.name, place: s.place, cover }] : [];
   });
-  const veil = photosOf(stories.find((s) => s.slug === 'the-adamson-house-wedding')!)[33];
 
   const others = [
     { href: '/maternity-family/', name: 'Families', photo: galleries.families[0].photos[0], alt: 'An expecting couple sitting close in warm window light, both laughing' },
@@ -47,8 +51,9 @@ export default function Home() {
       <Walk />
       <SeenIn />
 
-      <section className="veil">
-        <Image src={photoUrl(veil)} alt="A bride under a veil lifted wide by the wind, in black and white" width={veil.w} height={veil.h} sizes="(max-aspect-ratio: 4 / 5) 170vw, 100vw" quality={82} />
+      <section className="veil kiss">
+        <Image className="kiss-wide" src={photoUrl(wide)} alt="A bride and groom kissing in a desert garden, her long veil blowing across the grass beside bright pink bougainvillea" width={wide.w} height={wide.h} sizes="100vw" quality={82} />
+        <Image className="kiss-tall" src={photoUrl(tall)} alt="A bride and groom kissing between a stone wall and bright pink bougainvillea, her veil and train spread on the grass" width={tall.w} height={tall.h} sizes="100vw" quality={82} />
         <h2>
           <Link href="/weddings/">
             <Kern>Weddings</Kern>
