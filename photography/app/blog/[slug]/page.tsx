@@ -16,6 +16,7 @@ import { coverOf, photosOf, stories, venueStories, type Block } from '@/lib/cont
 import { decks } from '@/lib/decks';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
+import { changed } from '@/lib/changed';
 import { located } from '@/lib/geo';
 import { clipsFor } from '@/lib/press';
 import { AUTHOR, crumbs, pictures, published, PUBLISHER } from '@/lib/schema';
@@ -221,9 +222,10 @@ export default async function StoryPage({ params }: Props) {
             </Link>
           </p>
         )}
-        <Byline photos={!isGuide} shared={story.shared} published={story.published} updated={story.updated} />
+        {!isGuide && <Byline photos shared={story.shared} published={story.published} />}
       </div>
       <MoreStories of={next} />
+      {isGuide && <Byline published={story.published} updated={changed(`/blog/${slug}/`)} />}
       <Data
         of={{
           '@context': 'https://schema.org',
@@ -234,7 +236,7 @@ export default async function StoryPage({ params }: Props) {
           url: `${SITE}/blog/${slug}/`,
           mainEntityOfPage: { '@id': `${SITE}/blog/${slug}/` },
           datePublished: story.published,
-          ...(story.updated && { dateModified: story.updated }),
+          dateModified: changed(`/blog/${slug}/`),
           ...(press.length && { citation: press.map(published) }),
           // Meadowood's story covers two resorts. The point is Meadowood's.
           about: story.name ? { '@type': 'Place', name: slug === 'meadowood-napa-valley-wedding' ? 'Meadowood Napa Valley' : story.name, ...located(slug) } : undefined,

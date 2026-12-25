@@ -18,8 +18,6 @@ export type Story = {
   line?: string;
   /** The day it first went up, on this site or an older version of it. */
   published: string;
-  /** The day the words last changed in a way a reader would notice. */
-  updated?: string;
   slug: string;
   kind: 'wedding' | 'engagement' | 'guide';
   title: string;

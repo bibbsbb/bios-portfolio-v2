@@ -2305,6 +2305,11 @@ html[data-intro='on'] .stage {
 .story-body > * + .byline {
   margin-top: 2.6em;
 }
+/* The dates, last on the page, as small as the address in the footer. */
+.story > .byline {
+  padding: var(--air) var(--edge) 0;
+  font-size: 0.75rem;
+}
 .story-body dl {
   display: grid;
   gap: 0.35em;

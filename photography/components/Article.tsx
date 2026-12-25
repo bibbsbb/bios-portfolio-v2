@@ -9,6 +9,7 @@ import MoreStories, { More } from '@/components/MoreStories';
 import Questions from '@/components/Questions';
 import type { Guide } from '@/lib/guides';
 import { story } from '@/lib/places';
+import { changed } from '@/lib/changed';
 import { located } from '@/lib/geo';
 import { AUTHOR, crumbs, pictures, PUBLISHER } from '@/lib/schema';
 import { photoUrl, SITE, type Photo } from '@/lib/site';
@@ -84,10 +85,10 @@ export default function Article({ page, list: [name, base, back], near, about }:
         <p>
           <Link href={base}>{back}</Link>
         </p>
-        {base === '/blog/' && <Byline published={page.published} updated={page.updated} />}
       </div>
       {near && <More title="More places" of={near} />}
       {page.more && <MoreStories of={page.more.map(story)} />}
+      {base === '/blog/' && <Byline published={page.published} updated={changed(href)} />}
       <Data
         of={{
           '@context': 'https://schema.org',
@@ -96,7 +97,7 @@ export default function Article({ page, list: [name, base, back], near, about }:
           description: page.description,
           image: photoUrl(cover),
           datePublished: page.published,
-          ...(page.updated && { dateModified: page.updated }),
+          dateModified: changed(href),
           author: AUTHOR,
           publisher: PUBLISHER,
           about: about && { '@type': 'Place', name: about, ...located(page.slug) },

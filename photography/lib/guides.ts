@@ -29,7 +29,6 @@ export type Guide = {
   at?: string;
   alt: string;
   published: string;
-  updated?: string;
   parts: GuidePart[];
   questions: Question[];
   /** Wedding stories to show at the end, or the gallery that fits better. */

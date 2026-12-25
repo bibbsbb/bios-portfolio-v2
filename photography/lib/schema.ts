@@ -1,3 +1,4 @@
+import { changed } from '@/lib/changed';
 import { located } from '@/lib/geo';
 import { sharedWith, takenAt } from '@/lib/photo-places';
 import { places } from '@/lib/places';
@@ -87,6 +88,7 @@ export const webPage = (name: string, path: string, more: object = {}) => ({
   url: SITE + path,
   name,
   isPartOf: { '@id': WEBSITE },
+  dateModified: changed(path),
   ...more,
 });
 

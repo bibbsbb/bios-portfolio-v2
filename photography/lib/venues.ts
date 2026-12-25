@@ -452,7 +452,6 @@ export const venues: Venue[] = [
     cover: venuePhoto('calamigos-falls'),
     alt: 'A bride and groom kissing on a lawn in front of a rock waterfall at Calamigos Ranch',
     published,
-    updated: '2026-12-24',
     parts: [
       {
         p: [
