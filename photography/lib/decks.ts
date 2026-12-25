@@ -59,7 +59,7 @@ const across = (k: number, of: number): Shown['part'] => [k / of + (k ? 0.003 : 
 export const decks: Record<string, DeckPlan> = {
   'la-arboretum-wedding': {
     names: ['Sydney', 'Jason'],
-    line: 'Los Angeles Arboretum, October 17, 2025',
+    line: 'Los Angeles Arboretum',
     closing: 'Thank you',
     slides: [
       { kind: 'cover', chapter: 'Sydney and Jason', light: 'wide', photos: [{ n: 51, at: '50% 70%', tall: '45% 50%' }] },
@@ -100,7 +100,7 @@ export const decks: Record<string, DeckPlan> = {
 
   'tivoli-italian-villa-wedding-fallbrook': {
     names: ['Maiya', 'Sean'],
-    line: 'Tivoli Italian Villa, Fallbrook, June\u00a026,\u00a02021',
+    line: 'Tivoli Italian Villa, Fallbrook',
     closing: 'Thank you',
     slides: [
       { kind: 'cover', low: true, chapter: 'Maiya and Sean', light: 'always', photos: [{ n: 53, at: '50% 60%', tall: '49% 50%' }] },
@@ -148,7 +148,7 @@ export const decks: Record<string, DeckPlan> = {
 
   'the-adamson-house-wedding': {
     names: ['Amber', 'Nick'],
-    line: 'The Adamson House, Malibu, August 4, 2019',
+    line: 'The Adamson House, Malibu',
     closing: 'Thank you',
     slides: [
       { kind: 'cover', chapter: 'Amber and Nick', photos: [{ n: 78, at: '50% 72%', tall: '50% 50%' }] },
@@ -211,7 +211,7 @@ export const decks: Record<string, DeckPlan> = {
 
   'the-odonnell-house-wedding-palm-springs': {
     names: ['Kia', 'Sean'],
-    line: 'The O’Donnell House, Palm\u00a0Springs, March\u00a012,\u00a02022',
+    line: 'The O’Donnell House, Palm\u00a0Springs',
     closing: 'Thank you',
     slides: [
       { kind: 'cover', chapter: 'Kia and Sean', light: 'always', photos: [{ n: 50, at: '50% 60%', tall: '47% 50%' }] },
