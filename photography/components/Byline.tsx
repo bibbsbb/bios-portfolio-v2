@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { longDate } from '@/lib/dates';
 
 /** Who made it and when. A couple's story shows no dates: Brandon does not want them there. */
-export default function Byline({ photos, published, updated }: { photos?: boolean; published: string; updated?: string }) {
+export default function Byline({ photos, shared, published, updated }: { photos?: boolean; shared?: string; published: string; updated?: string }) {
   if (photos)
     return (
       <p className="byline">
-        Photographed by <Link href="/about/">Brandon Bibbins</Link>.
+        Photographed by {shared && `${shared} and `}
+        <Link href="/about/">Brandon Bibbins</Link>.
       </p>
     );
   return (

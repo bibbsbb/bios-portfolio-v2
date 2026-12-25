@@ -131,6 +131,11 @@ for (const s of stories) {
   }
 }
 
+const alsoBy = new Map(stories.flatMap((s) => (s.shared ? photosOf(s).map((p) => [p.src, s.shared!] as const) : [])));
+
+/** The other studio a photo is credited to, on any page that shows it. */
+export const sharedWith = (src: string) => alsoBy.get(src);
+
 /** The place a photo was taken, as data. Nothing when it is not known. */
 export function takenAt(src: string) {
   const file = src.split('/').pop()!;

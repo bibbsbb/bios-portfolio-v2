@@ -38,6 +38,8 @@ export default function Chat() {
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
   const [gone, setGone] = useState(false);
+  // The page being read downward, if any.
+  const [reading, setReading] = useState('');
   const [name, setName] = useState('');
   const [said, setSaid] = useState<Said>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'invalid' | 'failed'>('idle');
@@ -65,6 +67,26 @@ export default function Chat() {
     };
   }, [path]);
 
+  // The tab leaves the photos alone on the way down and comes back on the way up. Slides settle by up to half a step
+  // either way once the scrolling stops, so there it takes more than that to count as a turn.
+  useEffect(() => {
+    let turn = scrollY;
+    let down = false;
+    const deck = document.querySelector('.deck');
+    const move = () => {
+      const y = scrollY;
+      if (down ? y > turn : y < turn) turn = y;
+      const slides = deck && deck.getBoundingClientRect().bottom > innerHeight;
+      if (y > 40 && Math.abs(y - turn) < (slides ? innerHeight * 0.35 : 60)) return;
+      if (y <= 40 && !down) return;
+      down = y > 40 && y > turn;
+      turn = y;
+      setReading(down ? path : '');
+    };
+    addEventListener('scroll', move, { passive: true });
+    return () => removeEventListener('scroll', move);
+  }, [path]);
+
   // Each new question takes the focus and stays in view.
   useEffect(() => {
     const el = panel.current;
@@ -83,6 +105,7 @@ export default function Chat() {
   };
   const hide = () => {
     setOpen(false);
+    setReading('');
     requestAnimationFrame(() => tab.current?.focus({ preventScroll: true }));
   };
   const say = (text: string) => setSaid({ ...said, [step]: text });
@@ -126,7 +149,7 @@ export default function Chat() {
   }
 
   return (
-    <aside className="chat" aria-label="Booking" data-open={open} data-away={away && !open}>
+    <aside className="chat" aria-label="Booking" data-open={open} data-away={(away || reading === path) && !open}>
       <div className="chat-bar">
         <button ref={tab} className="chat-tab" type="button" aria-expanded={open} aria-controls="chat" onClick={open ? hide : show}>
           {BOOKING} <span>Book now</span>

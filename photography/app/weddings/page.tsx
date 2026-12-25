@@ -209,7 +209,7 @@ export default function Weddings() {
         <Spread
           shape="wide"
           label="Napa Valley"
-          pics={[scene('meadowood-napa-valley-wedding', 10, 'A wedding ceremony on a wide lawn under very tall trees at Meadowood in Napa Valley', '50% 70%')]}
+          pics={[scene('meadowood-napa-valley-wedding', 44, 'A wedding ceremony on a wide lawn under very tall trees at Meadowood in Napa Valley', '50% 70%')]}
         />
         <Spread
           shape="wide"

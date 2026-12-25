@@ -27,6 +27,8 @@ export type Story = {
   place: string | null;
   description: string;
   photoCount: number;
+  /** A second studio the photos belong to as well. */
+  shared?: string;
   body: Block[];
 };
 
@@ -59,7 +61,7 @@ const covers: Record<string, number> = {
   'quail-ranch-wedding-simi-valley': 45,
   'virginia-country-club-wedding': 39,
   'the-odonnell-house-wedding-palm-springs': 50,
-  'meadowood-napa-valley-wedding': 11,
+  'meadowood-napa-valley-wedding': 53,
   'vasquez-rocks-engagement': 6,
   'angeles-forest-engagement': 33,
   'what-is-boudoir-photography': 3,

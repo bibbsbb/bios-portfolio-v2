@@ -198,7 +198,7 @@ export default async function StoryPage({ params }: Props) {
             </Link>
           </p>
         )}
-        <Byline photos={!isGuide} published={story.published} updated={story.updated} />
+        <Byline photos={!isGuide} shared={story.shared} published={story.published} updated={story.updated} />
       </div>
       <MoreStories of={next} />
       <Data

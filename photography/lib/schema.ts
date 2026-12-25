@@ -1,5 +1,5 @@
 import { located } from '@/lib/geo';
-import { takenAt } from '@/lib/photo-places';
+import { sharedWith, takenAt } from '@/lib/photo-places';
 import { places } from '@/lib/places';
 import type { Clip } from '@/lib/press';
 import { photoUrl, SITE, social, type Photo, type PhotoSet } from '@/lib/site';
@@ -125,17 +125,22 @@ export const service = (name: string, path: string) => ({
 type Shot = Omit<Photo, 'c'>;
 
 /** One photo: the file, the same words as its alt text, who took it, and where, if that is known. */
-export const image = (p: Shot, alt = p.alt) => ({
-  '@type': 'ImageObject',
-  contentUrl: new URL(photoUrl(p), SITE).href,
-  width: p.w,
-  height: p.h,
-  caption: alt,
-  creditText: 'Brandon Bibbins',
-  copyrightNotice: 'Brandon Bibbins Photography',
-  creator: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' },
-  contentLocation: takenAt(p.src),
-});
+export const image = (p: Shot, alt = p.alt) => {
+  const me = { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' };
+  const other = sharedWith(p.src);
+  return {
+    '@type': 'ImageObject',
+    contentUrl: new URL(photoUrl(p), SITE).href,
+    width: p.w,
+    height: p.h,
+    caption: alt,
+    creditText: other ? `${other} and Brandon Bibbins` : 'Brandon Bibbins',
+    // Which of the two took a shared photo is not on record, so it claims no copyright.
+    ...(!other && { copyrightNotice: 'Brandon Bibbins Photography' }),
+    creator: other ? [{ '@type': 'Organization', name: other }, me] : me,
+    contentLocation: takenAt(p.src),
+  };
+};
 
 /** The photos on a gallery page. */
 export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
