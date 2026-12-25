@@ -25,6 +25,15 @@ const POINTS: Record<string, [lat: number, lon: number]> = {
   'vasquez-rocks': [34.4885, -118.3215],
   'angeles-national-forest': [34.3213, -117.9615],
   'imperial-sand-dunes': [32.9982, -115.0523],
+  'leo-carrillo': [34.061, -118.9328],
+  'abalone-cove': [33.7438, -118.3813],
+  'point-vicente': [33.7419, -118.4107],
+  'veterans-park': [33.8374, -118.3893],
+  'wilderness-park': [33.8302, -118.3742],
+  'hermosa-pier': [33.8616, -118.4037],
+  'dodger-stadium': [34.0736, -118.2398],
+  terranea: [33.7398, -118.3978],
+  'los-verdes': [33.7547, -118.4012],
   // Wedding venues
   'neighborhood-church-palos-verdes': [33.8014, -118.3989],
   'redondo-beach-historic-library': [33.8376, -118.3896],
@@ -41,6 +50,7 @@ const POINTS: Record<string, [lat: number, lon: number]> = {
   'hilton-santa-barbara-beachfront': [34.4171, -119.6757],
   // Stories
   'la-arboretum-wedding': [34.1433, -118.0527],
+  'tivoli-italian-villa-wedding-fallbrook': [33.3886, -117.1715],
   'the-adamson-house-wedding': [34.0345, -118.6805],
   'la-venta-inn-wedding': [33.7951, -118.4],
   'millwick-wedding-venue': [34.0442, -118.2368],

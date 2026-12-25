@@ -1,7 +1,8 @@
 import { located } from '@/lib/geo';
+import { takenAt } from '@/lib/photo-places';
 import { places } from '@/lib/places';
 import type { Clip } from '@/lib/press';
-import { photoUrl, SITE, social, type PhotoSet } from '@/lib/site';
+import { photoUrl, SITE, social, type Photo, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
 const BUSINESS = `${SITE}/#business`;
@@ -121,14 +122,40 @@ export const service = (name: string, path: string) => ({
   areaServed: places.map((p) => `${p.name}, California`),
 });
 
-/** The photos on a gallery page, with the same words as their alt text. */
+type Shot = Omit<Photo, 'c'>;
+
+/** One photo: the file, the same words as its alt text, who took it, and where, if that is known. */
+export const image = (p: Shot, alt = p.alt) => ({
+  '@type': 'ImageObject',
+  contentUrl: new URL(photoUrl(p), SITE).href,
+  width: p.w,
+  height: p.h,
+  caption: alt,
+  creditText: 'Brandon Bibbins',
+  copyrightNotice: 'Brandon Bibbins Photography',
+  creator: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' },
+  contentLocation: takenAt(p.src),
+});
+
+/** The photos on a gallery page. */
 export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
   '@context': 'https://schema.org',
   '@type': 'ImageGallery',
   name,
   url: SITE + path,
   author: { '@id': PERSON },
-  image: sets.flatMap((s) =>
-    s.photos.map((p) => ({ '@type': 'ImageObject', contentUrl: new URL(photoUrl(p), SITE).href, width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins', copyrightNotice: 'Brandon Bibbins Photography', creator: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' } })),
-  ),
+  image: sets.flatMap((s) => s.photos.map((p) => image(p))),
 });
+
+/** The photos on any other page. One with no words of its own uses the ones kept with the photo. */
+export const pictures = (photos: { photo?: Shot; alt?: string }[]) => {
+  const seen = new Set<string>();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': photos.flatMap(({ photo, alt }) => {
+      if (!photo || seen.has(photo.src)) return [];
+      seen.add(photo.src);
+      return [image(photo, alt)];
+    }),
+  };
+};

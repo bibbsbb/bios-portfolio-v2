@@ -838,7 +838,7 @@ export const venues: Venue[] = [
   },
 ];
 
-type Entry = { slug: string; name: string; place: string; area: Area; cover: Photo; href: string };
+type Entry = { slug: string; name: string; place: string; area: Area; cover: Photo; alt?: string; href: string };
 
 /** Weddings that already have a full story. */
 const told: [slug: string, area: Area][] = [
@@ -849,12 +849,13 @@ const told: [slug: string, area: Area][] = [
   ['the-adamson-house-wedding', 'Malibu and the west side'],
   ['quail-ranch-wedding-simi-valley', 'Further out'],
   ['the-odonnell-house-wedding-palm-springs', 'Further out'],
+  ['tivoli-italian-villa-wedding-fallbrook', 'Further out'],
   ['meadowood-napa-valley-wedding', 'Further out'],
 ];
 
 /** Every venue in the list: the pages above, then the stories. */
 export const venueList: Entry[] = [
-  ...venues.map(({ slug, name, place, area, cover }) => ({ slug, name, place, area, cover, href: venueHref(slug) })),
+  ...venues.map(({ slug, name, place, area, cover, alt }) => ({ slug, name, place, area, cover, alt, href: venueHref(slug) })),
   ...told.map(([slug, area]) => {
     const s = story(slug);
     return { slug, name: s.name!, place: s.place!, area, cover: coverOf(s)!, href: `/blog/${slug}/` };

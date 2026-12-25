@@ -48,10 +48,10 @@ export default function Slides({ photos, stop }: { photos: Slide[]; stop?: boole
   return (
     <div className="slides" ref={box} data-dark={now.dark || undefined} data-way={count === 0 ? undefined : count % 2 ? 'up' : 'across'}>
       {shown.map((p) => (
-        <span key={p.url} data-is={p.url === now.url ? 'now' : p.url === was?.url ? 'was' : undefined}>
+        <span key={p.url} aria-hidden={p.url !== now.url || undefined} data-is={p.url === now.url ? 'now' : p.url === was?.url ? 'was' : undefined}>
           <Image
             src={p.url}
-            alt={p.url === now.url ? p.alt : ''}
+            alt={p.alt}
             width={p.w}
             height={p.h}
             sizes="(max-width: 900px) 100vw, 46vw"

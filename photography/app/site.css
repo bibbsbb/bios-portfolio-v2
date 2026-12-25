@@ -3475,3 +3475,883 @@ input[type='date']::-webkit-date-and-time-value {
     animation-delay: 0s !important;
   }
 }
+
+/* A story told slide by slide. First, how it looks as an ordinary page, for someone who has asked for less motion
+   or has scripts off. Then the slides. components/Deck.tsx sets, for each one: --e as it arrives, --x as the next one
+   covers it, --q how far through its own photos it is, --w as its words come up. All go from 0 to 1. */
+.deck .ph {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: #f1f0ef;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.deck .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at, 50% 50%);
+}
+/* One view out of a photo that joins several. It fills its place the way object-fit: cover does. */
+.deck .ph[data-part] {
+  container-type: size;
+}
+.deck .ph[data-part] img {
+  --cx: var(--ax);
+  --cy: var(--ay);
+  --iw: max(100cqw, 100cqh * var(--r));
+  --ih: calc(var(--iw) / var(--r));
+  position: absolute;
+  top: calc((100cqh - var(--ih)) * var(--cy) - var(--ih) * var(--py) / var(--ph));
+  left: calc((100cqw - var(--iw)) * var(--cx) - var(--iw) * var(--px) / var(--pw));
+  width: calc(var(--iw) / var(--pw));
+  max-width: none;
+  height: calc(var(--ih) / var(--ph));
+  object-fit: fill;
+}
+.leaf {
+  position: relative;
+  background: var(--page);
+}
+.leaf[data-black] {
+  background: #000;
+  color: #fff;
+}
+.leaf-words {
+  padding: clamp(48px, 7vw, 120px) var(--edge);
+}
+.leaf-words h2 {
+  font-size: clamp(2.3rem, 4.7vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.leaf-words p {
+  max-width: 34rem;
+  margin-top: 1.2em;
+  text-wrap: pretty;
+}
+.leaf-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  gap: 8px;
+}
+.leaf-photos .ph {
+  position: relative;
+  aspect-ratio: var(--r);
+}
+/* Without the slides, photos side by side come out the same height, so a tall one leaves no gap beside it. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .leaf:not(.leaf-cover) .leaf-photos {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .leaf:not(.leaf-cover) .ph {
+    flex: var(--r) 1 calc(var(--r) * 420px);
+  }
+}
+.leaf-cover {
+  height: 100svh;
+  color: #fff;
+}
+.leaf-cover :is(.leaf-in, .leaf-photos, .ph) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.leaf-cover h1 {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--edge) + 36px);
+  font-size: min(8.7vw, 24svh);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  pointer-events: none;
+}
+.leaf-cover .leaf-photos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 72%, #000a);
+  pointer-events: none;
+}
+.leaf-cover[data-light='always'] .leaf-photos::after {
+  background:
+    linear-gradient(#0000 72%, #000a),
+    linear-gradient(90deg, #000a, #0006 20%, #0000 36% 66%, #0006 84%);
+}
+.leaf-cover:not([data-light]) h1 {
+  color: #000;
+}
+.cover-line {
+  position: absolute;
+  z-index: 2;
+  bottom: 40px;
+  left: calc(var(--edge) + 124px);
+  text-wrap: balance;
+}
+.cover-line a {
+  margin-left: 1.6em;
+}
+.leaf-end p > a {
+  display: inline-block;
+  margin: 0 1.6em 14px 0;
+  white-space: nowrap;
+}
+.deck-marks,
+.deck-go {
+  display: none;
+}
+@media (max-aspect-ratio: 4 / 5) {
+  .deck .ph img {
+    object-position: var(--tall, 50% 50%);
+  }
+  .deck .ph[data-part] img {
+    --cx: var(--tx);
+    --cy: var(--ty);
+  }
+  .leaf-cover h1 {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: start;
+    padding: 84px var(--edge) 0;
+    color: #000;
+    font-size: min(24vw, 14svh);
+    line-height: 0.92;
+  }
+  .leaf-cover[data-light='always'] h1 {
+    color: #fff;
+  }
+  .leaf-cover .leaf-photos::after {
+    background: linear-gradient(#0000 58%, #000c 92%);
+  }
+  .leaf-cover[data-light='always'] .leaf-photos::after {
+    background: linear-gradient(#0007, #0003 34%, #0000 46% 58%, #000c 92%);
+  }
+  .leaf-cover h1 span:last-child {
+    text-align: right;
+  }
+  .leaf-cover[data-low] h1 {
+    justify-content: end;
+    padding: 0 var(--edge) 168px;
+  }
+  .leaf-cover[data-low] .leaf-photos::after {
+    background: linear-gradient(#0006, #0000 20% 44%, #0009 68%, #000d);
+  }
+  .cover-line {
+    right: var(--edge);
+    bottom: 92px;
+    left: var(--edge);
+  }
+  .cover-line a {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
+.story-all {
+  padding: clamp(72px, 9vw, 150px) 0 0;
+  scroll-margin-top: 20px;
+}
+.story-all h2 {
+  padding: 0 var(--edge) clamp(28px, 3.4vw, 56px);
+  font-size: clamp(2.3rem, 4.7vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .deck {
+    height: calc(100svh + var(--rests) * 60svh);
+  }
+  .deck-stage {
+    --look: 0;
+    --bar: 74px;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .leaf {
+    --x: 0;
+    --q: 0;
+    --w: 0;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .leaf:not([data-near]) .ph {
+    display: none;
+  }
+  .leaf[data-from='below'] {
+    transform: translateY(calc((1 - var(--e)) * 100%));
+  }
+  .leaf[data-from='right'] {
+    transform: translateX(calc((1 - var(--e)) * 100%));
+  }
+  .leaf[data-from='left'] {
+    transform: translateX(calc((1 - var(--e)) * -100%));
+  }
+  .leaf[data-from='middle'] {
+    clip-path: inset(calc((1 - var(--e)) * 50%));
+  }
+  .leaf[data-from='sides'] {
+    background: none;
+    pointer-events: none;
+  }
+  .leaf[data-from='sides'] .ph {
+    pointer-events: auto;
+  }
+  /* The slide underneath drifts the same way, more slowly, and dims. */
+  .leaf-in {
+    position: absolute;
+    inset: 0;
+    transform: translate(calc(var(--dx) * var(--x) * 22%), calc(var(--dy) * var(--x) * 22%));
+  }
+  .leaf::after {
+    content: '';
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    background: #000;
+    opacity: calc(var(--x) * 0.4);
+    pointer-events: none;
+  }
+  .leaf-photos {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .deck .ph {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    width: 100%;
+    height: 100%;
+  }
+  .deck .ph:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+    box-shadow: inset 0 0 0 8px #000;
+  }
+
+  /* Words rise out of a line, the heading first. */
+  .leaf-words {
+    position: absolute;
+    z-index: 2;
+    padding: 0;
+  }
+  .leaf-words h2 {
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.08em;
+  }
+  .leaf-words h2 > span {
+    display: block;
+    transform: translateY(calc((1 - var(--w)) * 104%));
+  }
+  .leaf-words h2 ~ * {
+    opacity: calc(var(--w) * 2.4 - 1.4);
+    transform: translateY(calc((1 - var(--w)) * 40px));
+  }
+
+  .leaf-cover h1 span:first-child {
+    transform: translateX(calc(var(--x) * -60vw));
+  }
+  .leaf-cover h1 span:last-child {
+    transform: translateX(calc(var(--x) * 60vw));
+  }
+  .leaf-cover .ph img {
+    animation: deck-arrive 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .leaf-cover h1 span:not(.hush) {
+    animation: deck-name 1.5s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .leaf-cover h1 span:last-child {
+    --side: 1;
+  }
+  @keyframes deck-arrive {
+    from {
+      transform: scale(1.16);
+    }
+  }
+  @keyframes deck-name {
+    from {
+      opacity: 0;
+      transform: translateX(calc(var(--side, -1) * 9vw));
+    }
+  }
+
+  /* Words on one side, a tall photo and a small one on the other. They come up at different speeds. */
+  .leaf-pair .leaf-words {
+    top: 50%;
+    left: var(--edge);
+    width: min(38vw, 36rem);
+    transform: translateY(-50%);
+  }
+  .leaf-pair .ph:first-child {
+    inset: var(--bar) 0 0 auto;
+    height: auto;
+    width: 46vw;
+  }
+  .leaf-pair .ph:last-child {
+    inset: auto auto 13svh 44vw;
+    width: 24vw;
+    height: 16vw;
+    border: 8px solid #fff;
+    transform: translateY(calc((1 - var(--e)) * 60svh + var(--x) * -24svh));
+  }
+
+  .leaf-strip .leaf-words {
+    top: clamp(88px, 13svh, 140px);
+    right: calc(var(--edge) + 60px);
+    left: var(--edge);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 34rem);
+    align-items: end;
+    gap: 5vw;
+  }
+  .leaf-strip .leaf-words p {
+    margin: 0;
+  }
+  .leaf-strip .leaf-photos {
+    --high: 54svh;
+    inset: auto auto 13svh 0;
+    display: flex;
+    gap: 10px;
+    width: max-content;
+    height: var(--high);
+    padding: 0 var(--edge);
+    transform: translateX(var(--shift, 0px));
+  }
+  .leaf-strip .leaf-photos:only-child {
+    --high: 72svh;
+  }
+  .leaf-strip .ph {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: calc(var(--high) * var(--r));
+  }
+
+  .leaf-stack .leaf-words {
+    top: 50%;
+    left: var(--edge);
+    width: min(33vw, 32rem);
+    transform: translateY(-50%);
+  }
+  .leaf-stack .leaf-photos {
+    inset: var(--bar) 0 0 auto;
+    width: 60vw;
+    overflow: clip;
+  }
+  .leaf-stack[data-flip] .leaf-words {
+    left: calc(60vw + var(--edge));
+    width: min(33vw - 50px, 32rem);
+  }
+  .leaf-stack[data-flip] .leaf-photos {
+    inset: var(--bar) auto 0 0;
+  }
+  .leaf-stack .ph {
+    transform: translateX(calc((1 - var(--k, 0)) * 100% - var(--u, 0) * 26%));
+  }
+  .leaf-stack[data-flip] .ph {
+    transform: translateY(calc((1 - var(--k, 0)) * 100% - var(--u, 0) * 26%));
+  }
+
+  /* The camera never moved, so only the people change as the edge passes over them. */
+  .leaf-frames .leaf-photos {
+    bottom: 26svh;
+  }
+  .leaf-frames .leaf-photos:only-child {
+    bottom: 0;
+  }
+  .leaf-frames .ph {
+    clip-path: inset(0 0 0 calc((1 - var(--k, 0)) * 100%));
+  }
+  .leaf-frames .leaf-words {
+    right: calc(var(--edge) + 60px);
+    bottom: 0;
+    left: var(--edge);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 34rem);
+    align-items: start;
+    gap: 5vw;
+    height: 26svh;
+    padding-top: 3.6svh;
+  }
+  .leaf-frames .leaf-words h2 {
+    font-size: min(3vw, 7svh);
+    white-space: nowrap;
+  }
+  .leaf-lines {
+    display: grid;
+  }
+  .leaf-stack .leaf-lines {
+    margin-top: 1.2em;
+  }
+  .leaf-stack .leaf-lines p {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .leaf-words .leaf-lines p {
+    margin: 0;
+  }
+  .leaf-lines p {
+    grid-area: 1 / 1;
+    font-size: clamp(1.0625rem, 1.4vw, 1.4rem);
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.25s, transform 0.5s var(--slow);
+  }
+  .leaf-lines p[data-on] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+  }
+
+  .leaf-tuck .ph {
+    clip-path: inset(calc(var(--q) * var(--bar)) 0 0 calc(var(--q) * 40%));
+  }
+  .leaf-tuck .ph img {
+    transform: translateX(calc(var(--q) * 19%)) scale(calc(1.06 - var(--q) * 0.06 + (1 - var(--e)) * 0.2));
+  }
+  .leaf-tuck .ph {
+    background: none;
+  }
+  .leaf-tuck .leaf-words {
+    top: 50%;
+    left: var(--edge);
+    width: min(33vw, 32rem);
+    transform: translateY(-50%);
+  }
+
+  /* The doors stand part open, then swing back from the middle, and the photo behind them settles. */
+  .leaf-gates .leaf-photos {
+    --g: calc(0.32 + var(--q) * 0.68);
+    perspective: 160vw;
+  }
+  .leaf-gates .ph:first-child img {
+    transform: scale(calc(1.24 - var(--q) * 0.24));
+  }
+  .leaf-gates .ph:nth-child(2) {
+    right: auto;
+    width: 50%;
+    transform: translateX(calc(var(--g) * -44%)) rotateY(calc(var(--g) * -88deg));
+    transform-origin: 0 50%;
+  }
+  .leaf-gates .ph:nth-child(3) {
+    left: 50%;
+    width: 50%;
+    transform: translateX(calc(var(--g) * 44%)) rotateY(calc(var(--g) * 88deg));
+    transform-origin: 100% 50%;
+  }
+
+  /* A burst of photos in one spot, played by the scroll. */
+  .leaf-reel .leaf-words {
+    top: 50%;
+    left: var(--edge);
+    width: min(38vw, 36rem);
+    transform: translateY(-50%);
+  }
+  .leaf-reel .leaf-photos {
+    inset: 0 calc(var(--edge) + 7vw) 0 auto;
+    width: calc(100svh * 0.667);
+    max-width: 48vw;
+  }
+  .leaf-reel .ph:not([data-on]) {
+    visibility: hidden;
+  }
+
+  .leaf-trio .leaf-photos {
+    inset: 50% auto auto 50%;
+    display: grid;
+    grid-template: 1fr 1fr / 2fr 1fr;
+    gap: 10px;
+    width: min(100vw - 2 * var(--edge) - 60px, 146svh);
+    aspect-ratio: 2.25;
+    transform: translate(-50%, -50%);
+  }
+  .leaf-trio .ph {
+    position: relative;
+    inset: auto;
+  }
+  .leaf-trio .ph:first-child {
+    grid-row: span 2;
+  }
+  .leaf-trio .ph:nth-child(2) {
+    transform: translateY(calc((1 - var(--e)) * -40svh));
+  }
+  .leaf-trio .ph:nth-child(3) {
+    transform: translateY(calc((1 - var(--e)) * 40svh));
+  }
+
+  .leaf-full .ph img {
+    transform: scale(calc(1.2 - var(--e) * 0.2));
+  }
+
+  .leaf-halves .ph {
+    width: 50%;
+    transform: translateY(calc((1 - var(--e)) * -101%));
+  }
+  .leaf-halves .ph:last-child {
+    left: 50%;
+    transform: translateY(calc((1 - var(--e)) * 101%));
+  }
+
+  .leaf-end .leaf-words {
+    top: 50%;
+    left: var(--edge);
+    width: min(40vw, 38rem);
+    transform: translateY(-50%);
+  }
+  .leaf-end .ph {
+    inset: var(--bar) 0 0 auto;
+    width: 50vw;
+    height: auto;
+  }
+
+  .deck-marks {
+    position: absolute;
+    z-index: 20;
+    top: 50%;
+    right: calc(var(--edge) - 12px);
+    display: grid;
+    transform: translateY(-50%);
+  }
+  .deck-marks button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 46px;
+    height: 26px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+  }
+  .deck-marks button::after {
+    content: '';
+    width: 12px;
+    height: 2px;
+    background: #fff;
+    box-shadow: 0 0 3px #0006;
+    transition: width 0.4s var(--slow), background-color 0.3s;
+  }
+  .deck-marks button[aria-current]::after {
+    width: 30px;
+  }
+  .deck-stage[data-side='white'] .deck-marks button::after {
+    background: #000;
+    box-shadow: none;
+  }
+  .deck-marks span {
+    position: absolute;
+    right: 100%;
+    padding: 5px 11px 6px;
+    background: #000;
+    color: #fff;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .deck-marks button:focus-visible span {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .deck-marks button:hover span {
+      opacity: 1;
+    }
+  }
+  .deck-go {
+    position: absolute;
+    z-index: 20;
+    bottom: 28px;
+    left: var(--edge);
+    display: flex;
+  }
+  .deck-go button {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 62px;
+    padding: 0;
+    border: 1px solid #fff;
+    background: #000;
+    color: #fff;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .deck-go button + button {
+    margin-left: -1px;
+  }
+  .deck-go button:disabled {
+    color: #8a8a8a;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    .deck-go button:not(:disabled):hover {
+      background: #fff;
+      color: #000;
+    }
+  }
+  html[data-ink='light']:not([data-walk='off']) body:has(.deck) .bar:not([data-open='true']) {
+    background: linear-gradient(#000d, #0009 62%, #0000);
+  }
+  html[data-ink='dark']:not([data-walk='off']) body:has(.deck) .bar:not([data-open='true']) {
+    background: none;
+  }
+
+  @media (max-aspect-ratio: 4 / 5) {
+    .leaf-words h2 {
+      font-size: clamp(1.9rem, 9.4vw, 3.6rem);
+    }
+    .leaf-words p {
+      margin-top: 0.8em;
+      line-height: 1.5;
+    }
+    .deck-go button:first-child {
+      display: none;
+    }
+    .deck-go {
+      bottom: 20px;
+    }
+    .deck-go button {
+      height: 50px;
+    }
+    /* No room beside the booking tab. Scrolling, swiping and the dashes still work. */
+    @media (max-width: 385px) {
+      .deck-go {
+        display: none;
+      }
+    }
+    .deck-stage {
+      --bar: 66px;
+    }
+    /* Longer words take more of the screen. Deck.tsx works out --need from their length. */
+    .leaf {
+      --foot: max(37svh, var(--need, 280px));
+    }
+    .leaf[data-low]:not(.leaf-cover) .leaf-photos {
+      top: calc(50% - 66vw - 10px);
+      bottom: auto;
+      height: 133vw;
+    }
+    /* On a phone the chapters are a line of dashes along the foot. */
+    .deck-marks {
+      top: auto;
+      right: var(--edge);
+      bottom: 0;
+      left: var(--edge);
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 5px;
+      transform: none;
+    }
+    .deck-marks button {
+      width: auto;
+      height: 26px;
+      padding: 0;
+    }
+    .deck-marks button::after,
+    .deck-marks button[aria-current]::after {
+      width: 100%;
+      opacity: 0.4;
+    }
+    .deck-marks button[data-past]::after {
+      opacity: 1;
+    }
+    .deck-marks span {
+      display: none;
+    }
+    .deck-stage[data-side='white'] .deck-marks button::after {
+      background: #fff;
+      box-shadow: 0 0 3px #0006;
+    }
+    .deck-stage[data-foot='white'] .deck-marks button::after {
+      background: #000;
+      box-shadow: none;
+    }
+
+    /* Photo on top, words below it, and room at the foot for the arrow and the booking tab. */
+    .leaf-pair .leaf-words,
+    .leaf-stack .leaf-words,
+    .leaf-stack[data-flip] .leaf-words,
+    .leaf-tuck .leaf-words,
+    .leaf-reel .leaf-words,
+    .leaf-end .leaf-words {
+      top: calc(100svh - var(--foot) + 20px);
+      right: var(--edge);
+      left: var(--edge);
+      width: auto;
+      transform: none;
+    }
+    .leaf-pair .ph:first-child,
+    .leaf-end .ph {
+      inset: var(--bar) 0 var(--foot);
+      width: 100%;
+      height: auto;
+    }
+    .leaf-pair .ph:last-child {
+      inset: auto auto calc(var(--foot) + 14px) 14px;
+      width: 36vw;
+      height: 24vw;
+      border-width: 4px;
+    }
+    .leaf-stack .leaf-photos,
+    .leaf-stack[data-flip] .leaf-photos {
+      inset: var(--bar) 0 var(--foot);
+      width: 100%;
+    }
+    .leaf-reel .leaf-photos {
+      --high: calc(100svh - var(--bar) - var(--foot));
+      inset: var(--bar) auto auto calc(50% - var(--high) * 0.3335);
+      width: calc(var(--high) * 0.667);
+      max-width: none;
+      height: var(--high);
+    }
+    .leaf-tuck .ph {
+      clip-path: inset(calc(var(--q) * var(--bar)) 0 calc(var(--q) * var(--foot)));
+    }
+    .leaf-tuck .ph img {
+      transform: translateY(calc(var(--q) * var(--rise, -20%))) scale(calc(1.06 - var(--q) * 0.06 + (1 - var(--e)) * 0.2));
+    }
+    .leaf-frames .leaf-photos:not(:only-child) {
+      bottom: max(38svh, 280px);
+    }
+    .leaf-frames .leaf-words {
+      top: calc(100svh - max(38svh, 280px) + 20px);
+      right: var(--edge);
+      bottom: auto;
+      display: block;
+      height: auto;
+      padding: 0;
+    }
+    .leaf-frames .leaf-words h2 {
+      font-size: clamp(1.7rem, 7.6vw, 3rem);
+      white-space: normal;
+    }
+    .leaf-lines {
+      margin-top: 0.7em;
+    }
+    .leaf-strip .leaf-words {
+      top: 84px;
+      right: var(--edge);
+      display: block;
+    }
+    .leaf-strip .leaf-words p {
+      margin-top: 0.7em;
+    }
+    .leaf-strip .leaf-photos,
+    .leaf-strip .leaf-photos:only-child {
+      --high: min(97vw, 48svh, 100svh - var(--need, 0px) - 76px);
+      bottom: 100px;
+      gap: 8px;
+      padding: 0 11vw;
+    }
+    .leaf-strip .leaf-photos:only-child {
+      --high: min(117vw, 66svh);
+      bottom: calc((100svh - var(--bar) - 90px - var(--high)) / 2 + 90px);
+    }
+    .leaf-strip .ph {
+      width: 78vw;
+    }
+    .leaf-trio .leaf-photos {
+      inset: var(--bar) 0 90px;
+      grid-template: 1fr 1fr 1fr / 1fr;
+      gap: 4px;
+      width: 100%;
+      aspect-ratio: auto;
+      transform: none;
+    }
+    .leaf-trio .ph:first-child {
+      grid-row: auto;
+    }
+    .leaf-halves .ph {
+      width: 100%;
+      height: 50%;
+      transform: translateX(calc((1 - var(--e)) * -101%));
+    }
+    .leaf-halves .ph:last-child {
+      top: 50%;
+      left: 0;
+      transform: translateX(calc((1 - var(--e)) * 101%));
+    }
+  }
+
+  /* A phone on its side. */
+  @media (max-height: 520px) and (min-aspect-ratio: 4 / 5) {
+    .leaf-words h2 {
+      font-size: 1.7rem;
+    }
+    .leaf-words p,
+    .leaf-lines p {
+      margin-top: 0.6em;
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    .leaf:is(.leaf-pair, .leaf-stack, .leaf-tuck, .leaf-reel, .leaf-end) .leaf-words {
+      top: calc(var(--bar) + 8px);
+      transform: none;
+    }
+    .leaf-strip .leaf-words {
+      top: 72px;
+      grid-template-columns: 1fr minmax(0, 30rem);
+      align-items: start;
+    }
+    .leaf-strip .leaf-words p {
+      line-height: 1.3;
+    }
+    .cover-line {
+      right: calc(var(--edge) + 300px);
+      bottom: 34px;
+    }
+    .cover-line a {
+      display: none;
+    }
+    .deck .ph img {
+      object-position: var(--short, var(--at, 50% 50%));
+    }
+    .deck .ph[data-part] img {
+      --cx: var(--sx);
+      --cy: var(--sy);
+    }
+    .leaf-strip .leaf-photos {
+      --high: 38svh;
+      bottom: 88px;
+    }
+    .leaf-strip .leaf-photos:only-child {
+      --high: calc(100svh - var(--bar) - 88px);
+    }
+    .leaf-frames .leaf-photos:not(:only-child) {
+      bottom: 36svh;
+    }
+    .leaf-frames .leaf-words {
+      height: 36svh;
+      padding-top: 8px;
+    }
+    .leaf-trio .leaf-photos {
+      top: calc(50% + 2px);
+      width: 126svh;
+    }
+    .deck-go button {
+      height: 50px;
+    }
+    .deck-marks button {
+      height: 20px;
+    }
+  }
+}

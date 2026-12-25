@@ -31,7 +31,7 @@ export default async function SpotPage(props: Props) {
     <Article
       page={spot}
       list={['Photoshoot locations', '/photoshoot-locations/', 'All the photoshoot locations']}
-      near={near.map((s) => ({ href: spotHref(s.slug), name: s.name, cover: s.cover }))}
+      near={near.map((s) => ({ href: spotHref(s.slug), name: s.name, cover: s.cover, alt: s.alt }))}
       about={spot.name}
     />
   );

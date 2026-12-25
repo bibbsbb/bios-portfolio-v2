@@ -32,7 +32,7 @@ export default function Stories() {
           return (
             <li key={s.slug}>
               <Link href={`/blog/${s.slug}/`}>
-                <Image src={photoUrl(cover)} alt="" width={cover.w} height={cover.h} sizes="(max-width: 700px) 94vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} />
+                <Image src={photoUrl(cover)} alt={cover.alt ?? s.name!} width={cover.w} height={cover.h} sizes="(max-width: 700px) 94vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} />
                 <h2>
                   <Kern>{s.name!}</Kern>
                 </h2>
@@ -44,7 +44,7 @@ export default function Stories() {
           );
         })}
       </ul>
-      <More title="Venues, weather and film" of={posts.map((p) => ({ href: `/blog/${p.slug}/`, name: p.name, cover: p.cover }))} />
+      <More title="Venues, weather and film" of={posts.map((p) => ({ href: `/blog/${p.slug}/`, name: p.name, cover: p.cover, alt: p.alt }))} />
       <section className="guides">
         <h2>Guides</h2>
         <ul>

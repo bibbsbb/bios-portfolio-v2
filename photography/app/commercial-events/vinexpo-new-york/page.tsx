@@ -7,12 +7,18 @@ import Linked from '@/components/Linked';
 import Moving from '@/components/Moving';
 import vinexpo from '@/content/vinexpo.json';
 import { clips, clipsFor, VINEXPO } from '@/lib/press';
-import { crumbs, PERSON, published } from '@/lib/schema';
+import { crumbs, image, PERSON, published } from '@/lib/schema';
 import { share } from '@/lib/share';
 import { photoUrl, SITE } from '@/lib/site';
 
 const { bottle, arriving, hall, tasting, sip, listening, talking } = vinexpo;
 const all = Object.values(vinexpo);
+const JAVITS = {
+  '@type': 'Place',
+  name: 'Jacob K. Javits Convention Center',
+  address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: 40.7584, longitude: -74.0022 },
+};
 const martha = clips.find((c) => c.id === 'martha-blog')!;
 const chilled = clips.find((c) => c.id === 'chilled')!;
 const description = 'Photos of Martha Stewart at Vinexpo New York in March 2018, by Brandon Bibbins. Published on The Martha Blog.';
@@ -101,9 +107,9 @@ export default function Vinexpo() {
           author: { '@id': PERSON },
           about: [
             { '@type': 'Person', name: 'Martha Stewart' },
-            { '@type': 'Place', name: 'Jacob K. Javits Convention Center' },
+            JAVITS,
           ],
-          image: all.map((p) => ({ '@type': 'ImageObject', contentUrl: photoUrl(p), width: p.w, height: p.h, caption: p.alt, creditText: 'Brandon Bibbins', creator: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' } })),
+          image: all.map((p) => ({ ...image(p), contentLocation: JAVITS })),
           citation: clipsFor(VINEXPO).map(published),
         }}
       />

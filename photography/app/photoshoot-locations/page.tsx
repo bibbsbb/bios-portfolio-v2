@@ -40,7 +40,7 @@ export default function Locations() {
         <p>Places I’ve photographed around Los Angeles and the South Bay. Every picture here is mine, taken there.</p>
       </PageHead>
       <div className="guides-list">
-        <Venues venues={spots.map(({ slug, name, line, cover }) => ({ slug, name, place: line, cover, href: spotHref(slug) }))} />
+        <Venues venues={spots.map(({ slug, name, line, cover, alt }) => ({ slug, name, place: line, cover, alt, href: spotHref(slug) }))} />
       </div>
       <div className="story-body">
         <h2>When the light is good</h2>

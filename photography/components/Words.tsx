@@ -47,7 +47,7 @@ export function SeenIn() {
                 <Link href={`/press/#${print ? 'also' : id}`} tabIndex={copy ? -1 : undefined}>
                   {/* Small, all one color and already compressed. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/press/${id}.webp`} alt={copy ? '' : name} width={w} height={h} loading="lazy" style={{ '--r': w / h } as React.CSSProperties} />
+                  <img src={`/press/${id}.webp`} alt={name} width={w} height={h} loading="lazy" style={{ '--r': w / h } as React.CSSProperties} />
                 </Link>
               </li>
             ))}

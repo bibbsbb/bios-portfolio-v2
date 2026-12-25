@@ -111,7 +111,7 @@ export default function Engagements() {
         <p>These are places I have photographed. Each one has notes on the light and the permits.</p>
       </section>
       <div className="guides-list">
-        <Venues venues={forCouples.map(({ slug, name, line, cover }) => ({ slug, name, place: line, cover, href: spotHref(slug) }))} />
+        <Venues venues={forCouples.map(({ slug, name, line, cover, alt }) => ({ slug, name, place: line, cover, alt, href: spotHref(slug) }))} />
       </div>
       <div className="facts">
         <section>

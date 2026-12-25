@@ -5,17 +5,19 @@ import { notFound } from 'next/navigation';
 import Article from '@/components/Article';
 import Byline from '@/components/Byline';
 import Data from '@/components/Data';
+import Deck from '@/components/Deck';
 import Kern from '@/components/Kern';
 import Linked from '@/components/Linked';
 import MoreStories from '@/components/MoreStories';
 import Wall from '@/components/Wall';
 import type { Para } from '@/lib/places';
 import { coverOf, photosOf, stories, venueStories, type Block } from '@/lib/content';
+import { decks } from '@/lib/decks';
 import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { located } from '@/lib/geo';
 import { clipsFor } from '@/lib/press';
-import { AUTHOR, crumbs, published, PUBLISHER } from '@/lib/schema';
+import { AUTHOR, crumbs, pictures, published, PUBLISHER } from '@/lib/schema';
 import { share, shareCrop } from '@/lib/share';
 import { pageTitle, photoUrl, SITE } from '@/lib/site';
 import { venueFacts } from '@/lib/venue-facts';
@@ -92,6 +94,23 @@ export default async function StoryPage({ params }: Props) {
   const shownBefore = (i: number) =>
     story.body.slice(0, i).reduce((n, b) => n + (b.t === 'photos' ? b.items.length : 0), 0);
 
+  const plan = decks[slug];
+  const shots = photosOf(story).map((p, i) => ({ ...p, alt: p.alt ?? `${story.name}, photo ${i + 1} of ${story.photoCount}` }));
+  // A story told in slides: its words by the heading they are under, and the thank you after the last photos.
+  const said: Record<string, { text: string; links: [string, string][] }> = {};
+  const lastPhotos = story.body.findLastIndex((b) => b.t === 'photos');
+  const thanks = plan?.slides.at(-1)?.words === 'closing';
+  if (plan) {
+    let under = '';
+    let nth = 0;
+    story.body.forEach((b, i) => {
+      if (b.t === 'heading') [under, nth] = [b.text, 0];
+      if (b.t !== 'text') return;
+      if (i > lastPhotos) said.closing ??= b;
+      else said[++nth > 1 ? `${under} ${nth}` : under] = b;
+    });
+  }
+
   const show = (block: Block, i: number) => {
     switch (block.t) {
       case 'heading':
@@ -128,17 +147,27 @@ export default async function StoryPage({ params }: Props) {
 
   return (
     <article className={isGuide ? 'story story-guide' : 'story'}>
-      <header className="story-head">
-        <h1>
-          <Kern>{story.name ?? story.title}</Kern>
-        </h1>
-        {story.place && (
-          <p>
-            {story.line ?? `${story.kind === 'wedding' ? 'A wedding' : 'An engagement'} in ${story.place}`}
-          </p>
-        )}
-      </header>
-      {cover && !isGuide && (
+      {plan ? (
+        <>
+          <Deck plan={plan} shots={shots} words={said} />
+          <section className="story-all" id="photos">
+            <h2>All the photos</h2>
+            <Wall photos={shots} title={story.name ?? story.title} total={story.photoCount} />
+          </section>
+        </>
+      ) : (
+        <header className="story-head">
+          <h1>
+            <Kern>{story.name ?? story.title}</Kern>
+          </h1>
+          {story.place && (
+            <p>
+              {story.line ?? `${story.kind === 'wedding' ? 'A wedding' : 'An engagement'} in ${story.place}`}
+            </p>
+          )}
+        </header>
+      )}
+      {cover && !isGuide && !plan && (
         <Image className="story-cover" src={photoUrl(cover)} alt={cover.alt ?? `${story.name}, ${story.place}`} width={cover.w} height={cover.h} sizes="100vw" quality={82} priority />
       )}
       <div className="story-body">
@@ -147,7 +176,7 @@ export default async function StoryPage({ params }: Props) {
             <Linked>{notes[slug]}</Linked>
           </aside>
         )}
-        {story.body.map(show)}
+        {(plan ? story.body.slice(lastPhotos + (thanks ? 2 : 1)) : story.body).map(show)}
         {facts && (
           <>
             <h2>Getting married here</h2>
@@ -190,6 +219,7 @@ export default async function StoryPage({ params }: Props) {
           publisher: PUBLISHER,
         }}
       />
+      {photosOf(story).length > 0 && <Data of={pictures(photosOf(story).map((photo) => ({ photo })))} />}
       <Data of={crumbs(['Stories', '/blog/'], [story.name ?? story.title, `/blog/${slug}/`])} />
     </article>
   );

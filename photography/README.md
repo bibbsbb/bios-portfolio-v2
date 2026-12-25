@@ -19,9 +19,13 @@ npm run build
 - The opening on the home page, and the weddings and editorial photos that come at you as you
   scroll: `components/Walk.tsx`. The cover model is cut out of the photo at build
   time by `lib/cutouts.ts`, which also makes the shape that turns the letters white.
-- The full-screen slides: `app/weddings/page.tsx` and `app/maternity-family/page.tsx`, one `<section>`
-  per slide. `lead` marks the photo shown on phones, `data-ink="light"` turns the menu white. The
-  movement is in `components/Deck.tsx`. Every wedding photo is still on `/weddings/photos/`.
+- Where each photo was taken: `lib/photo-places.ts`, for search engines. Add a line for a new place. Leave a photo out if nobody
+  knows where it was, or if it is a home. Every page's photos also carry their description and credit (`pictures` in `lib/schema.ts`).
+- A story told in full-screen slides: `lib/decks.ts`, by its address. Photos are picked by their number in the story,
+  and the words come from `content/stories.json`. The movement is in `components/Deck.tsx`.
+  One view can be taken out of a photo that joins several, with `part`. Every sentence of the story should land on a slide
+  or below the slides.
+- The openings on Weddings and Families: `components/Aisle.tsx` and `components/Round.tsx`.
   Families is one page: the opening, then every family shoot. The order is `order` in its `page.tsx`.
 - The booking tab in the corner says `BOOKING` in `lib/site.ts`. Change the year there. The panel is `components/Chat.tsx` and sends through the same form as Bookings.
 - Place pages (Los Angeles, Manhattan Beach, Redondo Beach, Torrance, Palos Verdes) are in `lib/places.ts`. Each must say things that are only true of that place. Do not copy one and swap the town. Venue, permit and opening-hours facts were checked in December 2026, so check them again each year.

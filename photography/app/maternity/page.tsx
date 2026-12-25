@@ -9,7 +9,7 @@ import Spread from '@/components/Spread';
 import Window from '@/components/Window';
 import { maternity } from '@/lib/content';
 import type { Question } from '@/lib/places';
-import { crumbs, service } from '@/lib/schema';
+import { crumbs, pictures, service } from '@/lib/schema';
 import { share } from '@/lib/share';
 import type { Pic } from '@/lib/site';
 
@@ -46,6 +46,7 @@ const roll = [
   'laughing out loud, hands in her hair',
   'blowing a kiss',
 ];
+const lace = roll.map((what, i) => still(`maternity-black-lace-${i + 1}`, 638, 638, `An expecting mother in a black lace dress, ${what}, in black and white`));
 
 const questions: Question[] = [
   { q: 'When should I book?', a: ['Early, for a date between 28 and 34 weeks. With twins, plan sooner. The maternity guide has more.', [['maternity guide', GUIDE]]] },
@@ -105,7 +106,7 @@ export default function Maternity() {
         <section className="sheet sheet-tiles" aria-label="One roll in black lace">
           {roll.map((what, i) => (
             <div key={what} style={{ '--i': i } as React.CSSProperties}>
-              <Image src={`/images/maternity/maternity-black-lace-${i + 1}.jpg`} alt={`An expecting mother in a black lace dress, ${what}, in black and white`} width={638} height={638} sizes="34vw" />
+              <Image src={lace[i].src} alt={lace[i].alt} width={638} height={638} sizes="34vw" />
             </div>
           ))}
         </section>
@@ -173,6 +174,7 @@ export default function Maternity() {
         </section>
       </div>
       <Data of={service('Maternity photography', '/maternity/')} />
+      <Data of={pictures([light, dark, ...lace].map((photo) => ({ photo })))} />
       <Data of={crumbs(['Maternity', '/maternity/'])} />
     </div>
   );

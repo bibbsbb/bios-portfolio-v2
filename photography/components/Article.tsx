@@ -10,14 +10,14 @@ import Questions from '@/components/Questions';
 import type { Guide } from '@/lib/guides';
 import { story } from '@/lib/places';
 import { located } from '@/lib/geo';
-import { AUTHOR, crumbs, PUBLISHER } from '@/lib/schema';
+import { AUTHOR, crumbs, pictures, PUBLISHER } from '@/lib/schema';
 import { photoUrl, SITE, type Photo } from '@/lib/site';
 
 type Props = {
   page: Guide;
   /** The list this page belongs to: its name, its address and the words of the link back. */
   list: [name: string, href: string, back: string];
-  near?: { href: string; name: string; cover: Photo }[];
+  near?: { href: string; name: string; cover: Photo; alt?: string }[];
   about?: string;
 };
 
@@ -103,6 +103,7 @@ export default function Article({ page, list: [name, base, back], near, about }:
           mainEntityOfPage: { '@id': SITE + href },
         }}
       />
+      <Data of={pictures([{ photo: cover, alt: page.alt }, ...page.parts])} />
       <Data of={crumbs([name, base], [page.name, href])} />
     </article>
   );

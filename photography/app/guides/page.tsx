@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function Guides() {
-  const [timeline, ...rest] = newGuides.map(({ slug, name, line, cover }) => ({ slug, name, place: line, cover, href: `/guides/${slug}/` }));
+  const [timeline, ...rest] = newGuides.map(({ slug, name, line, cover, alt }) => ({ slug, name, place: line, cover, alt, href: `/guides/${slug}/` }));
   const engagement = { slug: 'engagement', name: 'Engagement sessions', place: 'From outfits to poses', cover: coverOf(story('vasquez-rocks-engagement'))!, href: GUIDE };
   return (
     <>

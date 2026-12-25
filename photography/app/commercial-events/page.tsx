@@ -11,7 +11,7 @@ import vinexpo from '@/content/vinexpo.json';
 import { work } from '@/lib/commercial';
 import { VINEXPO } from '@/lib/press';
 import type { Question } from '@/lib/places';
-import { crumbs, service } from '@/lib/schema';
+import { crumbs, pictures, service } from '@/lib/schema';
 import { share } from '@/lib/share';
 import type { Pic } from '@/lib/site';
 
@@ -105,6 +105,7 @@ export default function Commercial() {
       <Data of={service('Real estate photography', `${PATH}#real-estate`)} />
       <Data of={service('School portrait photography', `${PATH}#school`)} />
       <Data of={service('Video production', `${PATH}#video`)} />
+      <Data of={pictures(Object.values(work).map((photo) => ({ photo })))} />
       <Data of={crumbs(['Commercial and events', PATH])} />
     </div>
   );

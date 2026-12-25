@@ -1,0 +1,240 @@
+/**
+ * Stories told slide by slide, by their address. Photos are picked by their number in the story, and the words come
+ * from the section of the story named in `words`, so nothing is written twice. The full set still follows underneath.
+ */
+export type Shown = {
+  n: number;
+  /** The part to keep in view when the photo is cropped, on a wide screen and on an upright one. */
+  at?: string;
+  tall?: string;
+  /** The same, on a phone held sideways. */
+  short?: string;
+  /** tuck, on a phone: how far the photo moves up as it makes room for the words. */
+  rise?: string;
+  /** Only this part of the photo: left, top, right, bottom, from 0 to 1. For one view out of a photo that joins several. */
+  part?: [number, number, number, number];
+};
+
+export type DeckSlide = {
+  /**
+   * cover: names on one photo. pair: words beside two photos. strip: photos that pass sideways.
+   * stack: words, and photos that slide over each other. frames: one spot, where only the people change.
+   * tuck: one photo that moves aside for the words. trio: three photos. halves: two that meet. full: one photo.
+   * gates: the second and third photos are doors that open onto the first. reel: a burst that plays as the page scrolls.
+   */
+  kind: 'cover' | 'pair' | 'strip' | 'stack' | 'frames' | 'tuck' | 'trio' | 'halves' | 'full' | 'gates' | 'reel' | 'end';
+  /** How it arrives over the one before. */
+  from?: 'below' | 'right' | 'left' | 'middle' | 'sides';
+  photos: Shown[];
+  /**
+   * The heading in the story whose words go here. A second paragraph under the same heading is that heading and " 2".
+   * On the last slide, "closing" is the thank you after the last photos.
+   */
+  words?: string;
+  /** Only these sentences of it, when two slides share a paragraph. */
+  say?: number[];
+  /** Shown in place of that heading. */
+  heading?: string;
+  /** Its name in the list of chapters down the side. */
+  chapter?: string;
+  /** frames and stack: which sentence goes with each photo. */
+  lines?: number[];
+  /** Photos on the left. */
+  flip?: boolean;
+  /** The photos are nearly white on the right, where the chapter marks lie. */
+  pale?: boolean;
+  /** On a phone the photo is shorter, so two people standing apart both stay in it. On a cover, the names go below their faces. */
+  low?: boolean;
+  /** White on black. */
+  black?: boolean;
+  /** The menu is white here, because the photo is dark at the top. On a cover the names are white with it. */
+  light?: 'always' | 'wide';
+};
+
+export type DeckPlan = { names: [string, string]; line: string; closing: string; slides: DeckSlide[] };
+
+/** One photo out of a row of them, joined with thin white lines. */
+const across = (k: number, of: number): Shown['part'] => [k / of + (k ? 0.003 : 0), 0, (k + 1) / of - (k < of - 1 ? 0.003 : 0), 1];
+
+export const decks: Record<string, DeckPlan> = {
+  'la-arboretum-wedding': {
+    names: ['Sydney', 'Jason'],
+    line: 'Los Angeles Arboretum, October 17, 2025',
+    closing: 'Thank you',
+    slides: [
+      { kind: 'cover', chapter: 'Sydney and Jason', light: 'wide', photos: [{ n: 51, at: '50% 70%', tall: '45% 50%' }] },
+      { kind: 'pair', from: 'below', words: 'Sydney and Jason', heading: 'Los Angeles Arboretum', photos: [{ n: 0, tall: '50% 20%', short: '50% 18%' }, { n: 1 }] },
+      {
+        kind: 'strip',
+        from: 'right',
+        words: 'First, Pasadena City Hall',
+        chapter: 'Pasadena City Hall',
+        photos: [{ n: 6, tall: '46% 50%' }, { n: 5 }, { n: 4, tall: '62% 50%' }, { n: 7, tall: '52% 50%' }],
+      },
+      { kind: 'stack', from: 'below', words: 'Getting ready', chapter: 'Getting ready', pale: true, lines: [0, 1, 1], photos: [{ n: 10, at: '36% 50%', tall: '36% 50%' }, { n: 15 }, { n: 16 }] },
+      {
+        kind: 'frames',
+        from: 'middle',
+        words: 'The first look, by the waterfall',
+        chapter: 'The first look',
+        light: 'always',
+        lines: [0, 1, 1, 2],
+        photos: [
+          { n: 18, at: '50% 88%', short: '50% 55%', tall: '45% 50%' },
+          { n: 19, at: '50% 88%', short: '50% 55%', tall: '50% 50%' },
+          { n: 20, at: '50% 88%', short: '50% 55%', tall: '48% 50%' },
+          { n: 22, at: '50% 88%', short: '50% 55%', tall: '56% 50%' },
+        ],
+      },
+      { kind: 'tuck', from: 'below', words: 'Everyone in green and gray', chapter: 'The wedding party', light: 'always', photos: [{ n: 25, at: '50% 0%', tall: '60% 50%', short: '50% 15%', rise: '-10%' }] },
+      { kind: 'trio', from: 'left', photos: [{ n: 26, tall: '50% 60%' }, { n: 27, tall: '50% 45%' }, { n: 28, tall: '50% 15%' }] },
+      { kind: 'stack', from: 'below', flip: true, words: 'Roses and palm trees', chapter: 'The ceremony', photos: [{ n: 35, at: '85% 50%', tall: '58% 50%' }, { n: 38 }, { n: 40 }] },
+      { kind: 'tuck', from: 'middle', words: 'Just the two of them', chapter: 'Just the two of them', light: 'always', photos: [{ n: 44, at: '50% 80%', tall: '46% 50%', rise: '-38%' }] },
+      { kind: 'full', from: 'right', light: 'always', photos: [{ n: 46, at: '50% 70%', tall: '62% 50%' }] },
+      { kind: 'halves', from: 'sides', photos: [{ n: 52, at: '42% 50%', tall: '42% 40%' }, { n: 53, tall: '50% 40%' }] },
+      { kind: 'tuck', from: 'below', black: true, light: 'always', words: 'Dinner by the fountain', chapter: 'Dinner', photos: [{ n: 58, at: '50% 60%', tall: '30% 50%', rise: '-34%' }] },
+      { kind: 'strip', from: 'right', black: true, light: 'always', photos: [{ n: 59 }, { n: 61, tall: '60% 50%' }, { n: 64, tall: '43% 50%' }, { n: 65, tall: '44% 50%' }, { n: 67, tall: '88% 50%' }] },
+      { kind: 'end', from: 'below', words: 'closing', photos: [{ n: 23, at: '50% 30%', tall: '50% 20%' }] },
+    ],
+  },
+
+  'tivoli-italian-villa-wedding-fallbrook': {
+    names: ['Maiya', 'Sean'],
+    line: 'Tivoli Italian Villa, Fallbrook, June\u00a026,\u00a02021',
+    closing: 'Thank you',
+    slides: [
+      { kind: 'cover', low: true, chapter: 'Maiya and Sean', light: 'always', photos: [{ n: 53, at: '50% 60%', tall: '49% 50%' }] },
+      { kind: 'pair', from: 'below', words: 'Maiya and Sean', heading: 'Tivoli Italian Villa', photos: [{ n: 0, at: '50% 70%', tall: '50% 60%' }, { n: 1, tall: '55% 50%' }] },
+      { kind: 'strip', from: 'right', words: 'First, the engagement', chapter: 'The engagement', photos: [{ n: 3, tall: '52% 50%' }, { n: 6, tall: '55% 50%' }, { n: 7, tall: '52% 50%' }, { n: 8, tall: '62% 50%' }] },
+      { kind: 'full', from: 'middle', light: 'always', photos: [{ n: 9, at: '50% 70%', tall: '42% 50%' }] },
+      { kind: 'stack', from: 'below', words: 'Getting ready', chapter: 'Getting ready', lines: [0, 0, 1], photos: [{ n: 11 }, { n: 13, at: '50% 40%' }, { n: 18, at: '30% 50%', tall: '30% 50%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 15, at: '50% 40%', tall: '50% 38%' }, { n: 20, at: '50% 4%', tall: '50% 8%' }] },
+      {
+        kind: 'frames',
+        from: 'middle',
+        words: 'The first look',
+        chapter: 'The first look',
+        light: 'always',
+        lines: [0, 0, 1],
+        photos: [{ n: 21, at: '50% 4%', tall: '38% 50%' }, { n: 22, at: '50% 4%', tall: '55% 50%' }, { n: 24, at: '50% 4%', tall: '55% 50%' }],
+      },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 25, at: '50% 10%', tall: '50% 18%' }, { n: 27, at: '50% 70%', tall: '50% 65%' }] },
+      { kind: 'tuck', from: 'below', words: 'Sea green and coral', chapter: 'The wedding party', light: 'always', photos: [{ n: 33, at: '50% 80%', tall: '54% 50%', rise: '-24%' }] },
+      { kind: 'trio', from: 'left', photos: [{ n: 29, tall: '60% 22%' }, { n: 30, tall: '50% 40%' }, { n: 31, tall: '50% 50%' }] },
+      { kind: 'stack', from: 'right', flip: true, words: 'Vows under the tree', chapter: 'The ceremony', lines: [0, 0, 1], photos: [{ n: 35, tall: '55% 50%' }, { n: 36, at: '94% 50%', tall: '90% 50%' }, { n: 38, tall: '50% 50%' }] },
+      { kind: 'full', from: 'below', low: true, light: 'wide', photos: [{ n: 41, at: '50% 100%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 42, at: '64% 50%', tall: '50% 40%' }, { n: 43, at: '50% 60%', tall: '50% 60%' }] },
+      { kind: 'tuck', from: 'middle', words: 'In the garden', chapter: 'In the garden', light: 'always', photos: [{ n: 45, at: '50% 40%', tall: '55% 50%', rise: '0%' }] },
+      { kind: 'trio', from: 'left', photos: [{ n: 47 }, { n: 48, tall: '58% 50%' }, { n: 56, at: '50% 22%', tall: '50% 24%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 52, at: '50% 40%', tall: '50% 40%' }, { n: 54, at: '52% 40%', tall: '52% 40%' }] },
+      { kind: 'full', from: 'right', light: 'always', photos: [{ n: 55, at: '50% 60%', tall: '54% 50%' }] },
+      { kind: 'stack', from: 'below', words: 'Dinner in the courtyard', chapter: 'Dinner', lines: [0, 1, 2], photos: [{ n: 57 }, { n: 59, tall: '52% 50%' }, { n: 62, tall: '50% 50%' }] },
+      { kind: 'strip', from: 'right', photos: [{ n: 61, tall: '64% 50%' }, { n: 63, tall: '50% 50%' }, { n: 58, tall: '52% 50%' }, { n: 65, tall: '45% 50%' }] },
+      {
+        kind: 'reel',
+        from: 'below',
+        black: true,
+        light: 'always',
+        words: 'Then the umbrellas came out',
+        say: [0, 1],
+        chapter: 'The umbrellas',
+        photos: [{ n: 67, at: '44% 50%', tall: '44% 50%' }, { n: 66, tall: '55% 50%' }, { n: 68, tall: '45% 50%' }, { n: 69, tall: '45% 50%' }, { n: 70, tall: '48% 50%' }],
+      },
+      { kind: 'strip', from: 'right', black: true, light: 'always', photos: [{ n: 71, tall: '82% 50%' }, { n: 72, tall: '55% 50%' }] },
+      { kind: 'tuck', from: 'middle', black: true, light: 'always', words: 'Then the umbrellas came out', say: [2], heading: 'Out through the streamers', photos: [{ n: 73, at: '50% 50%', tall: '51% 50%', rise: '-8%' }] },
+      { kind: 'end', from: 'below', words: 'closing', photos: [{ n: 75, at: '45% 40%', tall: '45% 40%' }] },
+    ],
+  },
+
+  'the-adamson-house-wedding': {
+    names: ['Amber', 'Nick'],
+    line: 'The Adamson House, Malibu, August 4, 2019',
+    closing: 'Thank you',
+    slides: [
+      { kind: 'cover', chapter: 'Amber and Nick', photos: [{ n: 78, at: '50% 72%', tall: '50% 50%' }] },
+      { kind: 'pair', from: 'below', words: 'A wedding by the beach in Malibu', photos: [{ n: 41, at: '35% 50%', tall: '40% 70%' }, { n: 2, part: [0.365, 0, 0.638, 1], at: '50% 26%' }] },
+      {
+        kind: 'strip',
+        from: 'right',
+        words: 'Getting ready at The M Malibu',
+        chapter: 'Getting ready',
+        photos: [{ n: 6, tall: '58% 50%' }, { n: 7 }, { n: 10, tall: '58% 50%' }, { n: 11, tall: '70% 50%' }, { n: 15 }],
+      },
+      {
+        kind: 'frames',
+        from: 'below',
+        words: 'The bridesmaids see the dress',
+        chapter: 'The bridesmaids see the dress',
+        light: 'always',
+        lines: [0, 1, 2, 3, 3],
+        photos: [{ n: 17, at: '50% 26%', tall: '46% 40%' }, { n: 19, at: '50% 30%', tall: '62% 50%' }, { n: 20, at: '50% 60%', tall: '18% 50%' }, { n: 22, at: '50% 70%', tall: '46% 50%' }, { n: 23, at: '50% 70%', tall: '62% 50%' }],
+      },
+      { kind: 'trio', from: 'left', photos: [{ n: 26, at: '50% 60%' }, { n: 31, at: '50% 20%' }, { n: 24, tall: '50% 40%' }] },
+      { kind: 'full', from: 'right', light: 'always', photos: [{ n: 29, tall: '46% 50%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 33, at: '34% 50%', tall: '40% 70%' }, { n: 32, at: '52% 50%', tall: '50% 60%' }] },
+      { kind: 'gates', from: 'below', chapter: 'The groomsmen', light: 'always', photos: [{ n: 35, at: '50% 80%', tall: '50% 50%' }, { n: 2, part: [0, 0, 0.352, 1], at: '100% 70%' }, { n: 2, part: [0.652, 0, 1, 1], at: '0% 70%' }] },
+      { kind: 'stack', from: 'right', flip: true, words: 'The bridesmaids see the dress 2', heading: 'The groomsmen', lines: [0, 1, 1], photos: [{ n: 36, at: '46% 50%' }, { n: 37, at: '54% 50%', tall: '54% 50%' }, { n: 34, at: '52% 50%' }] },
+      { kind: 'halves', from: 'sides', chapter: 'The ceremony', light: 'always', photos: [{ n: 45, at: '32% 50%', tall: '40% 40%' }, { n: 49, at: '62% 50%', tall: '60% 40%' }] },
+      { kind: 'tuck', from: 'middle', words: 'Under the big tree', light: 'always', photos: [{ n: 51, at: '50% 80%', tall: '50% 50%', rise: '-24%' }] },
+      {
+        kind: 'frames',
+        from: 'below',
+        light: 'always',
+        photos: [{ n: 57, at: '50% 80%', tall: '51% 50%' }, { n: 58, at: '50% 80%', tall: '47% 50%' }, { n: 59, at: '50% 80%', tall: '50% 50%' }],
+      },
+      { kind: 'trio', from: 'left', photos: [{ n: 62 }, { n: 65 }, { n: 64 }] },
+      {
+        kind: 'strip',
+        from: 'right',
+        words: 'Limes, tacos and a mariachi band',
+        chapter: 'Cocktail hour',
+        photos: [{ n: 67 }, { n: 70 }, { n: 72, tall: '56% 50%' }, { n: 73 }],
+      },
+      { kind: 'frames', from: 'middle', low: true, black: true, light: 'always', photos: [{ n: 76, at: '50% 70%', tall: '28% 50%' }, { n: 75, at: '50% 70%', tall: '50% 50%' }] },
+      { kind: 'pair', from: 'below', words: 'Limes, tacos and a mariachi band 2', heading: 'The Spanish tiles', photos: [{ n: 89, at: '50% 60%', tall: '50% 45%' }, { n: 69, part: [0.504, 0, 1, 1], at: '50% 56%' }] },
+      { kind: 'tuck', from: 'right', words: 'Portraits by the ocean', chapter: 'Portraits', photos: [{ n: 81, at: '50% 80%', tall: '51% 50%', rise: '-22%' }] },
+      { kind: 'trio', from: 'left', photos: [{ n: 83, tall: '50% 20%' }, { n: 84, tall: '50% 30%' }, { n: 87, tall: '50% 30%' }] },
+      {
+        kind: 'reel',
+        from: 'below',
+        black: true,
+        light: 'always',
+        words: 'Dancing until dark',
+        chapter: 'Dancing',
+        photos: [0, 1, 2, 3, 4, 5].map((k) => ({ n: 93, part: [[0, 0.3352, 0.6694][k % 3], k < 3 ? 0 : 0.5018, [0.3312, 0.665, 1][k % 3], k < 3 ? 0.497 : 1] }) as Shown),
+      },
+      { kind: 'strip', from: 'right', black: true, light: 'always', photos: [{ n: 99 }, { n: 106 }, { n: 119, tall: '56% 50%' }, { n: 125, tall: '40% 50%' }, { n: 128, tall: '48% 50%' }] },
+      { kind: 'full', from: 'middle', light: 'always', photos: [{ n: 130, at: '50% 60%', tall: '46% 50%' }] },
+      { kind: 'end', from: 'below', words: 'closing', photos: [{ n: 131, at: '51% 50%', tall: '51% 30%' }] },
+    ],
+  },
+
+  'the-odonnell-house-wedding-palm-springs': {
+    names: ['Kia', 'Sean'],
+    line: 'The O’Donnell House, Palm\u00a0Springs, March\u00a012,\u00a02022',
+    closing: 'Thank you',
+    slides: [
+      { kind: 'cover', chapter: 'Kia and Sean', light: 'always', photos: [{ n: 50, at: '50% 60%', tall: '47% 50%' }] },
+      { kind: 'pair', from: 'below', words: 'A house above Palm Springs', photos: [{ n: 2, at: '50% 62%', tall: '50% 62%' }, { n: 3, at: '50% 60%' }] },
+      { kind: 'stack', from: 'right', words: 'Getting ready', chapter: 'Getting ready', lines: [0, 0, 1], photos: [{ n: 6, at: '50% 14%' }, { n: 10, at: '46% 50%', tall: '60% 40%' }, { n: 11, part: across(1, 2) }] },
+      { kind: 'trio', from: 'left', photos: [{ n: 15, at: '50% 70%', tall: '50% 40%' }, { n: 14, tall: '50% 30%' }, { n: 12, part: [0, 0, 0.689, 1] }] },
+      { kind: 'stack', from: 'below', flip: true, words: 'First look on the lawn', say: [0], chapter: 'The first look', photos: [{ n: 17, part: [0, 0, 0.543, 1], at: '50% 80%' }, { n: 17, part: [0.547, 0, 1, 1], at: '50% 60%' }] },
+      { kind: 'full', from: 'right', low: true, black: true, light: 'always', photos: [{ n: 18, at: '50% 80%', tall: '80% 50%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 19, part: across(0, 2), at: '45% 50%', tall: '50% 70%' }, { n: 19, part: across(1, 2), tall: '50% 70%' }] },
+      { kind: 'full', from: 'middle', light: 'always', photos: [{ n: 22, at: '50% 80%', tall: '47% 50%' }] },
+      { kind: 'tuck', from: 'below', words: 'First look on the lawn', say: [1], heading: 'Up to the balcony', chapter: 'Up to the balcony', photos: [{ n: 28, at: '50% 70%', tall: '56% 50%', rise: '-18%' }] },
+      { kind: 'trio', from: 'right', photos: [{ n: 29 }, { n: 27, part: [0.3925, 0, 1, 1], at: '50% 70%' }, { n: 23 }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 25, part: across(0, 3), at: '50% 30%', tall: '50% 22%' }, { n: 26, part: across(0, 2), at: '50% 30%', tall: '50% 26%' }] },
+      { kind: 'stack', from: 'below', words: 'The ceremony', chapter: 'The ceremony', lines: [0, 1], photos: [{ n: 39, at: '70% 50%', tall: '62% 50%' }, { n: 31, at: '50% 46%', tall: '50% 44%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 36, at: '50% 70%', tall: '50% 48%' }, { n: 37, at: '50% 80%', tall: '50% 68%' }] },
+      { kind: 'strip', from: 'right', photos: [{ n: 40, tall: '56% 50%' }, { n: 42, tall: '44% 50%' }, { n: 41, part: across(1, 2) }] },
+      { kind: 'full', from: 'middle', light: 'always', photos: [{ n: 43, at: '50% 60%', tall: '47% 50%' }] },
+      { kind: 'trio', from: 'left', photos: [{ n: 45, part: [0, 0.502, 1, 1] }, { n: 46, at: '50% 60%', tall: '50% 56%' }, { n: 47 }] },
+      { kind: 'frames', from: 'below', black: true, light: 'always', words: 'After dark', say: [0], heading: 'Dinner on the terrace', chapter: 'Dinner', lines: [0, 0], photos: [{ n: 51, at: '50% 60%', tall: '40% 50%' }, { n: 52, at: '50% 70%', tall: '40% 50%' }] },
+      { kind: 'tuck', from: 'right', black: true, light: 'always', words: 'After dark', say: [1], chapter: 'After dark', photos: [{ n: 62, at: '50% 60%', tall: '50% 50%', rise: '-22%' }] },
+      { kind: 'halves', from: 'sides', light: 'always', photos: [{ n: 57, part: across(0, 2), at: '50% 70%' }, { n: 57, part: across(1, 2), at: '50% 70%' }] },
+      { kind: 'strip', from: 'right', black: true, light: 'always', photos: [{ n: 58, part: [0, 0, 1, 0.662], tall: '94% 50%' }, { n: 60, part: [0, 0.4215, 0.6885, 1] }, { n: 61, part: [0, 0, 1, 0.4985] }, { n: 61, part: [0, 0.503, 0.4985, 0.749] }] },
+      { kind: 'end', from: 'below', photos: [{ n: 55, at: '46% 50%', tall: '46% 60%' }] },
+    ],
+  },
+};

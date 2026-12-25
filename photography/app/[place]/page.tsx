@@ -8,7 +8,7 @@ import MoreStories from '@/components/MoreStories';
 import Questions from '@/components/Questions';
 import { stories } from '@/lib/content';
 import { places } from '@/lib/places';
-import { crumbs } from '@/lib/schema';
+import { crumbs, pictures } from '@/lib/schema';
 import { share } from '@/lib/share';
 import { pageTitle, photoUrl } from '@/lib/site';
 import { spotHref, spots } from '@/lib/spots';
@@ -91,6 +91,7 @@ export default async function PlacePage({ params }: Props) {
         </p>
       </div>
       <MoreStories of={page.more.map((slug) => stories.find((s) => s.slug === slug)!)} />
+      <Data of={pictures([{ photo: cover, alt: page.alt }, ...page.parts])} />
       <Data of={crumbs([page.name, `/${page.slug}/`])} />
     </article>
   );

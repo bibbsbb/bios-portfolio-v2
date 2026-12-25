@@ -8,13 +8,13 @@ import Walk from '@/components/Walk';
 import Data from '@/components/Data';
 import { SeenIn } from '@/components/Words';
 import { coverOf, galleries, photosOf, stories, venueStories } from '@/lib/content';
-import { webPage } from '@/lib/schema';
+import { pictures, webPage } from '@/lib/schema';
 import { photoUrl, SITE } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /** The painter standing. The opening has him seated, so the page never shows one photo twice. */
-const painter = { src: 'places/shoots/artist-studio-portrait-los-angeles-746035ba31.jpg', w: 1500, h: 2249 };
+const painter = { src: 'places/shoots/artist-studio-portrait-los-angeles-746035ba31.jpg', w: 1500, h: 2249, alt: 'A painter in a dark scarf standing in his studio, the floor covered in splashes of color' };
 
 const shoot = (id: string) => galleries.portraits.find((s) => s.id === id)!.photos;
 
@@ -67,7 +67,7 @@ export default function Home() {
         </div>
         <div className="spread spread-a">
           <Plate id="shoot-22" n={0} alt="A woman with curly hair in a rust red swimsuit, sitting on rocks among palm leaves" sizes="58vw" />
-          <Plate id="shoot-5" photo={painter} alt="A painter in a dark scarf standing in his studio, the floor covered in splashes of color" sizes="30vw" />
+          <Plate id="shoot-5" photo={painter} alt={painter.alt} sizes="30vw" />
         </div>
         <div className="spread spread-b">
           <Plate id="shoot-7" n={2} alt="A man in a patterned vest shouting at the camera against a yellow wall" sizes="50vw" />
@@ -102,6 +102,7 @@ export default function Home() {
         ))}
       </section>
 
+      <Data of={pictures([{ photo: painter }])} />
       <Data of={{ '@context': 'https://schema.org', ...webPage('Brandon Bibbins Photography', '/', { about: { '@id': `${SITE}/#business` } }) }} />
     </>
   );

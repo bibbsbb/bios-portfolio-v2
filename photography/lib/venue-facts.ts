@@ -72,6 +72,15 @@ export const venueFacts: Record<string, Facts> = {
     ],
     source: ['From The Willows and its wedding brochure, December 2026.', [['The Willows', 'https://thewillowspalmsprings.com/events-and-weddings/'], ['wedding brochure', 'https://willowspalmsprings.com/wp-content/uploads/2025/10/ODonnell_House_Weddings_Brochure.pdf']]],
   },
+  'tivoli-italian-villa-wedding-fallbrook': {
+    rows: [
+      ['The name', 'Tivoli now. Trademark Venues runs it'],
+      ['Ceremony', 'In a courtyard with fountains, or on a terrace that looks at the hills'],
+      ['Dinner', 'Under a tented pavilion with wood beams'],
+      ['Address', '4103 E Mission Road, Fallbrook'],
+    ],
+    source: ['From Trademark Venues, December 2026.', [['Trademark Venues', 'https://trademarkvenues.com/tivoli/']]],
+  },
   'meadowood-napa-valley-wedding': {
     rows: [
       ['Meadowood', 'Open. Parts of it burned in the 2020 Glass Fire. Its event spaces list 6 to 80 people, so ask what it can do for a wedding'],

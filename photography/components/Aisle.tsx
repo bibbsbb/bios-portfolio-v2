@@ -80,7 +80,7 @@ export default function Aisle({ title, heading, door, pairs, end, children }: Pr
           )}
           {title.map((half, k) => (
             <div key={half} className="door" data-z="0" aria-hidden={k ? true : undefined} style={{ '--at': door.at } as React.CSSProperties}>
-              <Image src={photoUrl(door.photo)} alt={k ? '' : door.alt} width={door.photo.w} height={door.photo.h} sizes="(max-aspect-ratio: 4 / 5) 120vw, 100vw" quality={82} loading="eager" fetchPriority="high" />
+              <Image src={photoUrl(door.photo)} alt={door.alt} width={door.photo.w} height={door.photo.h} sizes="(max-aspect-ratio: 4 / 5) 120vw, 100vw" quality={82} loading="eager" fetchPriority="high" />
               <span className="door-word" aria-hidden="true">
                 <Kern>{half}</Kern>
               </span>
