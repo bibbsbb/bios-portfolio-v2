@@ -28,8 +28,7 @@ export const venueFacts: Record<string, Facts> = {
   'millwick-wedding-venue': {
     rows: [
       ['Ceremony', 'In the courtyard'],
-      ['Dinner', 'In the Grand Hall, up to 175 seated'],
-      ['Included', 'Tables and chairs for 150'],
+      ['Dinner', 'In the Grand Hall'],
       ['The building', 'Put up in the 1940s as a livery, then used for cold storage'],
       ['Address', '800 E 4th Place, Los Angeles'],
     ],
@@ -38,8 +37,7 @@ export const venueFacts: Record<string, Facts> = {
   'smogshoppe-wedding': {
     rows: [
       ['Ceremony', 'In the garden courtyard'],
-      ['Dinner', 'In the Grand Hall, up to 150 seated'],
-      ['Included', 'Tables and chairs for 98'],
+      ['Dinner', 'In the Grand Hall'],
       ['Address', '2651 S La Cienega Blvd, Los Angeles'],
     ],
     source: ['From Marvimon, which runs it, December 2026.', [['Marvimon', 'https://marvimon.com/venues/smogshoppe/weddings/']]],

@@ -6,7 +6,7 @@ import { Press, Quotes } from '@/components/Words';
 import { clips } from '@/lib/press';
 import { crumbs, PERSON, published } from '@/lib/schema';
 import { shareCrop } from '@/lib/share';
-import { photoUrl, SITE, social } from '@/lib/site';
+import { photoUrl, PINTEREST, SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'About Brandon Bibbins, Photographer',
@@ -74,7 +74,7 @@ export default function About() {
           '@context': 'https://schema.org',
           '@type': 'ProfilePage',
           '@id': `${SITE}/about/`,
-          mainEntity: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', sameAs: social.map((s) => s.href), subjectOf: published(interview) },
+          mainEntity: { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins', sameAs: [PINTEREST], subjectOf: published(interview) },
         }}
       />
       <Data of={crumbs(['About', '/about/'])} />

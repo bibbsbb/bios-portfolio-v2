@@ -44,6 +44,18 @@ const questions: Question[] = [
     a: 'The sheets here include Kodak Portra 160, Portra 400 and Ektar 100, along with black and white. On some frames you can read the name along the edge.',
   },
   {
+    q: 'Does film cost more than digital?',
+    a: 'Yes. Film, developing and scanning are paid for by the roll. A 35mm roll has 36 photos, and most medium format cameras get 10 to 16. Tell me early if you want film, so it goes in the quote.',
+  },
+  {
+    q: 'Which parts of a wedding day suit film?',
+    a: 'Portraits of the two of you outside, and getting ready by a window. I shoot the family groups, dinner and dancing on digital, because it handles dark rooms and fast moments better.',
+  },
+  {
+    q: 'Do film photos take longer?',
+    a: 'Yes. The rolls go to a lab to be developed and scanned before I can start on them.',
+  },
+  {
     q: 'Where do you shoot film?',
     a: [
       'Los Angeles and the South Bay: El Segundo, Manhattan Beach, Redondo Beach, Torrance and Palos Verdes.',

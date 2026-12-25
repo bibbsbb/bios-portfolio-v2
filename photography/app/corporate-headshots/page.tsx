@@ -19,7 +19,7 @@ const BOOK = 'corporate';
 export const metadata: Metadata = {
   title: 'Corporate Headshots, Los Angeles & South Bay',
   description:
-    'Corporate and business headshots, team photos and executive portraits for companies in El Segundo, Manhattan Beach, Torrance and Los Angeles. At your office or in a studio.',
+    'Corporate headshots, team photos and executive portraits for companies in El Segundo, Manhattan Beach, Torrance and Los Angeles, at your office or in a studio.',
   alternates: { canonical: PATH },
   openGraph: shareCrop('corporate-headshots-los-angeles-office-team', 'Four women from one team standing together in an office'),
 };

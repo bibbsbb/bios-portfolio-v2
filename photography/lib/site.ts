@@ -54,9 +54,14 @@ export const STUDIO = {
   map: 'https://www.google.com/maps/search/?api=1&query=Brandon+Bibbins+Photography%2C+516+N+Sepulveda+Blvd+%23114%2C+Manhattan+Beach%2C+CA+90266',
 };
 
-export const social = [
-  { href: 'https://www.facebook.com/bibbsphoto', label: 'Facebook' },
-  { href: 'https://www.pinterest.com/brandonbibbins/', label: 'Pinterest' },
+export const PINTEREST = 'https://www.pinterest.com/brandonbibbins/';
+
+/** The business's own profiles elsewhere, for search engines only. Each one was opened and checked on December 25, 2026. */
+export const PROFILES = [
+  // The Google Business Profile, by its permanent number.
+  'https://www.google.com/maps?cid=13400416854414157752',
+  'https://www.theknot.com/marketplace/brandon-bibbins-photography-el-segundo-ca-1045679',
+  PINTEREST,
 ];
 
 export const quotes = [

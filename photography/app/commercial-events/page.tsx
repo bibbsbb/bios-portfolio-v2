@@ -29,6 +29,15 @@ export const metadata: Metadata = {
 const to = (kind: string, ...names: (keyof typeof work)[]): Pic[] => names.map((n) => ({ photo: work[n], alt: work[n].alt, href: `/contact/#${kind}` }));
 
 const questions: Question[] = [
+  { q: 'What do you need for a quote?', a: 'What you want photographed, the place, the date, the hours, and where the photos will be used. A budget range helps too.' },
+  { q: 'Why does it matter where the photos will be used?', a: 'A post on your own page and a national ad are different jobs, so it changes the price. Tell me where they will run and for how long.' },
+  {
+    q: 'Do we need a permit?',
+    a: [
+      'Not in a studio. A commercial shoot on a street, in a park or on a beach around Los Angeles usually needs one, and each city has its own rules. Here is what I know about photo permits.',
+      [['what I know about photo permits', '/guides/photo-permits-los-angeles/']],
+    ],
+  },
   { q: 'Can you do photos and video on the same job?', a: 'Yes. Tell me both when you write, so I can plan the time.' },
   { q: 'Do you shoot from the air?', a: ['Yes. I shoot drone photos and video. The aerials page shows the coast and the city.', [['aerials page', '/aerials/']]] },
 ];

@@ -9,6 +9,7 @@ import Deck from '@/components/Deck';
 import Kern from '@/components/Kern';
 import Linked from '@/components/Linked';
 import MoreStories from '@/components/MoreStories';
+import Questions from '@/components/Questions';
 import Wall from '@/components/Wall';
 import type { Para } from '@/lib/places';
 import { coverOf, photosOf, stories, venueStories, type Block } from '@/lib/content';
@@ -20,6 +21,7 @@ import { clipsFor } from '@/lib/press';
 import { AUTHOR, crumbs, pictures, published, PUBLISHER } from '@/lib/schema';
 import { share, shareCrop } from '@/lib/share';
 import { pageTitle, photoUrl, SITE } from '@/lib/site';
+import { storyExtra } from '@/lib/story-extra';
 import { venueFacts } from '@/lib/venue-facts';
 
 export const dynamicParams = false;
@@ -86,6 +88,7 @@ export default async function StoryPage({ params }: Props) {
   if (!story) notFound();
   const cover = coverOf(story);
   const facts = venueFacts[slug];
+  const extra = storyExtra[slug];
   const press = clipsFor(`/blog/${slug}/`);
   const isGuide = story.kind === 'guide';
   const ask = isGuide ? slug.startsWith('an-engagement') && 'engagement' : story.kind;
@@ -110,6 +113,8 @@ export default async function StoryPage({ params }: Props) {
       else said[++nth > 1 ? `${under} ${nth}` : under] = b;
     });
   }
+
+  const words = plan ? story.body.slice(lastPhotos + (thanks ? 2 : 1)) : story.body;
 
   const show = (block: Block, i: number) => {
     switch (block.t) {
@@ -176,7 +181,18 @@ export default async function StoryPage({ params }: Props) {
             <Linked>{notes[slug]}</Linked>
           </aside>
         )}
-        {(plan ? story.body.slice(lastPhotos + (thanks ? 2 : 1)) : story.body).map(show)}
+        {(extra?.last ? words.slice(0, -1) : words).map(show)}
+        {extra?.parts.flatMap(({ h, p = [], list }) => [
+          <h2 key={h}>{h}</h2>,
+          ...p.map((t, i) => <Linked key={`${h}-${i}`}>{t}</Linked>),
+          list && (
+            <ul key={`${h}-list`}>
+              {list.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          ),
+        ])}
         {facts && (
           <>
             <h2>Getting married here</h2>
@@ -189,6 +205,13 @@ export default async function StoryPage({ params }: Props) {
               ))}
             </dl>
             <Linked>{facts.source}</Linked>
+          </>
+        )}
+        {extra && (
+          <>
+            <h2>Questions</h2>
+            <Questions of={extra.questions} />
+            {extra.last && words.slice(-1).map(show)}
           </>
         )}
         {ask && (

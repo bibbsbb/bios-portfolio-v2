@@ -2,7 +2,7 @@ import { located } from '@/lib/geo';
 import { sharedWith, takenAt } from '@/lib/photo-places';
 import { places } from '@/lib/places';
 import type { Clip } from '@/lib/press';
-import { photoUrl, SITE, social, STUDIO, type Photo, type PhotoSet } from '@/lib/site';
+import { photoUrl, PROFILES, SITE, STUDIO, type Photo, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
 const BUSINESS = `${SITE}/#business`;
@@ -31,11 +31,13 @@ export const site = {
   '@graph': [
     { '@type': 'WebSite', '@id': WEBSITE, name: 'Brandon Bibbins Photography', url: `${SITE}/`, publisher: { '@id': BUSINESS } },
     {
-      '@type': 'ProfessionalService',
+      // A ProfessionalService is already an Organization, but some checkers only look for the word.
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': BUSINESS,
       name: 'Brandon Bibbins Photography',
       description: 'Wedding, family, portrait, fashion and editorial photographer in Los Angeles and the South Bay.',
       url: `${SITE}/`,
+      logo: `${SITE}/logo.png`,
       image: `${SITE}/og.jpg`,
       address: {
         '@type': 'PostalAddress',
@@ -56,7 +58,7 @@ export const site = {
         itemOffered: { '@type': 'Service', name, url: SITE + path },
       })),
       founder: { '@id': PERSON },
-      sameAs: social.map((s) => s.href),
+      sameAs: PROFILES,
     },
     {
       '@type': 'Person',

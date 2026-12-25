@@ -51,8 +51,14 @@ const lace = roll.map((what, i) => still(`maternity-black-lace-${i + 1}`, 638, 6
 const questions: Question[] = [
   { q: 'When should I book?', a: ['Early, for a date between 28 and 34 weeks. With twins, plan sooner. The maternity guide has more.', [['maternity guide', GUIDE]]] },
   { q: 'Can my partner and kids be in the photos?', a: 'Yes. We can do some with everyone and some of you alone.' },
+  { q: 'Studio, home or beach?', a: 'The studio is quiet and simple, with a chair close by. Home is the easiest. The beach has the best light, but it can be windy.' },
+  { q: 'What should I bring?', a: 'Water, a snack, flat shoes and a warm layer. Wear loose clothes on the way, because tight waistbands leave marks. Bring one small thing for the baby if you want it in a photo.' },
+  {
+    q: 'What should everyone else wear?',
+    a: ['Solid colors that go with yours. There is more in the family photo guide.', [['the family photo guide', '/guides/what-to-wear-for-family-photos/']]],
+  },
   { q: 'Do we need a permit for the beach?', a: 'A paid shoot on the sand can need one, and it depends on the beach. Ask me early and we will sort it out before the date is set.' },
-  { q: 'What if the baby comes early?', a: 'Look after yourselves first. We can move the date, or photograph the baby when you are ready.' },
+  { q: 'What if the baby comes early?', a: 'Look after yourselves first. Write to me when you are ready, and we will photograph the baby instead.' },
 ];
 
 export default function Maternity() {

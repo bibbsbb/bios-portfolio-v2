@@ -246,7 +246,7 @@ export const newGuides: Guide[] = [
       {
         h: 'Studio, home or beach',
         p: [
-          'The studio is quiet and simple, with a chair close by. Home is the easiest, and the photos mean more later. The beach gives you the most light and the most weather.',
+          'The studio is quiet and simple, with a chair close by. Home is the easiest. The beach has the best light, but it can be windy.',
           ['For the beach, my South Bay guide has the best hour for every month.', [['South Bay guide', '/guides/south-bay-beach-photos/']]],
         ],
         photo: from('families', 'set-2', 1),
@@ -256,7 +256,7 @@ export const newGuides: Guide[] = [
     ],
     questions: [
       { q: 'Can my partner and kids be in the photos?', a: 'Yes. We can do some with everyone and some of you alone.' },
-      { q: 'What if the baby comes early?', a: 'Look after yourselves first. We can move the date, or photograph the baby when you are ready.' },
+      { q: 'What if the baby comes early?', a: 'Look after yourselves first. Write to me when you are ready, and we will photograph the baby instead.' },
       {
         q: 'What should everyone else wear?',
         a: ['Solid colors that go with yours. There is more in the family photo guide.', [['the family photo guide', '/guides/what-to-wear-for-family-photos/']]],

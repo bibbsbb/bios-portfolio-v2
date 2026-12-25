@@ -5,7 +5,7 @@ import PageHead from '@/components/PageHead';
 import Sheets from '@/components/Sheets';
 import Questions from '@/components/Questions';
 import { galleries } from '@/lib/content';
-import type { Question } from '@/lib/places';
+import { BEACH_RULES, type Question } from '@/lib/places';
 import { crumbs, gallery, service } from '@/lib/schema';
 import { share } from '@/lib/share';
 
@@ -18,6 +18,16 @@ export const metadata: Metadata = {
 };
 
 const questions: Question[] = [
+  {
+    q: 'Can you fly over the beach?',
+    a: [
+      'Not from the sand. Los Angeles County does not allow drones on its beaches, and much of the coast here is near an airport, where a flight needs approval first. Send me the place and I will find out what is possible.',
+      [['does not allow drones on its beaches', BEACH_RULES]],
+    ],
+  },
+  { q: 'Can you fly at our wedding?', a: 'Sometimes. It depends on the airspace, the venue’s rules and the weather. Send me the venue and I will check. If the weather is bad that day, we skip the drone.' },
+  { q: 'What should I send you?', a: 'A pin on a map, what the photos are for, whether you want stills or video, and the one photo you can’t do without. Tell me who owns the property too, so we can ask permission.' },
+  { q: 'What if it is windy or cloudy on the day of our shoot?', a: 'We move it. Low cloud often sits on the coast until late morning, most of all in May and June, so choose a second date when you choose the first.' },
   { q: 'Do you shoot stills and video?', a: 'Yes, both, and on the same flight if you need them.' },
   { q: 'Can I buy a print?', a: ['Yes. These are available as wall art. Tell me which one and how big.', [['Tell me which one', '/contact/#something']]] },
   {

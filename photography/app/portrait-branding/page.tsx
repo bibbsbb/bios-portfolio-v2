@@ -37,6 +37,25 @@ const questions: Question[] = [
     a: ['In a studio, at your office or home, or outside. These are the places I have photographed around Los Angeles.', [['the places I have photographed', '/photoshoot-locations/']]],
   },
   {
+    q: 'I don’t like having my photo taken. Will this work?',
+    a: 'Yes. Plenty of people feel that way. I tell you where to stand, where to look and what to do with your hands. The first few photos are only for warming up.',
+  },
+  {
+    q: 'How many outfits should I bring?',
+    a: 'Three is enough for a portrait or branding shoot. Bring one you would wear to meet your best client, one for a normal day and one you love and never get to wear.',
+  },
+  {
+    q: 'What do you need for a quote?',
+    a: [
+      'What the photos are for, how many looks, where they will run and for how long, and the date you need them. My page on how to brief a fashion shoot has a list you can copy.',
+      [['how to brief a fashion shoot', '/guides/how-to-brief-a-fashion-shoot/']],
+    ],
+  },
+  {
+    q: 'Do you shoot film?',
+    a: ['Yes. Medium format film, 35mm film and digital. My film page has the contact sheets.', [['film page', '/film/']]],
+  },
+  {
     q: 'Have your portraits been published?',
     a: [
       'Yes. EDGE ran three of my photos with its interview of Nicole Ari Parker and Boris Kodjoe, and The Martha Blog ran my photos of Martha Stewart. See the press page.',

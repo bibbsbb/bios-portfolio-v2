@@ -24,6 +24,7 @@ export const STATE_PAID = 'https://parks.ca.gov/?page_id=30234';
 export const LEO_CARRILLO = 'https://www.parks.ca.gov/?page_id=616';
 export const MALIBU_CREEK = 'https://www.parks.ca.gov/?page_id=614';
 export const COUNTY_PARKS = 'https://parks.lacounty.gov/filming-faqs/';
+export const COUNTY_PERMIT = 'https://parks.lacounty.gov/obtain-a-permit/';
 export const VASQUEZ = 'https://parks.lacounty.gov/vasquez-rocks-natural-area-and-nature-center/';
 export const FOREST_FILM = 'https://www.fs.usda.gov/working-with-us/contracts-commercial-permits/filming';
 export const FOREST = 'https://www.fs.usda.gov/r05/angeles';
@@ -642,6 +643,10 @@ export const spots: Spot[] = [
           [
             'This is a Los Angeles County park. The county says a hired photographer taking wedding or special occasion photos needs a permit from FilmLA. It also says the yearly photo badge is not accepted at Vasquez Rocks, so each shoot needs its own.',
             [['The county says', COUNTY_PARKS]],
+          ],
+          [
+            'Its permit page says filming in county parks is only allowed Monday to Friday. In a Natural Area like this one, it also asks for a visit beforehand and a county monitor on the day.',
+            [['Its permit page', COUNTY_PERMIT]],
           ],
           ['For opening hours, call the park or check its page on the day.', [['its page', VASQUEZ]]],
         ],

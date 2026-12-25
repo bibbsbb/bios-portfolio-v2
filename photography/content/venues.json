@@ -306,9 +306,9 @@
   "c": "#828272"
  },
  "calamigos-oak": {
-  "src": "places/venues/calamigos-oak-2aee0e68.jpg",
-  "w": 1600,
-  "h": 2000,
+  "src": "/images/venues/calamigos-oak.jpg",
+  "w": 1400,
+  "h": 1750,
   "c": "#929785"
  },
  "calamigos-wheel": {
