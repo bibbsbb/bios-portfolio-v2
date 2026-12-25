@@ -39,6 +39,9 @@ const SIZES: Partial<Record<DeckSlide['kind'], string>> = {
   trio: `${UPRIGHT} 100vw, 60vw`,
 };
 
+/** The typeface leaves a gap after a capital V or W; the stylesheet closes it. */
+const close = (name: string) => name.split(/([VW])(?=[a-z])/).map((part, i) => (i % 2 ? <i key={i}>{part}</i> : part))
+
 /**
  * A story as slides that fill the screen. Scrolling moves through them, and so do a sideways swipe, the arrow keys,
  * the two arrows and the list of chapters. When you stop between two slides it goes on to the nearest one.
@@ -299,14 +302,14 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
   const chapter = chapters.findLastIndex((c) => c.at <= on);
 
   const here = starts.findLastIndex((n) => n <= on);
-  const { kind, black, flip, pale, words: worded } = slides[here];
+  const { kind, black, flip, pale, low, words: worded } = slides[here];
   const moved = kind === 'tuck' && on > starts[here];
   /** What the chapter marks lie on: down the side on a wide screen, along the foot on a phone. */
   const side = !black && (kind === 'trio' || (kind === 'stack' && (flip || pale))) ? 'white' : undefined;
-  const foot = !black && (moved || !(['cover', 'full', 'halves', 'tuck', 'gates'].includes(kind) || (kind === 'frames' && !worded))) ? 'white' : undefined;
+  const foot = !black && (moved || (low && kind !== 'cover') || !(['cover', 'full', 'halves', 'tuck', 'gates'].includes(kind) || (kind === 'frames' && !worded))) ? 'white' : undefined;
 
   return (
-    <section ref={root} className="deck" aria-label={`${plan.names.join(' and ')}, slide by slide`} style={{ '--rests': last } as React.CSSProperties}>
+    <section ref={root} className="deck" aria-label={`${plan.names.join(plan.venue ? ' ' : ' and ')}, slide by slide`} style={{ '--rests': last } as React.CSSProperties}>
       <div className="deck-stage" data-side={side} data-foot={foot}>
         {slides.map((s, i) => {
           const all = saying(s)?.text;
@@ -329,8 +332,8 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
               <div className="leaf-in">
                 {s.kind === 'cover' && (
                   <>
-                    <h1>
-                      <span>{plan.names[0]}</span> <span className="hush">and</span> <span>{plan.names[1]}</span>
+                    <h1 data-one={plan.names.length === 1 || undefined} data-long={plan.names.some((n) => n && n.length > 8) || undefined}>
+                      <span>{close(plan.names[0])}</span> {!plan.venue && <span className="hush">and</span>} {plan.names[1] && <span>{close(plan.names[1])}</span>}
                     </h1>
                     <p className="cover-line">
                       {plan.line}

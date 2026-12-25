@@ -3575,6 +3575,21 @@ input[type='date']::-webkit-date-and-time-value {
   letter-spacing: -0.045em;
   pointer-events: none;
 }
+/* Venue names run longer than first names. One word stands alone across the sky of the photo. */
+.leaf-cover h1[data-long] {
+  font-size: min(6.6vw, 20svh);
+}
+.leaf-cover h1[data-one] {
+  align-items: start;
+  justify-content: center;
+  padding-top: max(100px, 13svh);
+  font-size: min(17vw, 34svh);
+}
+/* The typeface leaves a gap after a capital V or W. */
+.leaf-cover h1 i {
+  margin-right: -0.09em;
+  font-style: normal;
+}
 .leaf-cover .leaf-photos::after {
   content: '';
   position: absolute;
@@ -3629,13 +3644,27 @@ input[type='date']::-webkit-date-and-time-value {
   .leaf-cover[data-light='always'] h1 {
     color: #fff;
   }
+  .leaf-cover h1[data-long] {
+    font-size: min(15vw, 11svh);
+    white-space: nowrap;
+  }
+  .leaf-cover h1[data-one] {
+    justify-content: start;
+    align-items: stretch;
+    padding-top: 96px;
+    font-size: min(17.6vw, 14svh);
+    text-align: center;
+  }
+  .leaf-cover h1[data-one][data-long] {
+    font-size: min(16.2vw, 14svh);
+  }
   .leaf-cover .leaf-photos::after {
     background: linear-gradient(#0000 58%, #000c 92%);
   }
   .leaf-cover[data-light='always'] .leaf-photos::after {
     background: linear-gradient(#0007, #0003 34%, #0000 46% 58%, #000c 92%);
   }
-  .leaf-cover h1 span:last-child {
+  .leaf-cover h1:not([data-one]) span:last-child {
     text-align: right;
   }
   .leaf-cover[data-low] h1 {
@@ -3653,6 +3682,22 @@ input[type='date']::-webkit-date-and-time-value {
   .cover-line a {
     display: block;
     margin: 4px 0 0;
+  }
+}
+/* Small and sideways phones: keep the name off the faces. */
+@media (max-height: 600px) and (orientation: portrait) {
+  .leaf-cover h1:not([data-one]) {
+    padding-top: 76px;
+    font-size: min(19vw, 10.5svh);
+  }
+  .leaf-cover h1[data-long]:not([data-one]) {
+    font-size: 13.4vw;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .leaf-cover h1[data-one] {
+    padding-top: 56px;
+    font-size: min(17vw, 25svh);
   }
 }
 .story-all {
