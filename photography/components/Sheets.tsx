@@ -9,9 +9,9 @@ import { photoUrl, SIZES, type PhotoSet } from '@/lib/site';
 /** Threes of the same upright shape take turns: one large with two small, three edge to edge, then the first one mirrored. */
 const TURNS = ['left', 'strip', 'right', 'strip'] as const;
 
-/** The line under the name of someone with a story of their own. */
-const WORDS: Record<string, string> = {
-  'LaShawn McFadden': 'LaShawn and I have worked together for years. A few looks from our shoots.',
+/** The headline and the line under it for someone with a story of their own. Search engines still get the full name with each photo. */
+const STORIES: Record<string, { title: string; words: string }> = {
+  'LaShawn McFadden': { title: 'Mac', words: 'Mac and I have worked together for years. A few looks from our shoots.' },
 };
 
 function layouts(sets: PhotoSet[]) {
@@ -73,8 +73,8 @@ export default function Sheets({ sets, subject, moving = false, lead = true }: {
           return (
             <section key={set.id} id={set.id} className="sheets-story" aria-labelledby={`${set.id}-name`}>
               <header>
-                <h2 id={`${set.id}-name`}>{set.person}</h2>
-                <p>{WORDS[set.person]}</p>
+                <h2 id={`${set.id}-name`}>{STORIES[set.person].title}</h2>
+                <p>{STORIES[set.person].words}</p>
               </header>
               {sets.slice(s, end < 0 ? undefined : end).map((part, i) => spread(part, s + i))}
             </section>
