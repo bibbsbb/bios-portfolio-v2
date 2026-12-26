@@ -1941,6 +1941,27 @@ html[data-intro='on'] .stage {
     background-position: 100% 0;
   }
 }
+/* One person's own story: a name, a line, then spreads set closer together than separate shoots are. */
+.sheets-story {
+  display: grid;
+  gap: clamp(28px, 4.5vw, 84px);
+  min-width: 0;
+  padding-block: clamp(24px, 5vw, 96px);
+  scroll-margin-top: 60px;
+}
+.sheets-story header {
+  display: grid;
+  gap: clamp(12px, 1.4vw, 24px);
+  padding: 0 var(--edge);
+}
+.sheets-story h2 {
+  margin-left: -0.03em;
+  font: 400 clamp(2.7rem, 5.9vw, 6.8rem) / 1.08 var(--display);
+  letter-spacing: -0.03em;
+}
+.sheets-story p {
+  max-width: 27rem;
+}
 /* Nine frames of one roll, like a contact sheet. */
 .sheet-tiles {
   --gap: 5px;
@@ -2103,6 +2124,13 @@ html[data-intro='on'] .stage {
   }
   [data-live] .sheet-wide img {
     height: 70svh;
+  }
+  /* The last photo of a story stays whole: its pose is wider than an upright crop. */
+  [data-live] .sheets-story .sheet-wide:last-child img {
+    height: auto;
+  }
+  .sheets-story {
+    padding-bottom: 84px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

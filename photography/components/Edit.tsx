@@ -29,8 +29,8 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
   const label = KINDS.find(([k]) => k === kind)![1];
 
   useEffect(() => {
-    if (hash.startsWith('shoot-')) document.getElementById(hash)?.scrollIntoView();
-  }, [hash]);
+    if (sets.some((s) => s.id === hash)) document.getElementById(hash)?.scrollIntoView();
+  }, [hash, sets]);
 
   // The menu link to this page has no hash, so on its own it would leave the filter where it was.
   useEffect(() => {

@@ -137,7 +137,7 @@ export const service = (name: string, path: string) => ({
 type Shot = Omit<Photo, 'c'>;
 
 /** One photo: the file, the same words as its alt text, who took it, and where, if that is known. */
-export const image = (p: Shot, alt = p.alt) => {
+export const image = (p: Shot, alt = p.alt, person?: string) => {
   const me = { '@type': 'Person', '@id': PERSON, name: 'Brandon Bibbins' };
   const other = sharedWith(p.src);
   return {
@@ -151,6 +151,7 @@ export const image = (p: Shot, alt = p.alt) => {
     ...(!other && { copyrightNotice: 'Brandon Bibbins Photography' }),
     creator: other ? [{ '@type': 'Organization', name: other }, me] : me,
     contentLocation: takenAt(p.src),
+    ...(person && { about: { '@type': 'Person', name: person } }),
   };
 };
 
@@ -161,7 +162,7 @@ export const gallery = (name: string, path: string, sets: PhotoSet[]) => ({
   name,
   url: SITE + path,
   author: { '@id': PERSON },
-  image: sets.flatMap((s) => s.photos.map((p) => image(p))),
+  image: sets.flatMap((s) => s.photos.map((p) => image(p, p.alt, s.person))),
 });
 
 /** The photos on any other page. One with no words of its own uses the ones kept with the photo. */
