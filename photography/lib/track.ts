@@ -34,13 +34,20 @@ export function track(name: Step, data?: Detail) {
 
 /** Boudoir is private, so it is counted without saying what it was. */
 export const kindOf = (type: string) => (type === 'Boudoir' ? 'Private' : type);
-export const placeOf = (path: string) => (path.startsWith('/boudoir') ? '/private/' : path);
+export const placeOf = (path: string) => (/boudoir/i.test(path) ? '/private/' : path);
 
 /** Keeps the tags on links from the Google profile (utm_…) and drops everything else after ? or #. */
 export const cleanUrl = (href: string) => {
   const url = new URL(href);
   const tags = new URLSearchParams([...url.searchParams].filter(([k]) => /^utm_(source|medium|campaign|content)$/.test(k)));
   return url.origin + placeOf(url.pathname) + (tags.size ? `?${tags}` : '');
+};
+
+/** Where the visitor came from, without anything after ? or #. Our own pages get the same cover as above. */
+const cameFrom = (href: string) => {
+  if (!URL.canParse(href)) return '';
+  const url = new URL(href);
+  return url.origin === window.location.origin ? cleanUrl(href) : url.origin + url.pathname;
 };
 
 const KEY = 'uncounted';
@@ -90,7 +97,7 @@ export function startGoogle() {
 
 const here = (from: string) => {
   const hidden = placeOf(window.location.pathname) !== window.location.pathname;
-  return { page_location: cleanUrl(window.location.href), page_title: hidden ? 'Private' : document.title, page_referrer: from };
+  return { page_location: cleanUrl(window.location.href), page_title: hidden ? 'Private' : document.title, page_referrer: cameFrom(from) };
 };
 
 let last = '';
