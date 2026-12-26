@@ -8,7 +8,6 @@ import Track from '@/components/Track';
 import { INTRO_SCRIPT } from '@/lib/intro';
 import { site } from '@/lib/schema';
 import { OG, SITE } from '@/lib/site';
-import { tracking } from '@/lib/track';
 import './site.css';
 
 const display = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display' });
@@ -45,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Chat />
         <Data of={site} />
-        {tracking && <Track />}
+        <Track />
       </body>
     </html>
   );

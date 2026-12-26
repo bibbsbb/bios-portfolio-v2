@@ -12,7 +12,7 @@ import { headshots } from '@/lib/headshots';
 import { spotHref, spots } from '@/lib/spots';
 import { venueHref, venues } from '@/lib/venues';
 
-const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'about/', 'contact/', 'clients/', 'press/', 'engagements/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/'];
+const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'about/', 'contact/', 'clients/', 'press/', 'engagements/', 'blog/', 'guides/', 'photoshoot-locations/', 'wedding-venues/', 'privacy/'];
 
 /** Gallery pages list their photos too, so image search can find them. */
 const sheets: [string, PhotoSet[]][] = [

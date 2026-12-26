@@ -37,6 +37,9 @@ export default function Footer() {
               {STUDIO.street}, {STUDIO.city}, {STUDIO.state}&nbsp;{STUDIO.zip}
             </a>
           </p>
+          <p className="foot-at">
+            <Link href="/privacy/">Privacy</Link>
+          </p>
         </div>
       </div>
     </footer>
