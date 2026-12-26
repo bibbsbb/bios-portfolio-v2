@@ -458,10 +458,8 @@ export const mac: DeckPlan = {
   closing: 'Your turn',
   ask: ['Book a shoot', '/contact/#fashion'],
   slides: [
-    { kind: 'cover', chapter: 'Mac', low: true, light: 'always', photos: [{ n: 0, at: '50% 34%', tall: '36% 50%', short: '50% 31%' }] },
-    { kind: 'full', from: 'middle', chapter: 'Up close', light: 'always', black: true, photos: [{ n: 1, at: '50% 31%', tall: '56% 50%', short: '50% 29%' }] },
-    { kind: 'strip', from: 'right', chapter: 'By the window', light: 'always', black: true, photos: [{ n: 2 }, { n: 4 }, { n: 5 }, { n: 6 }, { n: 7 }] },
-    { kind: 'frames', from: 'middle', chapter: 'Closer', light: 'always', black: true, photos: [{ n: 8, at: '50% 23%', tall: '45% 50%', short: '50% 22%' }, { n: 9, at: '50% 20%', tall: '45% 50%', short: '50% 20%' }, { n: 11, at: '50% 10%', tall: '45% 50%', short: '50% 17%' }] },
+    { kind: 'cover', chapter: 'Mac', low: true, black: true, light: 'always', photos: [{ n: 0, at: '50% 86%', tall: '36% 50%' }] },
+    { kind: 'strip', from: 'right', chapter: 'By the window', light: 'always', black: true, photos: [{ n: 1 }, { n: 3 }, { n: 4 }, { n: 5 }, { n: 6 }] },
     {
       kind: 'flip',
       from: 'middle',
@@ -469,8 +467,10 @@ export const mac: DeckPlan = {
       black: true,
       light: 'always',
       words: 'The black suit',
-      photos: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map((n) => ({ n, at: '50% 62%', tall: '36% 50%', short: '50% 13%' })),
+      photos: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((n) => ({ n, at: '50% 62%', tall: '36% 50%', short: '50% 13%' })),
     },
+    { kind: 'frames', from: 'middle', chapter: 'Closer', light: 'always', black: true, photos: [{ n: 17, at: '50% 23%', tall: '45% 50%', short: '50% 22%' }, { n: 18, at: '50% 20%', tall: '45% 50%', short: '50% 20%' }, { n: 20, at: '50% 10%', tall: '45% 50%', short: '50% 17%' }] },
+    { kind: 'full', from: 'middle', chapter: 'Up close', light: 'always', black: true, photos: [{ n: 21, at: '50% 31%', tall: '56% 50%', short: '50% 29%' }] },
     { kind: 'end', from: 'below', photos: [{ n: 22, at: '50% 35%', tall: '50% 38%' }] },
   ],
 };

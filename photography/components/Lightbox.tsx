@@ -25,7 +25,11 @@ export default function Lightbox({
 
   useEffect(() => {
     const el = dialog.current;
-    if (el && !el.open) el.showModal();
+    if (el && !el.open) {
+      el.showModal();
+      // Otherwise the browser puts the focus, and a box, on Previous.
+      el.focus();
+    }
     document.documentElement.style.overflow = 'hidden';
     return () => {
       document.documentElement.style.overflow = '';
@@ -47,6 +51,7 @@ export default function Lightbox({
     <dialog
       ref={dialog}
       className="box"
+      tabIndex={-1}
       aria-label="Photo viewer"
       onClose={onClose}
       onPointerDown={(e) => {

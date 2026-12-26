@@ -2138,6 +2138,9 @@ html[data-intro='on'] .stage {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
 }
+.box:focus {
+  outline: none;
+}
 .box-photo {
   display: grid;
   place-items: center;
@@ -3633,6 +3636,23 @@ input[type='date']::-webkit-date-and-time-value {
   padding-right: 8vw;
   font-size: min(12.5vw, 30svh);
 }
+/* The whole figure, head to floor, in the black of the page. */
+@media (min-aspect-ratio: 4 / 5) {
+  .leaf-cover:has(h1[data-solo]) {
+    background: #000;
+  }
+  .leaf-cover:has(h1[data-solo]) .leaf-photos {
+    left: 6vw;
+    width: min(52vw, 83svh);
+    mask-image: linear-gradient(90deg, #0000, #000 22% 78%, #0000);
+  }
+}
+/* A phone held sideways: clear of the logo. */
+@media (min-aspect-ratio: 4 / 5) and (max-height: 500px) {
+  .leaf-cover:has(h1[data-solo]) .leaf-photos {
+    left: 23vw;
+  }
+}
 /* The typeface leaves a gap after a capital V or W. */
 .leaf-cover h1 i {
   margin-right: -0.09em;
@@ -4081,7 +4101,7 @@ input[type='date']::-webkit-date-and-time-value {
   /* The photo runs into the black of the page. Each frame lies over the last, so there is never a gap between two. */
   .leaf-flip .leaf-photos {
     inset: 0 auto 0 0;
-    width: 58vw;
+    width: min(58vw, 93svh);
     mask-image: linear-gradient(90deg, #000 70%, #0000);
   }
   .leaf-flip .ph[data-on] {
@@ -4369,8 +4389,11 @@ input[type='date']::-webkit-date-and-time-value {
       max-width: none;
       height: var(--high);
     }
+    /* Lower than the words, so her head stays clear of them on a short phone. */
     .leaf-flip .leaf-photos {
+      top: 84px;
       width: 100%;
+      height: auto;
       mask-image: none;
     }
     .leaf-flip .leaf-photos::after {
@@ -4378,11 +4401,12 @@ input[type='date']::-webkit-date-and-time-value {
       position: absolute;
       z-index: 2;
       inset: 0;
-      background: linear-gradient(#000c, #0000 32% 64%, #000 81%);
+      background: linear-gradient(#000, #0000 30% 61%, #000 77%);
       pointer-events: none;
     }
     .leaf-flip .leaf-words {
       top: calc(var(--bar) + 14px);
+      right: var(--edge);
       bottom: auto;
       left: var(--edge);
       width: auto;
