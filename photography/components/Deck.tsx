@@ -60,7 +60,11 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
     const wide = window.innerWidth;
     const xs = (stops.current[`${i} ${wide} ${window.innerHeight}`] ??= (() => {
       const track = el.querySelector<HTMLElement>('.leaf-photos')!;
-      return [...track.querySelectorAll<HTMLElement>('.ph')].map((ph) => clamp(wide / 2 - ph.offsetLeft - ph.offsetWidth / 2, wide - track.offsetWidth, 0));
+      const all = [...track.querySelectorAll<HTMLElement>('.ph')];
+      const end = Math.min(0, wide - track.offsetWidth);
+      const mid = all.map((ph) => clamp(wide / 2 - ph.offsetLeft - ph.offsetWidth / 2, end, 0));
+      // Upright photos, several to a screen: the second would rest where the first did. Even steps instead.
+      return mid[1] === mid[0] && all.every((ph) => !('part' in ph.dataset) && ph.offsetWidth < ph.offsetHeight) ? mid.map((_, n) => (end * n) / (mid.length - 1)) : mid;
     })());
     const k = Math.floor(q);
     return xs[k] + ((xs[k + 1] ?? xs[k]) - xs[k]) * ease(q - k);

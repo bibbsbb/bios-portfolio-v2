@@ -13,14 +13,13 @@ const PATH = '/portrait-branding/mac/';
 const shots = mac[0].photos.map((p) => ({ ...p, alt: p.alt! }));
 
 export const metadata: Metadata = {
-  title: 'Mac, Editorial Portraits Over the Years',
-  description: 'Mac and I have worked together for years. A few looks from our shoots: a white tank and blue jeans, all cream, denim, a black suit, and a red jumpsuit.',
+  title: 'Mac in a Black Suit, Editorial Portraits',
+  description: 'Mac in a loose black suit on a wooden box, lit by the sun through a studio window. Editorial portraits by Brandon Bibbins in Los Angeles.',
   alternates: { canonical: PATH },
   openGraph: share(shots[0], shots[0].alt),
 };
 
 const words = {
-  'White tank and blue jeans': { text: 'These are a few looks from our shoots. My favorites are the white tank with jeans, the all-cream look and the black suit.', links: [] },
   'The black suit': { text: 'Ten frames, one wooden box and the light from a window.', links: [] },
 };
 
@@ -40,7 +39,7 @@ export default function Mac() {
       <More
         title="More work"
         of={[
-          { href: '/portrait-branding/', name: 'Editorial', cover: galleries.portraits[0].photos[1] },
+          { href: '/portrait-branding/', name: 'Editorial', cover: galleries.portraits.find((s) => s.id === 'shoot-10')!.photos[0] },
           { href: '/film/', name: 'Film', cover: film[0].photos[0] },
         ]}
       />

@@ -3,6 +3,7 @@ import { OG, photoUrl, type Photo } from '@/lib/site';
 // The picture people see when a link is texted or posted. Apps crop it to a wide shape from the middle and skip
 // very large files, so it goes out 1200 wide, and tall photos that would lose a head have their own crop.
 const CROPS: Record<string, string> = {
+  'lashawn-mcfadden-c3ad7877fb': '/images/share/los-angeles-editorial-portrait-black-suit.jpg',
   '1a796965206732d0a353ebef4a2d6c76': '/images/share/los-angeles-family-photographer-couple-laughing.jpg',
   '75ba941187c01f6ba6e93da33745def2': '/images/share/el-segundo-maternity-photographer-beach.jpg',
   'el-segundo-run': '/images/share/el-segundo-photographer-runner-beach.jpg',
