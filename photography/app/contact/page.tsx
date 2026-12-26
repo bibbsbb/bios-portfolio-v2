@@ -30,7 +30,11 @@ const dark = (slide: Slide): Slide => ({ ...slide, dark: true });
 
 const bed = photosOf(story('what-is-boudoir-photography'))[3];
 
-const velvet = portrait(69, 1);
+/** The page opens on this one, so it carries a tiny soft copy of itself to show until the photo arrives. */
+const velvet = {
+  ...portrait(69, 1),
+  soft: 'data:image/jpeg;base64,/9j/2wBDAAoKCgoKCgsMDAsPEA4QDxYUExMUFiIYGhgaGCIzICUgICUgMy03LCksNy1RQDg4QFFeT0pPXnFlZXGPiI+7u/v/2wBDAQoKCgoKCgsMDAsPEA4QDxYUExMUFiIYGhgaGCIzICUgICUgMy03LCksNy1RQDg4QFFeT0pPXnFlZXGPiI+7u/v/wgARCAAZABQDAREAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAABQYHAgT/xAAYAQADAQEAAAAAAAAAAAAAAAADBAUGAf/aAAwDAQACEAMQAAAAccbYykVo3kVazT83tTbo71DzlRMoI0uiIbMe6TjItA//xAAmEAACAQIFAgcAAAAAAAAAAAABAgMABAUREiExBiIUIzIzQVGC/9oACAEBAAE/AL5o7dHnkOSIhZjzkBVk8N1oeJs115cEb0kSheKxKaOGxupZACiRMWB+q6c6lXDzbpdMnh+xNKLuN/XS8bVHdTFCkp1KdjqUGuqsOjULfWir3+VOiAbhuGrCpobywtpI53lyjVGY7NqQZEMPg0tCrH2P21f/xAAiEQACAgIBAwUAAAAAAAAAAAABAgMRAAQxBSFhEBMyQXH/2gAIAQIBAT8A61FJJvwogsuiqP2819SWHc1fcrvIpFEH7wDOooZd+FByQteDebOkss0UgFMjhy3gHg+m3GZZg/e6HfOmsUQQyMTRtbPHjCcf54mLxn//xAAiEQACAgICAAcAAAAAAAAAAAABAgADETEEEiEiIzJBccH/2gAIAQMBAT8A41ipQ7NoEmPaHqcrn2nYxCZWwShydDMp5JUdM+HXp1/RDKwoTE5tQPqIMfBijyj6g1Gjbn//2Q==',
+};
 const redSuit = { ...portrait(31, 1), alt: 'A woman in a red suit smiling on a red velvet sofa' };
 const painter = portrait(5, 2);
 const veil = wedding(27);

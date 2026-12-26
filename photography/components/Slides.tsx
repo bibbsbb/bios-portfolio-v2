@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-export type Slide = { url: string; w: number; h: number; alt: string; at?: string; dark?: boolean };
+export type Slide = { url: string; w: number; h: number; alt: string; at?: string; dark?: boolean; soft?: string };
 
 const HOLD = 2800;
 const CALM = '(prefers-reduced-motion: reduce)';
@@ -15,12 +15,14 @@ const watchCalm = (changed: () => void) => {
 
 /**
  * Photos that slide over each other, up and then across. A new set of photos comes in at once.
- * Only the next photo is loaded ahead, and nothing moves until it is ready, while the photos are
- * out of view, or for someone who has asked for less motion.
+ * The first photo loads alone, over a soft copy of itself if it has one. After that only the next
+ * photo is loaded ahead, and nothing moves until it is ready, while the photos are out of view, or
+ * for someone who has asked for less motion.
  */
 export default function Slides({ photos, stop }: { photos: Slide[]; stop?: boolean }) {
   const [{ now, was, count }, setShown] = useState<{ now: Slide; was?: Slide; count: number }>({ now: photos[0], count: 0 });
   const [ready, setReady] = useState<string[]>([]);
+  const [opened, setOpened] = useState(false);
   const calm = useSyncExternalStore(watchCalm, () => window.matchMedia(CALM).matches, () => false);
   const [chosen, setChosen] = useState<boolean | null>(null);
   const playing = chosen ?? !calm;
@@ -43,7 +45,7 @@ export default function Slides({ photos, stop }: { photos: Slide[]; stop?: boole
     return () => window.clearTimeout(timer);
   }, [go, fresh, next, count]);
 
-  const shown = [was, now, next].filter((p, i, all): p is Slide => !!p && all.findIndex((q) => q?.url === p.url) === i);
+  const shown = [was, now, opened || fresh ? next : undefined].filter((p, i, all): p is Slide => !!p && all.findIndex((q) => q?.url === p.url) === i);
 
   return (
     <div className="slides" ref={box} data-dark={now.dark || undefined} data-way={count === 0 ? undefined : count % 2 ? 'up' : 'across'}>
@@ -57,9 +59,16 @@ export default function Slides({ photos, stop }: { photos: Slide[]; stop?: boole
             sizes="(max-width: 900px) 100vw, 46vw"
             quality={82}
             priority={count === 0 && p.url === now.url}
+            fetchPriority={count === 0 && p.url === now.url ? 'high' : undefined}
+            placeholder={p.soft ? 'blur' : 'empty'}
+            blurDataURL={p.soft}
             loading={count === 0 && p.url === now.url ? undefined : 'eager'}
             style={p.at ? { objectPosition: p.at } : undefined}
-            onLoad={() => setReady((r) => (r.includes(p.url) ? r : [...r, p.url]))}
+            onLoad={() => {
+              setOpened(true);
+              setReady((r) => (r.includes(p.url) ? r : [...r, p.url]));
+            }}
+            onError={() => setOpened(true)}
           />
         </span>
       ))}
