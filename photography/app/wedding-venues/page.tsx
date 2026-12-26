@@ -58,7 +58,7 @@ export default function WeddingVenues() {
       <nav className="venues-jump" aria-label="Areas">
         {AREAS.map((area) => (
           <a className="on" key={area} href={`#${id(area)}`}>
-            {area}
+            {`${area} `}
           </a>
         ))}
       </nav>

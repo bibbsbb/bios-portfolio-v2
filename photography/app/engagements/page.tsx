@@ -128,9 +128,9 @@ export default function Engagements() {
           <p className="facts-go">
             <Link className="button" href={BOOK}>
               Book your engagement photos
-            </Link>
-            <Link href="/weddings/">Weddings</Link>
-            <Link href={ROCKS}>An engagement at Vasquez Rocks</Link>
+            </Link>{' '}
+            <Link href="/weddings/">Weddings</Link>{' '}
+            <Link href={ROCKS}>An engagement at Vasquez Rocks</Link>{' '}
             <Link href="/blog/angeles-forest-engagement/">Forest engagement photos in the Angeles pines</Link>
           </p>
         </section>

@@ -107,7 +107,7 @@ export default function Corporate() {
           <p className="facts-go">
             <Link className="button" href={`/contact/#${BOOK}`}>
               Ask for a quote
-            </Link>
+            </Link>{' '}
             <Link href="/portrait-branding/">Portraits and branding</Link>
           </p>
         </section>

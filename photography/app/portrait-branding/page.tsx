@@ -82,7 +82,7 @@ export default function Portraits() {
           <p className="facts-go">
             <Link className="button" href="/contact/#fashion">
               Book a shoot
-            </Link>
+            </Link>{' '}
             <Link href="/commercial-events/">Commercial and events</Link>
           </p>
         </section>

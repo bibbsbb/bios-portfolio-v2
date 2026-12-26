@@ -16,19 +16,19 @@ export default function Footer() {
           <nav aria-label="Places">
             {places.map((p) => (
               <Link key={p.slug} href={`/${p.slug}/`}>
-                {p.name}
+                {`${p.name} `}
               </Link>
             ))}
           </nav>
           <nav aria-label="More pages">
-            <Link href="/maternity/">Maternity</Link>
-            <Link href="/boudoir/">Boudoir</Link>
-            <Link href="/corporate-headshots/">Corporate headshots</Link>
-            <Link href="/commercial-events/">Commercial, events</Link>
-            <Link href="/press/">Press</Link>
-            <Link href="/clients/">Client galleries</Link>
-            <Link href="/guides/">Guides</Link>
-            <Link href="/wedding-venues/">Wedding venues</Link>
+            <Link href="/maternity/">Maternity</Link>{' '}
+            <Link href="/boudoir/">Boudoir</Link>{' '}
+            <Link href="/corporate-headshots/">Corporate headshots</Link>{' '}
+            <Link href="/commercial-events/">Commercial, events</Link>{' '}
+            <Link href="/press/">Press</Link>{' '}
+            <Link href="/clients/">Client galleries</Link>{' '}
+            <Link href="/guides/">Guides</Link>{' '}
+            <Link href="/wedding-venues/">Wedding venues</Link>{' '}
             <Link href="/photoshoot-locations/">Photoshoot locations</Link>
           </nav>
           <p>© <Year built={new Date().getFullYear()} /> Brandon Bibbins Photography</p>

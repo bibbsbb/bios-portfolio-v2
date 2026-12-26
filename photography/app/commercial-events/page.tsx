@@ -103,8 +103,8 @@ export default function Commercial() {
           <p className="facts-go">
             <Link className="button" href="/contact/">
               Ask for a quote
-            </Link>
-            <Link href="/corporate-headshots/">Corporate headshots</Link>
+            </Link>{' '}
+            <Link href="/corporate-headshots/">Corporate headshots</Link>{' '}
             <Link href="/portrait-branding/">Portraits and branding</Link>
           </p>
         </section>

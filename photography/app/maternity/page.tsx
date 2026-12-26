@@ -172,9 +172,9 @@ export default function Maternity() {
           <p className="facts-go">
             <Link className="button" href={BOOK}>
               Book a session
-            </Link>
-            <Link href="/maternity/photos/">More maternity photos</Link>
-            <Link href={GUIDE}>Maternity photo guide</Link>
+            </Link>{' '}
+            <Link href="/maternity/photos/">More maternity photos</Link>{' '}
+            <Link href={GUIDE}>Maternity photo guide</Link>{' '}
             <Link href="/maternity-family/">Families</Link>
           </p>
         </section>

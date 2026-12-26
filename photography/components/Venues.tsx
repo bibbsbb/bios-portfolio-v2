@@ -25,7 +25,7 @@ export default function Venues({ venues }: { venues: Venue[] }) {
               </span>
               <span className="venues-name">
                 <Kern>{v.name}</Kern>
-              </span>
+              </span>{' '}
               <span className="venues-place">{v.place}</span>
             </Link>
           </li>

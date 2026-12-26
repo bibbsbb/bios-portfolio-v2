@@ -336,7 +336,7 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
                       <span>{close(plan.names[0])}</span> {!plan.venue && <span className="hush">and</span>} {plan.names[1] && <span>{close(plan.names[1])}</span>}
                     </h1>
                     <p className="cover-line">
-                      {plan.line}
+                      {plan.line}{' '}
                       <a href="#photos">See all {shots.length} photos</a>
                     </p>
                   </>
@@ -350,7 +350,7 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
                     {s.words && <p>{words[s.words].text}</p>}
                     <p>
                       <Link className="button" href="/contact/#wedding">
-                        Ask about your date
+                        Ask about your date{' '}
                       </Link>
                       <a href="#photos">See all {shots.length} photos</a>
                     </p>
@@ -364,7 +364,7 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
         <nav className="deck-marks" aria-label="Chapters">
           {chapters.map((c, i) => (
             <button key={c.name} type="button" onClick={() => go(c.at)} aria-current={i === chapter ? 'step' : undefined} data-past={i <= chapter || undefined} aria-label={c.name}>
-              <span>{c.name}</span>
+              <span>{`${c.name} `}</span>
             </button>
           ))}
         </nav>

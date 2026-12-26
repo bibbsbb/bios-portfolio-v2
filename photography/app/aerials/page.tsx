@@ -60,7 +60,7 @@ export default function Aerials() {
           <p className="facts-go">
             <Link className="button" href="/contact/#aerial">
               Book a flight
-            </Link>
+            </Link>{' '}
             <Link href="/manhattan-beach-photographer/">Manhattan Beach</Link>
           </p>
         </section>

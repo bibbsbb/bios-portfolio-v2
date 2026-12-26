@@ -10,7 +10,7 @@ export default function Mark() {
         <path fill="#fff" fillRule="evenodd" d={LETTERS} />
       </svg>
       <span className="lockup" aria-hidden="true">
-        <span>BRANDON</span>
+        <span>BRANDON</span>{' '}
         <span>BIBBINS</span>
       </span>
     </>

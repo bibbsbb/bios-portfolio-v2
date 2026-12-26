@@ -30,7 +30,7 @@ const when = (date?: string) => {
 function Links({ of: c }: { of: Clip }) {
   return (
     <p className="clip-go">
-      {c.here && <Link href={c.here.href}>{c.here.label}</Link>}
+      {c.here && <Link href={c.here.href}>{`${c.here.label} `}</Link>}
       <a href={c.href}>{c.archived ? 'Saved copy of the article' : `Read it at ${c.name}`}</a>
     </p>
   );

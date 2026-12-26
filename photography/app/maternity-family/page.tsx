@@ -111,7 +111,7 @@ export default function Families() {
           <p className="facts-go">
             <Link className="button" href={BOOK}>
               Book a session
-            </Link>
+            </Link>{' '}
             <Link href="/maternity/">Maternity</Link>
           </p>
         </section>

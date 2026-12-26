@@ -51,19 +51,19 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
         <nav className="kinds" aria-label="Kind of work">
           {KINDS.map(([k, name]) => (
             <a key={k} href={`#${k}`} aria-current={k === kind ? 'true' : undefined}>
-              {name}
+              {`${name} `}
             </a>
           ))}
         </nav>
         <p className="head-text">
           Fashion, portraits and branding, in the studio and around Los Angeles. I’ve photographed <Link href="/commercial-events/vinexpo-new-york/">Martha Stewart</Link>, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas
-          and Nikki Howard.
+          and Nikki Howard.{' '}
           <span>
             I also shoot <Link href="/boudoir/">boudoir and bridal boudoir</Link>, kept private.
-          </span>
+          </span>{' '}
           <span>
             Some of it is on <Link href="/film/">medium format film</Link>.
-          </span>
+          </span>{' '}
           <span>
             Planning a shoot? Here is <Link href="/guides/how-to-brief-a-fashion-shoot/">how to brief it</Link>.
           </span>

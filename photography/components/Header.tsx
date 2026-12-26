@@ -69,7 +69,7 @@ export default function Header() {
       <nav className="bar-links" aria-label="Main">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} aria-current={here(n.href)}>
-            {n.label}
+            {`${n.label} `}
           </Link>
         ))}
       </nav>
@@ -89,7 +89,7 @@ export default function Header() {
             onClick={close}
             style={{ '--n': i } as React.CSSProperties}
           >
-            {small ? label : <Kern>{label}</Kern>}
+            {small ? label : <Kern>{label}</Kern>}{' '}
           </Link>
         ))}
       </nav>
