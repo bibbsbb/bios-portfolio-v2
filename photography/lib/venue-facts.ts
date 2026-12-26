@@ -9,9 +9,9 @@ export const venueFacts: Record<string, Facts> = {
     rows: [
       ['Season', 'Weddings run from April through October'],
       ['Where on the grounds', 'Outdoors: the lawn under the sycamores, the front courtyard and the back lawn by the star fountain'],
-      ['The house', 'Your guests can tour it during cocktail hour, for a fee'],
+      ['The house', 'Your guests can tour it during cocktail hour, for $500 extra'],
       ['Parking', 'None on site. There are paid lots at Surfrider Beach and Malibu Lagoon'],
-      ['Booking', 'Through California State Parks'],
+      ['Booking', 'Through California State Parks, (818) 570-1512'],
     ],
     source: ['From the Adamson House and California State Parks, December 2026. Ask them about guest limits and end times.', [['the Adamson House', 'https://www.adamsonhouse.org/weddings.html'], ['California State Parks', 'https://www.parks.ca.gov/?page_id=672']]],
   },

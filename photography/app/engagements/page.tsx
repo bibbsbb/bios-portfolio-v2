@@ -52,8 +52,9 @@ const questions: Question[] = [
   {
     q: 'Where else can we go?',
     a: [
-      'I also have notes on El Segundo, downtown Los Angeles and Pasadena City Hall. If you have a place of your own, tell me.',
+      'I also take engagement photos in Manhattan Beach, where I meet clients, and I have notes on El Segundo, downtown Los Angeles and Pasadena City Hall. If you have a place of your own, tell me.',
       [
+        ['engagement photos in Manhattan Beach', '/manhattan-beach-photographer/'],
         ['El Segundo', spotHref('el-segundo-beach')],
         ['downtown Los Angeles', spotHref('downtown-los-angeles')],
         ['Pasadena City Hall', spotHref('pasadena-city-hall')],
@@ -130,7 +131,7 @@ export default function Engagements() {
             </Link>
             <Link href="/weddings/">Weddings</Link>
             <Link href={ROCKS}>An engagement at Vasquez Rocks</Link>
-            <Link href="/blog/angeles-forest-engagement/">An engagement in Angeles National Forest</Link>
+            <Link href="/blog/angeles-forest-engagement/">Forest engagement photos in the Angeles pines</Link>
           </p>
         </section>
       </div>

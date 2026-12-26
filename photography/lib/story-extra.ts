@@ -1,5 +1,5 @@
 import type { Para, Question } from '@/lib/places';
-import { COUNTY_PARKS, COUNTY_PERMIT } from '@/lib/spots';
+import { COUNTY_PARKS, COUNTY_PERMIT, STATE_PAID } from '@/lib/spots';
 
 // What a couple planning the same thing asks about, under the photos of a story. It comes from the photos,
 // from the days themselves, or from the venue's or the park's own page, read in December 2026.
@@ -11,7 +11,47 @@ const MILLWICK_WEDDINGS = 'https://marvimon.com/venues/millwick/weddings';
 const SMOGSHOPPE = 'https://marvimon.com/venues/smogshoppe/';
 const SMOGSHOPPE_WEDDINGS = 'https://marvimon.com/venues/smogshoppe/weddings/';
 
+const ADAMSON_WEDDINGS = 'https://www.adamsonhouse.org/weddings.html';
+const ADAMSON_PARK = 'https://www.parks.ca.gov/?page_id=672';
+const LAGOON = 'https://www.parks.ca.gov/?page_id=835';
+
 export const storyExtra: Record<string, Extra> = {
+  'the-adamson-house-wedding': {
+    last: true,
+    parts: [
+      {
+        h: 'Before you book',
+        p: [
+          [
+            'State Parks has started work on the shoreline by the house to protect it from erosion and storms, and it was still going on in December 2026. Walk the lawn before you choose a date, and ask what your guests will see and hear on the day.',
+            [['work on the shoreline', 'https://www.parks.ca.gov/?page_id=32143']],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      {
+        q: 'How much does an Adamson House wedding cost?',
+        a: [
+          'State Parks doesn’t post a price for the site, so call the events office for a quote. The one price the house lists is $500 for a tour during cocktail hour. Ask what the site fee covers. At this wedding the caterer, the rentals and the transportation were all separate companies.',
+          [['the house lists', ADAMSON_WEDDINGS]],
+        ],
+      },
+      {
+        q: 'Do you need a permit for a photo shoot at the Adamson House?',
+        a: [
+          'If you are paying a photographer, plan on one. State Parks counts that as commercial, and it names engagement and wedding photos. That goes for a pre-wedding shoot too. The number for photography permits is (818) 880-0358.',
+          [
+            ['counts that as commercial', STATE_PAID],
+            ['The number for photography permits', ADAMSON_PARK],
+          ],
+        ],
+      },
+      { q: 'Does a small wedding need a permit?', a: ['Plan on one. State Parks asks for an event permit for weddings. At this beach it also asks for one if you bring in chairs, flowers or a sound system, or have 25 people or more.', [['asks for an event permit', STATE_PAID], ['At this beach', LAGOON]]] },
+      { q: 'Can the ceremony be inside the house?', a: 'No. The house is a museum, and every event is outdoors. Amber and Nick had the ceremony on the lawn and cocktail hour in the stone courtyard. Ask for a rain plan.' },
+      { q: 'Where do guests park?', a: 'There is no parking at the house. Guests use the paid lots at Surfrider Beach or Malibu Lagoon, so a shuttle is worth pricing.' },
+    ],
+  },
   'millwick-wedding-venue': {
     last: true,
     parts: [
@@ -102,12 +142,13 @@ export const storyExtra: Record<string, Extra> = {
   'angeles-forest-engagement': {
     parts: [
       {
-        h: 'Why the forest',
+        h: 'Why take engagement photos in the forest?',
         p: ['If the beach and downtown don’t feel like you, this looks like neither one. This couple got a road, a cliff, tall pines and open grass in one session, and photos that could be a long way from Los Angeles.'],
       },
     ],
     questions: [
       { q: 'What should we bring?', a: 'Shoes you can walk in and a coat, even in summer. Fill the car first and download the map, because there is little or no phone signal.' },
+      { q: 'What should we wear for engagement photos in the woods?', a: 'Something light, so you stand out from the dark trees. In the pines they had pale shirts, dark jeans and boots, which are easy to run around in.' },
       { q: 'Can we change outfits there?', a: 'Yes, they did. Pick a second outfit that is easy to put on in a car.' },
     ],
   },

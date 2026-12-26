@@ -107,6 +107,14 @@ export default function Home() {
         ))}
       </section>
 
+      <section className="sitters">
+        <h2>Where I work</h2>
+        <p>
+          I’m a wedding, family and portrait <Link href="/manhattan-beach-photographer/">photographer in Manhattan Beach</Link>. I also work in <Link href="/el-segundo-photographer/">El Segundo</Link>,{' '}
+          <Link href="/redondo-beach-photographer/">Redondo Beach</Link>, <Link href="/torrance-photographer/">Torrance</Link> and all over <Link href="/los-angeles-photographer/">Los Angeles</Link>.
+        </p>
+      </section>
+
       <Data of={pictures([{ photo: painter }])} />
       <Data of={{ '@context': 'https://schema.org', ...webPage('Brandon Bibbins Photography', '/', { about: { '@id': `${SITE}/#business` } }) }} />
     </>

@@ -5,7 +5,11 @@ const EVERY_PAGE = '2026-12-25';
  * Pages whose own words or photos changed after that, as '/blog/millwick-wedding-venue/': '2027-01-15'.
  * Add a page here when it really changes. Search engines stop trusting dates that move on their own.
  */
-const CHANGED: Record<string, string> = {};
+const CHANGED: Record<string, string> = {
+  '/': '2026-12-26',
+  '/blog/angeles-forest-engagement/': '2026-12-26',
+  '/blog/the-adamson-house-wedding/': '2026-12-26',
+};
 
 /** The day a page last changed, for its data, its byline and the sitemap. */
 export const changed = (path: string) => (CHANGED[path] > EVERY_PAGE ? CHANGED[path] : EVERY_PAGE);

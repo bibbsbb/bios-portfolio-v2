@@ -863,7 +863,7 @@ export const places: Place[] = [
       },
     ],
     questions: [
-      { q: 'Which South Bay towns do you work in?', a: 'All of them, from El Segundo and Inglewood down to San Pedro, including Carson, Gardena, Hawthorne, Lawndale, Lomita and the Palos Verdes hill.' },
+      { q: 'Which South Bay towns do you work in?', a: ['All of them, from El Segundo and Inglewood down to San Pedro, including Carson, Gardena, Hawthorne, Lawndale, Lomita and the Palos Verdes hill. I meet clients in Manhattan Beach, and there is more about photos in Manhattan Beach on its own page.', [['photos in Manhattan Beach', '/manhattan-beach-photographer/']]] },
       { q: 'Do we have to take photos in our own town?', a: 'No. Most people choose the place for the picture. A family from Carson will often meet me in Torrance or Redondo Beach.' },
       { q: 'What time should we start?', a: ['For the beach, about an hour and a half before sunset. The South Bay guide has the hour for each month.', [['The South Bay guide', '/guides/south-bay-beach-photos/']]] },
     ],

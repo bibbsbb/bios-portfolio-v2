@@ -34,7 +34,14 @@ const questions: Question[] = [
   },
   {
     q: 'Where do we shoot?',
-    a: ['In a studio, at your office or home, or outside. These are the places I have photographed around Los Angeles.', [['the places I have photographed', '/photoshoot-locations/']]],
+    a: [
+      'In a studio, at your office or home, or outside. I take portraits in Manhattan Beach and the rest of the South Bay, and these are the places I have photographed around Los Angeles.',
+      [
+        ['portraits in Manhattan Beach', '/manhattan-beach-photographer/'],
+        ['the rest of the South Bay', '/south-bay-photographer/'],
+        ['the places I have photographed', '/photoshoot-locations/'],
+      ],
+    ],
   },
   {
     q: 'I don’t like having my photo taken. Will this work?',
