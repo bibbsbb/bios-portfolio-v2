@@ -289,6 +289,10 @@ export const places: Place[] = [
               ['portraits', '/portrait-branding/'],
             ],
           ],
+          [
+            'I used to have a studio in El Segundo. One couple started their engagement photos there before we drove out to Vasquez Rocks.',
+            [['engagement photos', '/blog/vasquez-rocks-engagement/']],
+          ],
         ],
       },
       {
@@ -296,7 +300,7 @@ export const places: Place[] = [
         p: [
           'Smoky Hollow is the old industrial part of town: brick, block walls and big metal windows. I photographed a wedding at Smoky Hollow Studios, with the ceremony in front of a glass garage door and portraits in the kitchen. The bride got dressed beside a wide metal window, with her bridesmaids in green around her.',
           [
-            'The studio is listed as closed now. For the same brick and daylight, look at Millwick and SmogShoppe in Los Angeles. I have photographed weddings at both, and I compared them for you.',
+            'Smoky Hollow Studios is listed as closed now. For the same brick and daylight, look at Millwick and SmogShoppe in Los Angeles. I have photographed weddings at both, and I compared them for you.',
             [
               ['Millwick', '/blog/millwick-wedding-venue/'],
               ['SmogShoppe', '/blog/smogshoppe-wedding/'],
