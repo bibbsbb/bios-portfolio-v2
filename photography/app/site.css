@@ -3630,27 +3630,20 @@ input[type='date']::-webkit-date-and-time-value {
   padding-top: max(100px, 13svh);
   font-size: min(17vw, 34svh);
 }
-/* One person's name, in the empty half of the photo. */
+/* One person's name, low in the dark side of the photo, clear of the face and hands. */
 .leaf-cover h1[data-solo] {
+  align-items: end;
   justify-content: end;
   padding-right: 8vw;
+  padding-bottom: max(16svh, 120px);
   font-size: min(12.5vw, 30svh);
 }
-/* The whole figure, head to floor, in the black of the page. */
-@media (min-aspect-ratio: 4 / 5) {
-  .leaf-cover:has(h1[data-solo]) {
-    background: #000;
-  }
-  .leaf-cover:has(h1[data-solo]) .leaf-photos {
-    left: 6vw;
-    width: min(52vw, 83svh);
-    mask-image: linear-gradient(90deg, #0000, #000 22% 78%, #0000);
-  }
-}
-/* A phone held sideways: clear of the logo. */
-@media (min-aspect-ratio: 4 / 5) and (max-height: 500px) {
-  .leaf-cover:has(h1[data-solo]) .leaf-photos {
-    left: 23vw;
+/* On a very wide screen or a phone held sideways the hand comes lower: a smaller name, under it. */
+@media (min-aspect-ratio: 9 / 5) {
+  .leaf-cover h1[data-solo] {
+    padding-right: 7vw;
+    padding-bottom: max(13svh, 88px);
+    font-size: min(9.5vw, 20svh);
   }
 }
 /* The typeface leaves a gap after a capital V or W. */

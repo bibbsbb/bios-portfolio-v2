@@ -12,11 +12,14 @@ import { share } from '@/lib/share';
 const PATH = '/portrait-branding/mac/';
 const shots = mac[0].photos.map((p) => ({ ...p, alt: p.alt! }));
 
+/** The whole figure, for the picture that shows when the page is shared. */
+const card = shots.find((s) => s.src.includes('c3ad7877fb'))!;
+
 export const metadata: Metadata = {
   title: 'Mac in a Black Suit, Editorial Portraits',
   description: 'Mac in a loose black suit on a wooden box, lit by the sun through a studio window. Editorial portraits by Brandon Bibbins in Los Angeles.',
   alternates: { canonical: PATH },
-  openGraph: share(shots[0], shots[0].alt),
+  openGraph: share(card, card.alt),
 };
 
 const words = {
