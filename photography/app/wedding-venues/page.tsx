@@ -13,7 +13,7 @@ import { share } from '@/lib/share';
 export const metadata: Metadata = {
   title: { absolute: 'Los Angeles Wedding Venues I Have Photographed' },
   description:
-    'Wedding venues in Los Angeles, Palos Verdes, Redondo Beach, Malibu, Pasadena and Orange County, photographed by Brandon Bibbins, with light and guest numbers.',
+    'Wedding venues in Los Angeles, Palos Verdes, Malibu, Pasadena and Orange County, photographed by Brandon Bibbins, with light and guest numbers.',
   alternates: { canonical: '/wedding-venues/' },
   openGraph: share(venues[0].cover, venues[0].alt),
 };

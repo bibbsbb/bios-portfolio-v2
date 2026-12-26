@@ -42,7 +42,7 @@ export const places: Place[] = [
     title: 'Los Angeles photographer',
     line: 'Weddings, families, portraits and editorial, from downtown to the coast',
     description:
-      'Los Angeles photographer Brandon Bibbins: weddings, engagements, families, portraits and editorial, downtown, in the mountains, in Malibu and the South Bay.',
+      'Los Angeles photographer Brandon Bibbins: weddings, engagements, families, portraits and editorial, downtown, in Malibu and the South Bay.',
     cover: from('aerials', 'view-7', 0),
     alt: 'Dodger Stadium and the downtown Los Angeles skyline from the air at golden hour',
     parts: [
@@ -557,7 +557,7 @@ export const places: Place[] = [
     title: 'Palos Verdes photographer',
     line: 'Weddings, engagements and families above the ocean',
     description:
-      'Palos Verdes photographer for weddings, engagements and families, with photos from a Wayfarers Chapel wedding and what to know now the chapel is closed.',
+      'Palos Verdes photographer for weddings, engagements and families, with a Wayfarers Chapel wedding and what to know now the chapel is closed.',
     cover: wayfarers[61],
     alt: 'A bride and groom standing close under the trees at Wayfarers Chapel in late sun',
     parts: [
@@ -638,7 +638,7 @@ export const places: Place[] = [
     title: 'Malibu wedding photographer',
     line: 'Weddings on the ranches and by the beach, engagements between the rocks',
     description:
-      'Malibu wedding photographer Brandon Bibbins started out at Calamigos Ranch. See weddings at Saddlerock and the Adamson House, and engagements by the ocean.',
+      'Malibu wedding photographer Brandon Bibbins started out at Calamigos Ranch. See weddings at Saddlerock and the Adamson House, and engagements.',
     cover: venues['calamigos-vines'],
     alt: 'A bride and groom kissing between rows of grapevines at Calamigos Ranch in Malibu',
     parts: [
@@ -713,7 +713,7 @@ export const places: Place[] = [
     title: 'Carson photographer',
     line: 'I’m from here. Carson families meet me in Torrance or Redondo Beach.',
     description:
-      'Carson family and wedding photographer Brandon Bibbins is from Carson. Where Carson families meet for photos in Torrance and Redondo Beach, and shoots at home.',
+      'Family and wedding photographer Brandon Bibbins is from Carson. Where Carson families meet for photos in Torrance and Redondo Beach, or at home.',
     cover: from('families', 'woods-3', 0),
     alt: 'Parents holding their son between them in soft light under the trees at Wilderness Park in Redondo Beach',
     parts: [
@@ -787,7 +787,7 @@ export const places: Place[] = [
     title: 'South Bay photographer',
     line: 'Which place suits your photos, whichever town you live in',
     description:
-      'South Bay photographer from Carson. The closest photo spots from Hermosa Beach, Gardena, Hawthorne, Lawndale, Lomita, Inglewood, San Pedro and nearby towns.',
+      'South Bay photographer from Carson. The closest photo spots from Hermosa Beach, Gardena, Hawthorne, Lawndale, Lomita, Inglewood and San Pedro.',
     cover: spots['hermosa-air'],
     alt: 'The end of the Hermosa Beach Pier from the air, with its shadow on bright blue water',
     parts: [

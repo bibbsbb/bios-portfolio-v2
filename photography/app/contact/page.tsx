@@ -11,7 +11,7 @@ import { photoUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Book a Los Angeles Photographer',
-  description: 'Ask about dates and prices for weddings, families, portraits, headshots, fashion, events, products or aerial work in Los Angeles and the South Bay. Now booking 2027.',
+  description: 'Ask about dates and prices for weddings, families, portraits, headshots, fashion or events in Los Angeles and the South Bay. Now booking 2027.',
   alternates: { canonical: '/contact/' },
   openGraph: shareCrop('book-los-angeles-wedding-photographer-bride-veil', 'A bride in a veil, in profile against a bright window, in black and white'),
 };

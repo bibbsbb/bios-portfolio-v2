@@ -180,7 +180,7 @@ export const spots: Spot[] = [
     title: 'Palos Verdes Cliffs and San Pedro Photo Spots',
     line: 'Abalone Cove, Point Vicente and the hills of San Pedro',
     description:
-      'Engagement photos on the Palos Verdes cliffs: what is open at Abalone Cove, Point Vicente at sunset, a green trail in San Pedro, and how the city handles permits.',
+      'Engagement photos on the Palos Verdes cliffs: what is open at Abalone Cove, Point Vicente at sunset, a green trail in San Pedro, and permits.',
     cover: spotPhoto('malaga-cliffs'),
     at: '50% 85%',
     alt: 'A couple kissing above the ocean, with the Palos Verdes cliffs behind them and a pink sky',
@@ -449,7 +449,7 @@ export const spots: Spot[] = [
     title: 'Pasadena City Hall Wedding Photos',
     line: 'Pale arches and wide front steps',
     description:
-      'Pasadena City Hall wedding and engagement photos: where to stand, how to use the pale stone for light, and what the city says about permits for photographers.',
+      'Pasadena City Hall wedding and engagement photos: where to stand, how to use the pale stone for light, and what the city says about permits.',
     cover: spotPhoto('pasadena-bridesmaids'),
     at: '50% 45%',
     alt: 'A bride and four bridesmaids in pink laughing together under the arches at Pasadena City Hall',
@@ -608,7 +608,7 @@ export const spots: Spot[] = [
     title: 'Vasquez Rocks Photoshoot Guide',
     line: 'Tilted stone in Agua Dulce, best in the last hour',
     description:
-      'How to plan a Vasquez Rocks photoshoot: when the stone turns gold, what to wear on the rocks, and the Los Angeles County permit rule for hired photographers.',
+      'How to plan a Vasquez Rocks photoshoot: when the stone turns gold, what to wear on the rocks, and the county permit rule for hired photographers.',
     cover: spotPhoto('vasquez-wind'),
     at: '50% 55%',
     alt: 'A couple kissing on the slope of Vasquez Rocks, a flowered dress blowing in the wind',
@@ -723,7 +723,7 @@ export const spots: Spot[] = [
     title: 'Imperial Sand Dunes Engagement Photos',
     line: 'Nothing but sand, three hours or more from Los Angeles',
     description:
-      'Imperial Sand Dunes engagement photos near Brawley, California: when to go, what to wear on sand, the vehicle permit and its cost, and how to avoid the buggies.',
+      'Imperial Sand Dunes engagement photos near Brawley, California: when to go, what to wear on sand, the vehicle permit, and avoiding the buggies.',
     cover: spotPhoto('dunes-walk'),
     at: '50% 60%',
     alt: 'A couple in black walking up a ridge of rippled sand toward the setting sun',

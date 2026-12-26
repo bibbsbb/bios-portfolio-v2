@@ -95,7 +95,7 @@ export const posts: Guide[] = [
     name: 'Garden and warehouse wedding venues in Los Angeles',
     line: 'Plants, brick and open roofs, for couples who don’t want a ballroom',
     description:
-      'Los Angeles warehouse and garden wedding venues I have photographed: Millwick, SmogShoppe and the Fig House, with the light, the size and where to take photos.',
+      'Los Angeles warehouse and garden wedding venues I have photographed: Millwick, SmogShoppe and the Fig House, with the light and the size.',
     cover: no(smog, '032'),
     at: '50% 60%',
     alt: 'A wedding ceremony in the courtyard at SmogShoppe, in front of a tall wall of plants',
@@ -150,7 +150,7 @@ export const posts: Guide[] = [
     name: 'Film or digital?',
     line: 'What changes in the photos, the cost and the wait',
     description:
-      'Film or digital wedding photos: how they look, what film adds to the cost and the wait, which parts of the day suit each one, and why many couples want both.',
+      'Film or digital wedding photos: how they look, what film adds to the cost and the wait, and which parts of the day suit each one.',
     cover: spotPhoto('dunes-close'),
     at: '50% 55%',
     alt: 'A couple in black holding each other on a dune, with the sun on the horizon',

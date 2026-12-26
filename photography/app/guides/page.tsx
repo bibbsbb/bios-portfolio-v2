@@ -12,7 +12,7 @@ import { share } from '@/lib/share';
 export const metadata: Metadata = {
   title: 'Photo Guides',
   description:
-    'Guides to planning photos in Los Angeles and the South Bay: wedding timelines, permits, proposals, family outfits, maternity, portraits, drones and beach light.',
+    'Guides to planning photos in Los Angeles and the South Bay: wedding timelines, permits, proposals, family outfits, maternity and beach light.',
   alternates: { canonical: '/guides/' },
   openGraph: share(newGuides[0].cover, newGuides[0].alt),
 };

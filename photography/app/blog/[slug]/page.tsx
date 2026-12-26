@@ -165,6 +165,7 @@ export default async function StoryPage({ params }: Props) {
         <header className="story-head">
           <h1>
             <Kern>{story.name ?? story.title}</Kern>
+            {story.kind === 'engagement' && <span className="hush"> engagement photos</span>}
           </h1>
           {story.place && (
             <p>

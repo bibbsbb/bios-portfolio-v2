@@ -64,7 +64,7 @@ export const newGuides: Guide[] = [
     name: 'Wedding day photo timeline',
     line: 'How long photos take, and where to put them in the day',
     description:
-      'How to plan a wedding day photo timeline around sunset: first look, family photos, portraits and a sample schedule, from a Los Angeles wedding photographer.',
+      'Plan a wedding day photo timeline around sunset: first look, family photos, portraits and a sample schedule, from a Los Angeles photographer.',
     cover: adamson[29],
     alt: 'A bride and her bridesmaids in bright dresses walking beside a pool under a tiled roof',
     published: '2026-12-22',
@@ -482,7 +482,7 @@ export const newGuides: Guide[] = [
     name: 'Getting married on the beach',
     line: 'Permits, tides and timing for a small beach wedding in Los Angeles County',
     description:
-      'How to plan a beach wedding in Los Angeles County: the permit and when to apply, what the rules don’t allow, tides, wind, sound and the best time for photos.',
+      'How to plan a beach wedding in Los Angeles County: the permit and when to apply, what the rules don’t allow, tides, wind and the best light.',
     cover: from('weddings', 'set-28', 0),
     at: '50% 30%',
     alt: 'A couple in white holding each other on the beach at sunset',
@@ -541,7 +541,7 @@ export const newGuides: Guide[] = [
     name: 'Photo permits around Los Angeles',
     line: 'Who to ask at beaches, parks, forests and city halls',
     description:
-      'Do you need a permit for engagement, wedding or family photos in Los Angeles? What FilmLA, county parks, state parks, the national forest and local cities say.',
+      'Do you need a permit for engagement, wedding or family photos in Los Angeles? What FilmLA, county and state parks, the forest and local cities say.',
     cover: spotPhoto('forest-pines'),
     at: '50% 70%',
     alt: 'A couple walking between tall, thin pines in Angeles National Forest, the sun behind the trees',

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function MaternityPhotos() {
   return (
     <>
-      <PageHead title="Maternity">
+      <PageHead title="Maternity photos">
         <p>Maternity photos in the studio, by a window and on the beach around Los Angeles.</p>
         <p>
           Planning yours? Start with the <Link href="/guides/maternity-photo-guide/">maternity photo guide</Link>.

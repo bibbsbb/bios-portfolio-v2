@@ -224,7 +224,7 @@ export const venues: Venue[] = [
     area: 'Los Angeles and Pasadena',
     line: 'Wedding photographer at Greystone Mansion, Beverly Hills',
     description:
-      'Greystone Mansion wedding photos in Beverly Hills: the stone staircase, the cypress walk, the courtyards, guest limits, and the rules for engagement photos.',
+      'Greystone Mansion wedding photos in Beverly Hills: the stone staircase, the cypress walk, guest limits, and the rules for engagement photos.',
     cover: venuePhoto('greystone-stairs'),
     alt: 'A bride and groom on a curved stone staircase at Greystone Mansion',
     published,
@@ -393,7 +393,7 @@ export const venues: Venue[] = [
     area: 'Malibu and the west side',
     line: 'Wedding photographer at the Bel-Air Bay Club, Pacific Palisades',
     description:
-      'Bel-Air Bay Club wedding photos in Pacific Palisades: the ocean lawn, the stone stairs, golden hour on the terrace, guest numbers, and what to ask the club.',
+      'Bel-Air Bay Club wedding photos in Pacific Palisades: the ocean lawn, the stone stairs, golden hour, guest numbers, and what to ask the club.',
     cover: venuePhoto('bay-above'),
     alt: 'A bride and groom walking back up the aisle on a wide green lawn above the ocean, seen from above',
     published,
@@ -630,7 +630,7 @@ export const venues: Venue[] = [
     area: 'Orange County',
     line: 'Wedding photographer at Franciscan Gardens, San Juan Capistrano',
     description:
-      'Franciscan Gardens wedding photos in San Juan Capistrano: the green courtyard, portraits at the mission ruins, a brick ballroom, guest numbers and end times.',
+      'Franciscan Gardens wedding photos in San Juan Capistrano: the green courtyard, portraits at the mission ruins, a brick ballroom and guest numbers.',
     cover: venuePhoto('franciscan-ivy'),
     at: '50% 70%',
     alt: 'A ceremony in a courtyard surrounded by tall green walls at Franciscan Gardens',

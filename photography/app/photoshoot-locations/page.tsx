@@ -13,7 +13,7 @@ import { share } from '@/lib/share';
 export const metadata: Metadata = {
   title: { absolute: 'Photoshoot Locations in Los Angeles and the South Bay' },
   description:
-    'Places I have photographed around Los Angeles: Malaga Cove, Redondo Beach, El Segundo, downtown, Pasadena, Malibu and the desert, with light and permits.',
+    'Places I have photographed around Los Angeles: Malaga Cove, Redondo Beach, El Segundo, downtown, Pasadena and Malibu, with light and permits.',
   alternates: { canonical: '/photoshoot-locations/' },
   openGraph: share(spots[0].cover, spots[0].alt),
 };

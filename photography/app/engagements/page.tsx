@@ -23,7 +23,7 @@ const shot = (id: string, n: number, alt: string, href = `/weddings/photos/#${id
 export const metadata: Metadata = {
   title: 'Los Angeles Engagement Photographer',
   description:
-    'Engagement photos in Los Angeles and the South Bay by Brandon Bibbins: beaches, wildflower hills, desert rocks and downtown. How it works, and where to go.',
+    'Engagement photos in Los Angeles and the South Bay by Brandon Bibbins: beaches, wildflower hills, desert rocks and downtown, and how it works.',
   alternates: { canonical: '/engagements/' },
   openGraph: share(set('set-12')[2], 'A man spinning his partner in a yellow dress on a hillside of wildflowers'),
 };
