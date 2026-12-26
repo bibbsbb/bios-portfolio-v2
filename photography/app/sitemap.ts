@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import vinexpo from '@/content/vinexpo.json';
 import { changed } from '@/lib/changed';
-import { film, galleries, maternity, photosOf, stories } from '@/lib/content';
+import { film, galleries, mac, maternity, photosOf, stories } from '@/lib/content';
 import { work } from '@/lib/commercial';
 import { newGuides } from '@/lib/guides';
 import { places } from '@/lib/places';
@@ -17,6 +17,7 @@ const pages = ['', 'weddings/', 'boudoir/', 'maternity/', 'about/', 'contact/', 
 /** Gallery pages list their photos too, so image search can find them. */
 const sheets: [string, PhotoSet[]][] = [
   ['portrait-branding/', galleries.portraits],
+  ['portrait-branding/mac/', mac],
   ['weddings/photos/', galleries.weddings],
   ['maternity/photos/', maternity],
   ['maternity-family/', galleries.families],

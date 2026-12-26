@@ -21,8 +21,9 @@ export type DeckSlide = {
    * stack: words, and photos that slide over each other. frames: one spot, where only the people change.
    * tuck: one photo that moves aside for the words. trio: three photos. halves: two that meet. full: one photo.
    * gates: the second and third photos are doors that open onto the first. reel: a burst that plays as the page scrolls.
+   * flip: stop-motion. Frames from one spot play as the page scrolls, and a contact sheet of them fills in beside it.
    */
-  kind: 'cover' | 'pair' | 'strip' | 'stack' | 'frames' | 'tuck' | 'trio' | 'halves' | 'full' | 'gates' | 'reel' | 'end';
+  kind: 'cover' | 'pair' | 'strip' | 'stack' | 'frames' | 'tuck' | 'trio' | 'halves' | 'full' | 'gates' | 'reel' | 'flip' | 'end';
   /** How it arrives over the one before. */
   from?: 'below' | 'right' | 'left' | 'middle' | 'sides';
   photos: Shown[];
@@ -41,7 +42,7 @@ export type DeckSlide = {
   lines?: number[];
   /** Photos on the left. */
   flip?: boolean;
-  /** The photos are nearly white on the right, where the chapter marks lie. */
+  /** The photos are nearly white where the chapter marks lie, so the marks are black. */
   pale?: boolean;
   /** On a phone the photo is shorter, so two people standing apart both stay in it. On a cover, the names go below their faces. */
   low?: boolean;
@@ -52,11 +53,13 @@ export type DeckSlide = {
 };
 
 export type DeckPlan = {
-  /** The couple, or the venue in one or two parts where they are not named. */
+  /** The couple, one person, or the venue in one or two parts where they are not named. */
   names: [string, string?];
   venue?: boolean;
   line: string;
   closing: string;
+  /** The button on the last slide and where it goes, when it is not a wedding. */
+  ask?: [string, string];
   slides: DeckSlide[];
 };
 
@@ -446,4 +449,33 @@ export const decks: Record<string, DeckPlan> = {
       { kind: 'end', from: 'below', photos: [{ n: 25, at: '46% 40%', tall: '46% 40%' }] },
     ],
   },
+};
+
+/** One person, years of shoots. Its photos are in content/mac.json and its words are on the page. */
+export const mac: DeckPlan = {
+  names: ['Mac'],
+  line: 'We have worked together for years.',
+  closing: 'Your turn',
+  ask: ['Book a shoot', '/contact/#fashion'],
+  slides: [
+    { kind: 'cover', chapter: 'Mac', low: true, photos: [{ n: 0, at: '50% 30%', tall: '40% 50%' }] },
+    { kind: 'pair', from: 'below', words: 'White tank and blue jeans', chapter: 'White tank and jeans', photos: [{ n: 1, tall: '50% 30%', short: '50% 25%' }, { n: 2, at: '50% 28%', tall: '50% 28%', short: '50% 28%' }] },
+    { kind: 'halves', from: 'sides', light: 'always', pale: true, photos: [{ n: 3, at: '78% 50%', tall: '70% 40%' }, { n: 4, at: '32% 50%', tall: '40% 50%' }] },
+    { kind: 'full', from: 'middle', chapter: 'Cream and blush', light: 'always', photos: [{ n: 8, at: '50% 30%', tall: '50% 50%' }] },
+    { kind: 'halves', from: 'sides', pale: true, photos: [{ n: 9, at: '50% 40%', tall: '50% 35%' }, { n: 10, at: '50% 50%', tall: '50% 50%' }] },
+    { kind: 'strip', from: 'right', chapter: 'Denim', pale: true, photos: [{ n: 11 }, { n: 12, tall: '70% 50%' }, { n: 13 }] },
+    { kind: 'full', from: 'middle', chapter: 'Tall boots', low: true, pale: true, photos: [{ n: 14, at: '50% 30%', tall: '38% 50%' }] },
+    { kind: 'halves', from: 'sides', chapter: 'The black suit', light: 'always', photos: [{ n: 15, at: '50% 40%', tall: '50% 45%' }, { n: 16, at: '50% 40%', tall: '50% 40%' }] },
+    {
+      kind: 'flip',
+      from: 'middle',
+      black: true,
+      light: 'always',
+      words: 'The black suit',
+      photos: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26].map((n) => ({ n, at: '50% 62%', tall: '36% 50%', short: '50% 13%' })),
+    },
+    { kind: 'strip', from: 'right', black: true, light: 'always', chapter: 'All black', photos: [{ n: 27, tall: '45% 50%' }, { n: 28 }, { n: 29 }, { n: 30 }, { n: 31, tall: '62% 50%' }] },
+    { kind: 'halves', from: 'sides', chapter: 'Red and black', photos: [{ n: 32, at: '50% 20%', tall: '50% 4%' }, { n: 33, at: '50% 30%', tall: '50% 28%' }] },
+    { kind: 'end', from: 'below', photos: [{ n: 7, at: '50% 45%', tall: '50% 38%' }] },
+  ],
 };

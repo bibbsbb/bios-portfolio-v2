@@ -1941,26 +1941,13 @@ html[data-intro='on'] .stage {
     background-position: 100% 0;
   }
 }
-/* One person's own story: a name, a line, then spreads set closer together than separate shoots are. */
-.sheets-story {
-  display: grid;
-  gap: clamp(28px, 4.5vw, 84px);
-  min-width: 0;
-  padding-block: clamp(24px, 5vw, 96px);
-  scroll-margin-top: 60px;
-}
-.sheets-story header {
-  display: grid;
-  gap: clamp(12px, 1.4vw, 24px);
+/* A link to the rest of a shoot, close under its photos. */
+.sheets-more {
+  /* Takes back most of the space between shoots. */
+  margin-top: calc(24px - clamp(48px, 9vw, 170px));
   padding: 0 var(--edge);
-}
-.sheets-story h2 {
-  margin-left: -0.03em;
-  font: 400 clamp(2.7rem, 5.9vw, 6.8rem) / 1.08 var(--display);
-  letter-spacing: -0.03em;
-}
-.sheets-story p {
-  max-width: 27rem;
+  font: 400 clamp(1.9rem, 3.4vw, 3.8rem) / 1.1 var(--display);
+  letter-spacing: -0.02em;
 }
 /* Nine frames of one roll, like a contact sheet. */
 .sheet-tiles {
@@ -2124,13 +2111,6 @@ html[data-intro='on'] .stage {
   }
   [data-live] .sheet-wide img {
     height: 70svh;
-  }
-  /* The last photo of a story stays whole: its pose is wider than an upright crop. */
-  [data-live] .sheets-story .sheet-wide:last-child img {
-    height: auto;
-  }
-  .sheets-story {
-    padding-bottom: 84px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3647,6 +3627,12 @@ input[type='date']::-webkit-date-and-time-value {
   padding-top: max(100px, 13svh);
   font-size: min(17vw, 34svh);
 }
+/* One person's name, in the empty half of the photo. */
+.leaf-cover h1[data-solo] {
+  justify-content: end;
+  padding-right: 8vw;
+  font-size: min(12.5vw, 30svh);
+}
 /* The typeface leaves a gap after a capital V or W. */
 .leaf-cover h1 i {
   margin-right: -0.09em;
@@ -3683,6 +3669,7 @@ input[type='date']::-webkit-date-and-time-value {
   white-space: nowrap;
 }
 .deck-marks,
+.leaf-sheet,
 .deck-go {
   display: none;
 }
@@ -3736,6 +3723,11 @@ input[type='date']::-webkit-date-and-time-value {
   .leaf-cover[data-low] .leaf-photos::after {
     background: linear-gradient(#0006, #0000 20% 44%, #0009 68%, #000d);
   }
+  .leaf-cover h1[data-solo] {
+    padding-bottom: 150px;
+    color: #fff;
+    font-size: min(34vw, 20svh);
+  }
   .cover-line {
     right: var(--edge);
     bottom: 92px;
@@ -3771,6 +3763,10 @@ input[type='date']::-webkit-date-and-time-value {
   font-size: clamp(2.3rem, 4.7vw, 5.4rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
+}
+
+.story-ask {
+  padding: clamp(36px, 4vw, 64px) var(--edge) 0;
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
@@ -4082,6 +4078,49 @@ input[type='date']::-webkit-date-and-time-value {
     visibility: hidden;
   }
 
+  /* The photo runs into the black of the page. Each frame lies over the last, so there is never a gap between two. */
+  .leaf-flip .leaf-photos {
+    inset: 0 auto 0 0;
+    width: 58vw;
+    mask-image: linear-gradient(90deg, #000 70%, #0000);
+  }
+  .leaf-flip .ph[data-on] {
+    z-index: 1;
+  }
+  .leaf-flip .leaf-words {
+    z-index: 3;
+    bottom: calc(50% + 40px);
+    left: 57vw;
+    width: 34vw;
+  }
+  .leaf-sheet {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 57vw;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    width: min(34vw, 56svh);
+    pointer-events: none;
+  }
+  .leaf-sheet span {
+    aspect-ratio: 0.669;
+    background: #1c1c1c;
+  }
+  .leaf-sheet img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+  .leaf-sheet [data-is='was'] img {
+    opacity: 0.72;
+  }
+  .leaf-sheet [data-is='now'] img {
+    opacity: 1;
+  }
+
   .leaf-trio .leaf-photos {
     inset: 50% auto auto 50%;
     display: grid;
@@ -4329,6 +4368,33 @@ input[type='date']::-webkit-date-and-time-value {
       width: calc(var(--high) * 0.667);
       max-width: none;
       height: var(--high);
+    }
+    .leaf-flip .leaf-photos {
+      width: 100%;
+      mask-image: none;
+    }
+    .leaf-flip .leaf-photos::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background: linear-gradient(#000c, #0000 32% 72%, #000b 88%);
+      pointer-events: none;
+    }
+    .leaf-flip .leaf-words {
+      top: calc(var(--bar) + 14px);
+      bottom: auto;
+      left: var(--edge);
+      width: auto;
+    }
+    .leaf-sheet {
+      top: auto;
+      right: var(--edge);
+      bottom: 92px;
+      left: var(--edge);
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+      width: auto;
     }
     .leaf-tuck .ph {
       clip-path: inset(calc(var(--q) * var(--bar)) 0 calc(var(--q) * var(--foot)));

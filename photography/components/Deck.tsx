@@ -20,9 +20,9 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sentences = (text: string) => text.match(/[^.]+\./g)!.map((l) => l.trim());
 const ease = (t: number) => t * t * (3 - 2 * t);
 /** How many places a slide rests at. */
-const rests = (s: DeckSlide) => (['tuck', 'gates', 'reel'].includes(s.kind) ? 2 : ['strip', 'stack', 'frames'].includes(s.kind) ? s.photos.length : 1);
+const rests = (s: DeckSlide) => (s.kind === 'flip' ? 4 : ['tuck', 'gates', 'reel'].includes(s.kind) ? 2 : ['strip', 'stack', 'frames'].includes(s.kind) ? s.photos.length : 1);
 /** The place in a slide where a photo shows. */
-const shows = (s: DeckSlide, k: number) => (s.kind === 'gates' ? (k ? 0 : 1) : ['strip', 'stack', 'frames'].includes(s.kind) ? k : 0);
+const shows = (s: DeckSlide, k: number) => (s.kind === 'gates' ? (k ? 0 : 1) : s.kind === 'flip' ? (3 * k) / (s.photos.length - 1) : ['strip', 'stack', 'frames'].includes(s.kind) ? k : 0);
 /** "40% 60%" as two numbers from 0 to 1, for photos that show only a part. */
 const spot = (name: string, at = '50% 50%') => {
   const [x, y] = at.split(' ').map((v) => parseFloat(v) / 100);
@@ -84,7 +84,11 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
       if (!el.dataset.loaded) {
         el.dataset.loaded = '';
         // They may be waiting off the side of the screen, where a lazy photo never starts.
-        for (const img of el.querySelectorAll('img')) img.loading = 'eager';
+        for (const img of el.querySelectorAll('img')) {
+          img.loading = 'eager';
+          // Stop-motion needs every frame ready, or a quick scroll shows gaps.
+          if (s.kind === 'flip') img.decode().catch(() => {});
+        }
       }
       const q = clamp(t - starts[i], 0, n - 1);
       el.style.setProperty('--q', (s.kind === 'tuck' || s.kind === 'gates' ? ease(q) : n > 1 ? q / (n - 1) : 0).toFixed(4));
@@ -98,6 +102,11 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
       if (s.kind === 'reel') {
         const now = Math.round(q * (s.photos.length - 1));
         el.querySelectorAll<HTMLElement>('[data-k]').forEach((ph, k) => ph.toggleAttribute('data-on', k === now));
+      }
+      if (s.kind === 'flip') {
+        const now = Math.round((q / (n - 1)) * (s.photos.length - 1));
+        el.querySelectorAll<HTMLElement>('[data-k]').forEach((ph, k) => ph.toggleAttribute('data-on', k === now));
+        el.querySelectorAll<HTMLElement>('.leaf-sheet span').forEach((cell, k) => (cell.dataset.is = k < now ? 'was' : k === now ? 'now' : ''));
       }
       if (s.kind === 'strip') el.style.setProperty('--shift', `${along(i, el, q).toFixed(1)}px`);
       if (s.lines) {
@@ -305,8 +314,8 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
   const { kind, black, flip, pale, low, words: worded } = slides[here];
   const moved = kind === 'tuck' && on > starts[here];
   /** What the chapter marks lie on: down the side on a wide screen, along the foot on a phone. */
-  const side = !black && (kind === 'trio' || (kind === 'stack' && (flip || pale))) ? 'white' : undefined;
-  const foot = !black && (moved || (low && kind !== 'cover') || !(['cover', 'full', 'halves', 'tuck', 'gates'].includes(kind) || (kind === 'frames' && !worded))) ? 'white' : undefined;
+  const side = !black && (pale || kind === 'trio' || (kind === 'stack' && flip)) ? 'white' : undefined;
+  const foot = !black && (moved || pale || (low && kind !== 'cover') || !(['cover', 'full', 'halves', 'tuck', 'gates'].includes(kind) || (kind === 'frames' && !worded))) ? 'white' : undefined;
 
   return (
     <section ref={root} className="deck" aria-label={`${plan.names.join(plan.venue ? ' ' : ' and ')}, slide by slide`} style={{ '--rests': last } as React.CSSProperties}>
@@ -332,8 +341,8 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
               <div className="leaf-in">
                 {s.kind === 'cover' && (
                   <>
-                    <h1 data-one={plan.names.length === 1 || undefined} data-long={plan.names.some((n) => n && n.length > 8) || undefined}>
-                      <span>{close(plan.names[0])}</span> {!plan.venue && <span className="hush">and</span>} {plan.names[1] && <span>{close(plan.names[1])}</span>}
+                    <h1 data-one={(plan.venue && plan.names.length === 1) || undefined} data-solo={(!plan.venue && plan.names.length === 1) || undefined} data-long={plan.names.some((n) => n && n.length > 8) || undefined}>
+                      <span>{close(plan.names[0])}</span> {!plan.venue && plan.names[1] && <span className="hush">and</span>} {plan.names[1] && <span>{close(plan.names[1])}</span>}
                     </h1>
                     <p className="cover-line">
                       {plan.line}{' '}
@@ -349,14 +358,23 @@ export default function Deck({ plan, shots, words }: { plan: DeckPlan; shots: Sh
                     </h2>
                     {s.words && <p>{words[s.words].text}</p>}
                     <p>
-                      <Link className="button" href="/contact/#wedding">
-                        Ask about your date{' '}
+                      <Link className="button" href={plan.ask?.[1] ?? '/contact/#wedding'}>
+                        {plan.ask?.[0] ?? 'Ask about your date'}{' '}
                       </Link>
                       <a href="#photos">See all {shots.length} photos</a>
                     </p>
                   </div>
                 )}
                 <div className="leaf-photos">{s.photos.map((p, k, all) => photo(s, i, p, k, all))}</div>
+                {s.kind === 'flip' && (
+                  <div className="leaf-sheet" aria-hidden="true">
+                    {s.photos.map(({ n }, k) => (
+                      <span key={n} data-is={k ? '' : 'now'}>
+                        <Image src={photoUrl(shots[n])} alt="" width={shots[n].w} height={shots[n].h} sizes="130px" draggable={false} />
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           );

@@ -29,24 +29,28 @@
    ]
   },
   {
-   "id": "shoot-70",
+   "id": "shoot-71",
    "kind": "editorial",
    "person": "LaShawn McFadden",
-   "paper": "#656565",
+   "more": [
+    "More of Mac",
+    "/portrait-branding/mac/"
+   ],
+   "paper": "#a9a39d",
    "photos": [
     {
-     "src": "places/shoots/lashawn-mcfadden-93aecb2c70.jpg",
-     "w": 1600,
-     "h": 1067,
-     "c": "#656565",
-     "alt": "LaShawn McFadden through a window in black and white, in hoop earrings and a black collar"
-    },
-    {
-     "src": "places/shoots/lashawn-mcfadden-3a372548d2.jpg",
+     "src": "places/shoots/lashawn-mcfadden-1cbf03862a.jpg",
      "w": 1600,
      "h": 2400,
-     "c": "#c5b8a0",
-     "alt": "LaShawn McFadden in a short green suit and clear heels, looking over her shoulder beside a tall gold mirror"
+     "c": "#927e69",
+     "alt": "LaShawn McFadden on a white stool in a cream shirt and trousers, looking straight at the camera"
+    },
+    {
+     "src": "places/shoots/lashawn-mcfadden-cb1bcc775e.jpg",
+     "w": 1600,
+     "h": 2400,
+     "c": "#8c898e",
+     "alt": "LaShawn McFadden in a white tank top and jeans with her hands in her pockets, wearing gold hoops"
     }
    ]
   },
@@ -585,103 +589,35 @@
    ]
   },
   {
+   "id": "shoot-70",
+   "kind": "editorial",
+   "person": "LaShawn McFadden",
+   "paper": "#656565",
+   "photos": [
+    {
+     "src": "places/shoots/lashawn-mcfadden-93aecb2c70.jpg",
+     "w": 1600,
+     "h": 1067,
+     "c": "#656565",
+     "alt": "LaShawn McFadden through a window in black and white, in hoop earrings and a black collar"
+    },
+    {
+     "src": "places/shoots/lashawn-mcfadden-98cdf5ef2d.jpg",
+     "w": 1600,
+     "h": 2400,
+     "c": "#3a3a3a",
+     "alt": "LaShawn McFadden in black and white by a window, in a black leather dress and hoop earrings, looking down to the side"
+    }
+   ]
+  },
+  {
    "id": "lashawn-mcfadden",
    "kind": "editorial",
    "person": "LaShawn McFadden",
-   "story": true,
-   "paper": "#846e52",
-   "photos": [
-    {
-     "src": "places/shoots/lashawn-mcfadden-d9b4c068d1.jpg",
-     "w": 1544,
-     "h": 1068,
-     "c": "#846e52",
-     "alt": "LaShawn McFadden on a white stool in a cream shirt and trousers, with clay vases and pampas grass behind her"
-    }
-   ]
-  },
-  {
-   "id": "lashawn-mcfadden-2",
-   "kind": "editorial",
-   "person": "LaShawn McFadden",
-   "story": true,
-   "as": "left",
-   "paper": "#c38f97",
-   "photos": [
-    {
-     "src": "places/shoots/lashawn-mcfadden-4d0f532b24.jpg",
-     "w": 1600,
-     "h": 2400,
-     "c": "#c38f97",
-     "alt": "LaShawn McFadden looking over her shoulder in a fitted red jumpsuit against pale gray"
-    },
-    {
-     "src": "places/shoots/lashawn-mcfadden-fd73492687.jpg",
-     "w": 1600,
-     "h": 2400,
-     "c": "#5d5956",
-     "alt": "LaShawn McFadden in a long black gown, holding out its train in a patch of window light"
-    },
-    {
-     "src": "places/shoots/lashawn-mcfadden-9cf428a45d.jpg",
-     "w": 1600,
-     "h": 2400,
-     "c": "#60513d",
-     "alt": "LaShawn McFadden in a loose black suit on a wooden box, eyes closed, striped with window light"
-    }
-   ]
-  },
-  {
-   "id": "lashawn-mcfadden-3",
-   "kind": "editorial",
-   "person": "LaShawn McFadden",
-   "story": true,
-   "paper": "#c9baac",
-   "photos": [
-    {
-     "src": "places/shoots/lashawn-mcfadden-ebe90c7ba1.jpg",
-     "w": 1600,
-     "h": 1067,
-     "c": "#c9baac",
-     "alt": "LaShawn McFadden in a pale pink suit on a round white chair, chin resting on her hands"
-    },
-    {
-     "src": "places/shoots/lashawn-mcfadden-3b43511af0.jpg",
-     "w": 1600,
-     "h": 2400,
-     "c": "#cabda8",
-     "alt": "LaShawn McFadden in a short green suit and clear heels, hand on her hip in a bright white studio"
-    }
-   ]
-  },
-  {
-   "id": "lashawn-mcfadden-4",
-   "kind": "editorial",
-   "person": "LaShawn McFadden",
-   "story": true,
-   "paper": "#a9a39d",
-   "photos": [
-    {
-     "src": "places/shoots/lashawn-mcfadden-20b80635d3.jpg",
-     "w": 1600,
-     "h": 2400,
-     "c": "#a9a39d",
-     "alt": "LaShawn McFadden barefoot in a white tank top and pale jeans, standing in window light"
-    },
-    {
-     "src": "places/shoots/lashawn-mcfadden-77ff1652c5.jpg",
-     "w": 1600,
-     "h": 1067,
-     "c": "#b1adab",
-     "alt": "LaShawn McFadden smiling on the studio floor in a black blazer, blue jeans and black heels"
-    }
-   ]
-  },
-  {
-   "id": "lashawn-mcfadden-5",
-   "kind": "editorial",
-   "person": "LaShawn McFadden",
-   "story": true,
+   "more": [
+    "More of Mac",
+    "/portrait-branding/mac/"
+   ],
    "paper": "#aaa9a3",
    "photos": [
     {

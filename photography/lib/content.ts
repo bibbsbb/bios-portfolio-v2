@@ -1,5 +1,6 @@
 import filmJson from '@/content/film.json';
 import galleriesJson from '@/content/galleries.json';
+import macJson from '@/content/mac.json';
 import storiesJson from '@/content/stories.json';
 import type { Photo, PhotoSet } from '@/lib/site';
 
@@ -31,6 +32,9 @@ export type Story = {
 };
 
 export const galleries = galleriesJson as Record<'portraits' | 'weddings' | 'families' | 'maternity' | 'aerials', PhotoSet[]>;
+
+/** Everything on Mac's own page, as one set. */
+export const mac: PhotoSet[] = macJson;
 
 /** The contact sheets on the Film page, one set per sheet. */
 export const film: PhotoSet[] = filmJson.map((r) => ({ id: r.id, paper: '#000', photos: r.rows.flat() }));

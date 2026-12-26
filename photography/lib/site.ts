@@ -15,8 +15,8 @@ export const pageTitle = (title: string) => (title.length > 44 ? { absolute: tit
 
 /** One shoot. `paper` is the color of its backdrop. */
 /** `full` opens a single photo to the whole screen as you scroll. `as` picks the layout by hand. */
-/** `person` names who is in the photos, for search engines. Sets in a row with `story` make one story under that name, with its words in components/Sheets.tsx. */
-export type PhotoSet = { id: string; kind?: string; full?: boolean; pairs?: boolean; as?: 'left' | 'right' | 'strip'; person?: string; story?: boolean; paper: string; photos: Photo[] };
+/** `person` names who is in the photos, for search engines. `more` is a link under the photos: its words and its address. */
+export type PhotoSet = { id: string; kind?: string; full?: boolean; pairs?: boolean; as?: 'left' | 'right' | 'strip'; person?: string; more?: [string, string]; paper: string; photos: Photo[] };
 
 /** A photo placed on a page. `at` is the part to keep in view when it is cropped. */
 export type Pic = { photo: Photo; alt: string; href: string; at?: string };
