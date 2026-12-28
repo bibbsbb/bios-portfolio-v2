@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Guide from '@/components/couple/Guide';
+import Party from '@/components/couple/Party';
 import type { Album } from '@/components/couple/Albums';
 import type { Moment } from '@/components/couple/Day';
+import parties from '@/content/guide-parties.json';
 import weddings from '@/content/guide-weddings.json';
 import { photosOf, stories } from '@/lib/content';
 import { coupleOf, talkDays } from '@/lib/couples';
@@ -12,12 +14,15 @@ import { lightOn } from '@/lib/sun';
 import './guide.css';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = {
-  title: { absolute: 'Your wedding, by Brandon Bibbins' },
-  description: 'A private guide.',
-  robots: { index: false, follow: false, nocache: true },
-  referrer: 'no-referrer',
-};
+export async function generateMetadata({ params }: PageProps<'/for/[key]'>): Promise<Metadata> {
+  const party = coupleOf((await params).key)?.couple.party;
+  return {
+    title: { absolute: `Your ${party ? 'party' : 'wedding'}, by Brandon Bibbins` },
+    description: 'A private guide.',
+    robots: { index: false, follow: false, nocache: true },
+    referrer: 'no-referrer',
+  };
+}
 
 const story = (slug: string) => stories.find((s) => s.slug === slug)!;
 const MILLWICK = 'millwick-wedding-venue';
@@ -54,6 +59,21 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
   if (!found) notFound();
   const { book, couple } = found;
   const [, month, day] = longDate(couple.date).match(/, (\w+) (\d+),/)!;
+  const shared = {
+    id: key,
+    preview: process.env.GUIDE_PREVIEW === '1',
+    month,
+    day,
+    date: longDate(couple.date),
+    first: couple.first,
+    letter: couple.free ? [`I’m free on ${longDate(couple.date)}.`, ...couple.letter] : couple.letter,
+    days: talkDays(book),
+    times: book.talk.times,
+  };
+  if (couple.party) {
+    const praise = quotes[2];
+    return <Party {...shared} {...couple.party} galleries={parties} praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /).slice(0, 2).join(' ') }} />;
+  }
   const albums: Album[] = couple.albums.map((slug) => {
     const { name, place, cover, keep } = COVERS[slug];
     const own = slug in weddings ? weddings[slug as Exclude<keyof typeof weddings, 'hours'>] : photosOf(story(slug));
@@ -64,20 +84,12 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
 
   return (
     <Guide
-      id={key}
-      preview={process.env.GUIDE_PREVIEW === '1'}
-      month={month}
-      day={day}
-      date={longDate(couple.date)}
-      first={couple.first}
+      {...shared}
       venue={couple.venue}
-      letter={couple.free ? [`I’m free on ${longDate(couple.date)}.`, ...couple.letter] : couple.letter}
       pick={couple.pick}
       why={couple.why}
       packs={book.packs}
       extras={book.extras}
-      days={talkDays(book)}
-      times={book.talk.times}
       moments={moments(lightOn(couple.date)?.sunset)}
       albums={albums}
       praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /)[0] }}

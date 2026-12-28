@@ -9,7 +9,7 @@ type State = 'idle' | 'sending' | 'invalid' | 'failed';
 const dayOf = (iso: string, options: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
 
 /** The end of the guide: say yes, or pick a time to talk first. */
-export default function Book({ id, first, date, pack, extras, adds, days, times, way, onWay, preview }: {
+export default function Book({ id, first, date, pack, extras, adds, days, times, way, onWay, preview, solo }: {
   id: string;
   first: string;
   date: string;
@@ -21,12 +21,16 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
   way: Way;
   onWay: (way: Way) => void;
   preview: boolean;
+  /** One person is booking, not a couple. */
+  solo?: boolean;
 }) {
   const [state, setState] = useState<State>('idle');
   const [sent, setSent] = useState<Way | null>(null);
   const [day, setDay] = useState('');
   const [time, setTime] = useState('');
   const done = useRef<HTMLDivElement>(null);
+  // A party was quoted as one price, so its invoice is not called a first payment.
+  const invoice = solo ? 'invoice' : 'invoice for the first payment';
   const hours = `${WORDS[hoursOf(pack, adds)].toLowerCase()} hours`;
   const sum = total(pack, extras, adds);
   const also = later(pack, extras, adds);
@@ -54,7 +58,7 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
     }
   }
 
-  const problem = state === 'invalid' ? (way === 'accept' ? 'Please add both of your full names.' : 'Please pick a day and a time, and add a phone number.') : state === 'failed' ? 'That didn’t send. Please try again, or reply to my email.' : '';
+  const problem = state === 'invalid' ? (way === 'accept' ? `Please add ${solo ? 'your full name' : 'both of your full names'}.` : 'Please pick a day and a time, and add a phone number.') : state === 'failed' ? 'That didn’t send. Please try again, or reply to my email.' : '';
 
   return (
     <section className="book" id="book">
@@ -63,7 +67,7 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
           <h2>{sent === 'accept' ? `Thank you, ${first}` : 'Talk soon'}</h2>
           <p className="big">
             {sent === 'accept'
-              ? `I have your choice: ${hours} on ${date}, ${sum}${also && `, ${also}`}. Next I’ll send your agreement and the invoice for the first payment. Your date is held once both are done.`
+              ? `I have your choice: ${hours} on ${date}, ${sum}${also && `, ${also}`}. Next I’ll send your agreement and the ${invoice}. Your date is held once both are done.`
               : `You asked for ${when}, Los Angeles time. I’ll write back to confirm it.`}
           </p>
           <button type="button" className="book-again" onClick={() => setSent(null)}>
@@ -73,7 +77,7 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
         </div>
       ) : (
         <>
-          <h2>{way === 'accept' ? 'Hold your date' : 'Let’s talk'}</h2>
+          <h2>{way === 'talk' ? 'Let’s talk' : solo ? `Book ${date.split(', ')[1]}` : 'Hold your date'}</h2>
           <div className="book-ways" role="group" aria-label="What would you like to do?">
             <button type="button" aria-pressed={way === 'accept'} onClick={() => { onWay('accept'); setState('idle'); }}>
               Accept and book
@@ -81,6 +85,7 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
             <button type="button" aria-pressed={way === 'talk'} onClick={() => { onWay('talk'); setState('idle'); }}>
               Talk first
             </button>
+            {solo && <p>Just a quick question? Reply to my email.</p>}
           </div>
           <form className="form book-form" onSubmit={send} key={way}>
             {way === 'accept' ? (
@@ -97,7 +102,7 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
                     </div>
                   ))}
                   <div>
-                    <dt>{date}</dt>
+                    <dt>{solo ? 'Total' : date}</dt>
                     <dd>{sum}</dd>
                   </div>
                 </dl>
@@ -106,8 +111,8 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
                   Change this
                 </a>
                 <label className="form-wide">
-                  Both of your full names
-                  <input name="names" autoComplete="off" required minLength={3} maxLength={160} />
+                  {solo ? 'Your full name' : 'Both of your full names'}
+                  <input name="names" autoComplete={solo ? 'name' : 'off'} required minLength={3} maxLength={160} />
                 </label>
                 <label className="form-wide">
                   Phone number, if you like
@@ -156,7 +161,7 @@ export default function Book({ id, first, date, pack, extras, adds, days, times,
               </button>
               <p aria-live="polite">{problem}</p>
               <p className="book-note">
-                {way === 'accept' ? 'You don’t pay anything here. I’ll send the agreement and an invoice for the first payment, and your date is held once both are done.' : 'I’ll write back to confirm the time.'}
+                {way === 'accept' ? `You don’t pay anything here. I’ll send the agreement and an ${invoice}, and your date is held once both are done.` : 'I’ll write back to confirm the time.'}
               </p>
             </div>
           </form>

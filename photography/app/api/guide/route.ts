@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { NextResponse, after, type NextRequest } from 'next/server';
-import { coupleOf, talkDays } from '@/lib/couples';
+import { choices, coupleOf, talkDays } from '@/lib/couples';
 import { longDate } from '@/lib/dates';
 import { clean, sendToBrandon, sendToCouple } from '@/lib/email';
 import { inquiryEmail, letterEmail, openedEmail } from '@/lib/email-design';
@@ -17,6 +17,8 @@ export async function POST(request: NextRequest) {
   const found = body && typeof body === 'object' ? coupleOf(body.key) : null;
   if (!found) return NextResponse.json({ error: 'bad_request' }, { status: 400 });
   const { book, couple } = found;
+  const { packs, extras } = choices(book, couple);
+  const invoice = couple.party ? 'invoice' : 'invoice for the first payment';
 
   if (body.kind === 'opened') {
     if (process.env.GUIDE_PREVIEW === '1') return NextResponse.json({ ok: true });
@@ -27,14 +29,14 @@ export async function POST(request: NextRequest) {
     const result = await sendToBrandon({
       replyTo: couple.email,
       subject: `${couple.first}’s guide was opened`,
-      text: `${couple.first}’s private guide was opened on ${when}, Los Angeles time.\n\nSomeone with the private link opened it. It could be the couple, or anyone they shared it with.\n\nWedding: ${date}\nPlace: ${couple.venue}\nEmail: ${couple.email}\n\nYou get this once a day at most for each couple.`,
+      text: `${couple.first}’s private guide was opened on ${when}, Los Angeles time.\n\nSomeone with the private link opened it. It could be them, or anyone they shared it with.\n\nEvent: ${date}\nPlace: ${couple.venue}\nEmail: ${couple.email}\n\nYou get this once a day at most for each guide.`,
       html: openedEmail({ first: couple.first, email: couple.email, when, date, day: couple.date, place: couple.venue }),
       onceKey: `opened-${createHash('sha256').update(String(body.key)).digest('hex')}-${now.toLocaleDateString('en-CA', zone)}`,
     });
     return result === 'sent' ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'send_failed' }, { status: 502 });
   }
 
-  const pack = book.packs.find((p) => p.hours === body.hours);
+  const pack = packs.find((p) => p.hours === body.hours);
   const ids = Array.isArray(body.adds) ? body.adds.map(String) : [];
   const phone = clean(body.phone, 40);
   const names = clean(body.names, 160);
@@ -42,8 +44,8 @@ export async function POST(request: NextRequest) {
   if (!pack) return NextResponse.json({ error: 'invalid' }, { status: 422 });
 
   // Prices are worked out here, never taken from the browser.
-  const sum = [total(pack, book.extras, ids), later(pack, book.extras, ids)].filter(Boolean).join(', ');
-  const choice = [`${WORDS[pack.hours] ?? pack.hours} hours, ${money(pack.price)}`, ...added(pack, book.extras, ids).map((e) => `${e.name}, ${e.atLeast ? 'from ' : ''}${money(e.price)}`)];
+  const sum = [total(pack, extras, ids), later(pack, extras, ids)].filter(Boolean).join(', ');
+  const choice = [`${WORDS[pack.hours] ?? pack.hours} hours, ${money(pack.price)}`, ...added(pack, extras, ids).map((e) => `${e.name}, ${e.atLeast ? 'from ' : ''}${money(e.price)}`)];
 
   let type: string;
   let lines: string[];
@@ -51,12 +53,12 @@ export async function POST(request: NextRequest) {
   if (body.kind === 'accept') {
     if (names.length < 3) return NextResponse.json({ error: 'invalid' }, { status: 422 });
     type = 'Accepted a package';
-    lines = [`${couple.first} accepted a package in their guide.`, '', ...choice, `Total: ${sum}`, '', `Names for the agreement: ${names}`, `Phone: ${phone || 'Not given'}`, ...(note ? ['', note] : []), '', 'Next: check the date, then send the agreement and the invoice for the first payment.'];
+    lines = [`${couple.first} accepted a package in their guide.`, '', ...choice, `Total: ${sum}`, '', `Names for the agreement: ${names}`, `Phone: ${phone || 'Not given'}`, ...(note ? ['', note] : []), '', `Next: check the date, then send the agreement and the ${invoice}.`];
     copy = [
       `Hi ${couple.first},`,
       `Thank you! I have your choice for ${longDate(couple.date)}:`,
       `${choice.join('\n')}\nTotal: ${sum}`,
-      'Next I’ll check everything over and send your agreement and the invoice for the first payment. Your date is held once you’ve signed and made that payment.',
+      `Next I’ll check everything over and send your agreement and the ${invoice}. Your date is held once you’ve signed and made that payment.`,
       'If you want to change anything, just reply to this email.',
     ];
   } else if (body.kind === 'talk') {
@@ -82,6 +84,6 @@ export async function POST(request: NextRequest) {
   });
   if (result !== 'sent') return NextResponse.json({ error: 'send_failed' }, { status: 502 });
   // The address comes from Brandon's own list, so a copy can only ever go to the couple.
-  after(() => sendToCouple({ to: couple.email, subject: body.kind === 'accept' ? 'Your wedding photography, what you chose' : 'Our call about your wedding', paragraphs: copy, html: letterEmail(copy) }));
+  after(() => sendToCouple({ to: couple.email, subject: body.kind === 'accept' ? `Your ${couple.party ? '' : 'wedding '}photography, what you chose` : `Our call about your ${couple.party ? 'party' : 'wedding'}`, paragraphs: copy, html: letterEmail(copy) }));
   return NextResponse.json({ ok: true });
 }

@@ -1,12 +1,12 @@
 import type { Extra, Pack } from '@/lib/couples';
 
 /** Shared by the page and the server, so the total a couple sees is the total Brandon gets. */
-export const WORDS: Record<number, string> = { 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven' };
+export const WORDS: Record<number, string> = { 3.5: 'Three and a half', 4: 'Four', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven' };
 export const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 export const added = (pack: Pack, extras: Extra[], ids: string[]) => extras.filter((e) => ids.includes(e.id) && !pack.holds.includes(e.id));
 
-/** The package with the extra hour in it, if there is one. */
-export const hoursOf = (pack: Pack, ids: string[]) => pack.hours + (ids.includes('hour') ? 1 : 0);
+/** The package with the extra time in it: an hour for a wedding, half an hour for a party that runs late. */
+export const hoursOf = (pack: Pack, ids: string[]) => pack.hours + (ids.includes('hour') ? 1 : 0) + (ids.includes('late') ? 0.5 : 0);
 
 /** What is agreed now. A book is priced by its size, so it is named beside the total and never added to it. */
 export const total = (pack: Pack, extras: Extra[], ids: string[]) => money(sum(pack, added(pack, extras, ids).filter((e) => !e.atLeast)));

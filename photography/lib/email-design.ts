@@ -84,15 +84,15 @@ export function openedEmail(q: { first: string; email: string; when: string; dat
     row(
       facts([
         ['Opened', esc(q.when)],
-        ['Wedding', esc(q.date)],
+        ['Event', esc(q.date)],
         ['Place', esc(q.place)],
         ['Email', `<a href="mailto:${esc(q.email)}" style="color:#000">${esc(q.email)}</a>`],
       ]),
       `22px ${EDGE} 0`,
     ),
-    row(p('Someone with the private link opened it. It could be the couple, or anyone they shared it with.'), `30px ${EDGE} 0`),
+    row(p('Someone with the private link opened it. It could be them, or anyone they shared it with.'), `30px ${EDGE} 0`),
     row(`${button(`Write to ${q.first}`, `mailto:${q.email}`)}${button('Check that day', calendarOf(q.day), false)}`, `34px ${EDGE} 0`),
-    row(small('You get this once a day at most for each couple.'), `14px ${EDGE} 32px`),
+    row(small('You get this once a day at most for each guide.'), `14px ${EDGE} 32px`),
   ].join('');
   return shell(rows, `Opened ${q.when}`, online);
 }

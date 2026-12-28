@@ -21,6 +21,8 @@ export type Couple = {
   letter: string[];
   /** The stories shown to them in full. */
   albums: string[];
+  /** Set for a birthday or another party. It gets its own page, with its own price in place of the wedding packages. */
+  party?: { line: string; plan: [string, string][]; includes: string[]; pack: Pack; extras: Extra[] };
 };
 type Book = {
   packs: Pack[];
@@ -41,6 +43,9 @@ export function coupleOf(key: unknown) {
   const book = readBook();
   return book && typeof key === 'string' && Object.hasOwn(book.couples, key) ? { book, couple: book.couples[key] } : null;
 }
+
+/** What this client can choose from. */
+export const choices = (book: Book, { party }: Couple) => (party ? { packs: [party.pack], extras: party.extras } : { packs: book.packs, extras: book.extras });
 
 /** The next days Brandon can talk, from the day after tomorrow in Los Angeles. */
 export function talkDays({ talk }: Book, now = Date.now(), count = 8) {

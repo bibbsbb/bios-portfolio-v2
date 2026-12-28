@@ -33,7 +33,7 @@ export default function Albums({ albums }: { albums: Album[] }) {
   );
 }
 
-function Whole({ album, onClose }: { album: Album; onClose: () => void }) {
+export function Whole({ album, onClose }: { album: Pick<Album, 'name' | 'photos'>; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState<number | null>(null);
   useEffect(() => {
