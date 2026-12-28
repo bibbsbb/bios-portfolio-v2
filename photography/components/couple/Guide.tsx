@@ -11,6 +11,9 @@ import Praise from '@/components/couple/Praise';
 import type { Extra, Pack } from '@/lib/couples';
 import { WORDS, better, hoursOf, later, money, total } from '@/lib/guide-sums';
 
+/** How wide each longer month is set in the display type, in ems, so the date always fits the opening. */
+const WIDE: Record<string, number> = { January: 3.75, February: 4.35, March: 3.1, August: 3.45, September: 5.1, October: 3.85, November: 4.9, December: 4.82 };
+
 /** The guide a couple gets instead of a PDF. What they pick anywhere on the page is picked everywhere. */
 export default function Guide(g: {
   id: string;
@@ -63,7 +66,7 @@ export default function Guide(g: {
 
       <section className="cover">
         <div className="cover-words">
-          <h1>
+          <h1 style={{ '--w': WIDE[g.month] ?? 2.6 } as React.CSSProperties}>
             <span>{g.month}</span> <span>{g.day}</span>
           </h1>
           <p className="big">

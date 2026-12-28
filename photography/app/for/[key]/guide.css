@@ -72,7 +72,7 @@ html:has(.guide) {
   line-height: 0.82;
 }
 .cover h1 span:first-child {
-  font-size: min(13vw, 20svh);
+  font-size: min(13vw, 20svh, (50vw - 2 * var(--edge)) / var(--w));
   margin-left: -0.03em;
 }
 .cover h1 span:last-child {
@@ -951,7 +951,8 @@ html:has(.guide) {
   }
   .cover h1 span:first-child,
   .cover h1 span:last-child {
-    font-size: 25.5vw;
+    /* The day stands beside the month here, and takes about 0.7em more. */
+    font-size: min(25.5vw, (100vw - 2 * var(--edge)) / (var(--w) + 0.7));
     margin: 0;
     letter-spacing: -0.04em;
   }
