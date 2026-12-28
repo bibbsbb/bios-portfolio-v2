@@ -4,6 +4,7 @@ import Guide from '@/components/couple/Guide';
 import Party from '@/components/couple/Party';
 import type { Album } from '@/components/couple/Albums';
 import type { Moment } from '@/components/couple/Day';
+import { SeenIn } from '@/components/Words';
 import parties from '@/content/guide-parties.json';
 import vinexpo from '@/content/vinexpo.json';
 import weddings from '@/content/guide-weddings.json';
@@ -73,7 +74,7 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
   };
   if (couple.party) {
     const praise = quotes[2];
-    return <Party {...shared} {...couple.party} galleries={parties} star={vinexpo.bottle} praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /).slice(0, 2).join(' ') }} />;
+    return <Party {...shared} {...couple.party} galleries={parties} star={vinexpo.bottle} seen={<SeenIn title="Seen in" />} praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /).slice(0, 2).join(' ') }} />;
   }
   const albums: Album[] = couple.albums.map((slug) => {
     const { name, place, cover, keep } = COVERS[slug];

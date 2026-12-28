@@ -556,6 +556,63 @@ html:has(.guide) {
   font-style: normal;
 }
 
+/* The review on the left, all the others a press away on the right. */
+.fete-praise {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px clamp(24px, 5vw, 80px);
+  align-items: end;
+}
+.fete-praise blockquote {
+  margin: 0;
+}
+.fete-praise .big {
+  margin: 10px 0 24px;
+  font: 400 clamp(1.125rem, 1.6vw, 1.5rem) / 1.4 var(--text);
+  letter-spacing: 0;
+}
+.stars {
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.guide .seen {
+  padding: 0 0 var(--air);
+}
+.guide .seen h2 {
+  font-size: 1rem;
+  line-height: 1.62;
+}
+.reviews > .big {
+  max-width: 44ch;
+  padding: clamp(20px, 3vw, 48px) calc(var(--edge) - 12px) clamp(28px, 4vw, 64px);
+}
+.reviews > .big a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.reviews-all {
+  columns: 3 320px;
+  column-gap: clamp(24px, 4vw, 64px);
+  padding: 0 calc(var(--edge) - 12px) 48px;
+}
+.reviews-all figure {
+  margin: 0;
+  padding: 0 0 clamp(36px, 4vw, 56px);
+  break-inside: avoid;
+}
+.reviews-all .stars {
+  font-size: 1rem;
+}
+.reviews-all blockquote {
+  margin: 10px 0 12px;
+  line-height: 1.55;
+}
+.reviews-all figcaption {
+  font: 400 1.5rem / 1.1 var(--display);
+}
+
 /* A birthday or another party. The date on one line, and the whole table under it. */
 .fete {
   display: flex;
@@ -883,6 +940,7 @@ html:has(.guide) {
   .packs header,
   .albums header,
   .fete-set header,
+  .fete-praise,
   .fete-plan,
   .packs-more {
     grid-template-columns: 1fr;

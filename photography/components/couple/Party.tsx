@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useState } from 'react';
 import Lightbox, { type Shot } from '@/components/Lightbox';
@@ -10,6 +11,9 @@ import Opened from '@/components/couple/Opened';
 import type { Extra, Pack } from '@/lib/couples';
 import { money, total } from '@/lib/guide-sums';
 import { photoUrl } from '@/lib/site';
+
+/** Fetched when it is opened: it is a lot of words. */
+const Reviews = dynamic(() => import('@/components/couple/Reviews'), { ssr: false });
 
 type Galleries = { dinner: Shot[]; lunch: Shot[]; birthday: Shot[] };
 
@@ -42,11 +46,14 @@ export default function Party(g: {
   galleries: Galleries;
   star: Shot;
   praise: { who: string; text: string };
+  /** The logos of the publications, made on the server. */
+  seen: React.ReactNode;
 }) {
   const [adds, setAdds] = useState<string[]>([]);
   const [way, setWay] = useState<'accept' | 'talk'>('accept');
   const [big, setBig] = useState<{ of: keyof Galleries; at: number } | null>(null);
   const [open, setOpen] = useState<(typeof SETS)[number] | null>(null);
+  const [read, setRead] = useState(false);
   const sum = total(g.pack, g.extras, adds);
   const cover = g.galleries.dinner[COVER - 1];
 
@@ -154,12 +161,26 @@ export default function Party(g: {
         </div>
       </section>
 
-      <blockquote className="praise">
-        <p>“{g.praise.text}”</p>
-        <cite>{g.praise.who}</cite>
-      </blockquote>
+      <section className="praise fete-praise" aria-label="Reviews">
+        <blockquote>
+          <p>“{g.praise.text}”</p>
+          <cite>{g.praise.who}</cite>
+        </blockquote>
+        <div>
+          <span className="stars" role="img" aria-label="Five stars">
+            ★★★★★
+          </span>
+          <p className="big">5.0 from 90 Google reviews</p>
+          <button type="button" className="button" onClick={() => setRead(true)}>
+            See all my reviews
+          </button>
+        </div>
+      </section>
+
+      {g.seen}
 
       <Book id={g.id} first={g.first} date={g.date} pack={g.pack} extras={g.extras} adds={adds} days={g.days} times={g.times} way={way} onWay={setWay} preview={g.preview} solo />
+      {read && <Reviews onClose={() => setRead(false)} />}
       {open && <Whole album={{ name: open.name, photos: g.galleries[open.of] }} onClose={() => setOpen(null)} />}
       {big && <Lightbox shots={g.galleries[big.of]} at={big.at} onMove={(at) => setBig({ ...big, at })} onClose={() => setBig(null)} />}
     </div>

@@ -35,10 +35,10 @@ export function Press() {
 }
 
 /** The logos drift past in a loop. The second set only fills the loop, so it is hidden from screen readers and the keyboard. */
-export function SeenIn() {
+export function SeenIn({ title = 'As seen in' }: { title?: string }) {
   return (
     <section className="seen" aria-labelledby="seen">
-      <h2 id="seen">As seen in</h2>
+      <h2 id="seen">{title}</h2>
       <div className="seen-window">
         {[false, true].map((copy) => (
           <ul key={String(copy)} aria-hidden={copy || undefined} inert={copy}>
