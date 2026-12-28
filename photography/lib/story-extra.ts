@@ -190,8 +190,23 @@ export const storyExtra: Record<string, Extra> = {
           'Leave the rest of the day open, so you are not watching the clock.',
         ],
       },
+      {
+        h: 'More to read',
+        p: [
+          [
+            'I wrote a longer guide on what to wear, and another on what boudoir photography costs in Los Angeles.',
+            [
+              ['what to wear', '/guides/what-to-wear-for-boudoir-photos/'],
+              ['what boudoir photography costs', '/guides/boudoir-photography-cost-los-angeles/'],
+            ],
+          ],
+        ],
+      },
     ],
     questions: [
+      { q: 'What does boudoir mean?', a: 'It is a French word for a woman’s private room, a place to dress or be alone. The photos took the name because they are often made in a room like that.' },
+      { q: 'What does a boudoir photographer do?', a: ['Plans the shoot with you, sets the light, and tells you how to sit, stand and move so you don’t have to know how to pose. Then they edit the photos and keep them private. Here is how I work as a boudoir photographer in Los Angeles.', [['boudoir photographer in Los Angeles', '/boudoir/']]] },
+      { q: 'Is boudoir the same as nude photography?', a: 'No. Most people keep something on, like lingerie, a robe or a shirt. You decide how much you show.' },
       { q: 'Does my face have to be in the photos?', a: 'No. A shoulder, a hand or your back by a window can say enough. Tell me before we start.' },
     ],
   },

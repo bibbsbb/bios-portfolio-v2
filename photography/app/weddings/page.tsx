@@ -235,7 +235,7 @@ export default function Weddings() {
             <Link href={ALL}>All the wedding photos</Link>{' '}
             <Link href="/engagements/">Engagement photos</Link>{' '}
             <Link href="/guides/wedding-photography-cost-los-angeles/">What wedding photography costs</Link>{' '}
-            <Link href="/boudoir/">Bridal boudoir</Link>{' '}
+            <Link href="/boudoir/bridal/">Bridal boudoir</Link>{' '}
             <Link href="/guides/wedding-day-photo-timeline/">Plan your photo timeline</Link>
           </p>
         </section>

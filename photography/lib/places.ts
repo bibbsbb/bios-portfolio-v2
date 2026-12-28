@@ -122,6 +122,18 @@ export const places: Place[] = [
           ],
         ],
       },
+      {
+        h: 'Somewhere private',
+        p: [
+          [
+            'Not every shoot belongs outside. For boudoir we use a hotel room, a studio or your home, and nothing is posted without your yes. If you are getting married, there is a page for bridal boudoir too.',
+            [
+              ['boudoir', '/boudoir/'],
+              ['bridal boudoir', '/boudoir/bridal/'],
+            ],
+          ],
+        ],
+      },
     ],
     questions: [
       {
@@ -209,6 +221,13 @@ export const places: Place[] = [
             [
               ['portraits and branding', '/portrait-branding/'],
               ['El Segundo', '/el-segundo-photographer/'],
+            ],
+          ],
+          [
+            'Boudoir photos stay indoors. I can come to your home or your hotel in Manhattan Beach, for yourself or before a wedding.',
+            [
+              ['Boudoir photos', '/boudoir/'],
+              ['before a wedding', '/boudoir/bridal/'],
             ],
           ],
         ],
@@ -815,6 +834,7 @@ export const places: Place[] = [
           ['Brick and old workshops', ['The streets of Smoky Hollow in El Segundo.', [['Smoky Hollow in El Segundo', '/photoshoot-locations/el-segundo-beach/']]]],
           ['Boats and old walls', ['The harbor and the Historic Library in Redondo Beach. Most docks are private, so we need permission to go on them.', [['The harbor and the Historic Library', '/photoshoot-locations/redondo-beach-harbor/']]]],
           ['Your own life', 'Your house. I come to you.'],
+          ['Something private', ['Boudoir at your home or in a hotel room, with the door closed.', [['Boudoir', '/boudoir/']]]],
         ],
         photo: spots['wilderness-swing'],
         alt: 'Parents swinging their baby between them on the grass at Wilderness Park in Redondo Beach',

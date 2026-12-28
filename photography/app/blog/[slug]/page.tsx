@@ -18,6 +18,7 @@ import { articleMeta } from '@/lib/guides';
 import { posts } from '@/lib/posts';
 import { changed } from '@/lib/changed';
 import { located } from '@/lib/geo';
+import { MOOD_NOTE } from '@/lib/mood';
 import { clipsFor } from '@/lib/press';
 import { AUTHOR, crumbs, pictures, published, PUBLISHER } from '@/lib/schema';
 import { share, shareCrop } from '@/lib/share';
@@ -226,6 +227,7 @@ export default async function StoryPage({ params }: Props) {
         {!isGuide && <Byline photos shared={story.shared} published={story.published} />}
       </div>
       <MoreStories of={next} />
+      {slug === 'what-is-boudoir-photography' && <p className="mood-note">{MOOD_NOTE}</p>}
       {isGuide && <Byline published={story.published} updated={changed(`/blog/${slug}/`)} />}
       <Data
         of={{

@@ -5,30 +5,14 @@ import Data from '@/components/Data';
 import Linked from '@/components/Linked';
 import Questions from '@/components/Questions';
 import Studio from '@/components/Studio';
+import { cathedral, curtain, green, heels, lily, MOOD_NOTE, morning, pearls, red, ribbon, ring, shadow, slip, sunset, tuxedo } from '@/lib/mood';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
 import { share } from '@/lib/share';
 import { at } from '@/lib/studio';
 
-// These are mood images, not Brandon's photos or clients. Keep the line at the foot of the page, and keep faces out.
-const mood = (name: string, w: number, h: number, alt: string) => ({ src: `/images/boudoir/${name}.jpg`, w, h, alt: `Boudoir mood image: ${alt}` });
-
-const ribbon = mood('bridal-boudoir-los-angeles-white-lace-corset-satin-ribbon', 1162, 1354, 'a bride in a white lace corset untying a satin ribbon on a sunlit bed');
-const tuxedo = mood('bridal-boudoir-white-lace-bodysuit-tuxedo-jacket', 1161, 1354, 'a white lace bodysuit under a black tuxedo jacket, in black and white');
-const prints = [
-  mood('bridal-boudoir-lace-back-cathedral-veil', 1162, 1353, 'a lace-backed slip and a cathedral veil caught by the wind'),
-  mood('wedding-morning-lace-robe-satin-heels', 1161, 1354, 'a lace robe and an ivory satin heel on the wedding morning'),
-  mood('bridal-boudoir-lace-sleeves-pearl-necklace', 1160, 1356, 'lace sleeves from behind, hands fastening a pearl necklace'),
-  mood('boudoir-green-silk-slip', 1078, 1459, 'a woman from behind in a green silk slip, touching her earring'),
-  mood('boudoir-lace-shadow-black-and-white', 1086, 1448, 'lace shadows across a woman’s shoulders, in black and white'),
-  mood('bridal-boudoir-short-lace-robe-morning-light', 1161, 1354, 'a short lace robe from behind, walking through morning light'),
-];
-const curtain = mood('bridal-boudoir-los-angeles-lace-robe-window', 1536, 1024, 'a bride from behind in a long lace robe, opening a sheer curtain');
-const lily = mood('bridal-boudoir-white-lace-calla-lily', 1499, 1049, 'white lace on a linen bed, a calla lily in one hand');
-const ring = mood('bridal-boudoir-lace-glove-engagement-ring', 1162, 1354, 'a lace glove and an engagement ring against a satin slip');
-const slip = mood('boudoir-black-silk-slip-velvet-chair', 1085, 1449, 'a black silk slip on a velvet chair');
-const red = mood('boudoir-red-satin-corset', 1161, 1355, 'a red satin corset and robe in low light');
-const sunset = mood('bridal-boudoir-silk-robe-palm-trees-sunset', 1536, 1024, 'a silk robe moving in the wind at sunset, palm trees behind');
+// Mood images, not Brandon's photos or clients: see lib/mood.ts. Keep the line at the foot of the page, and keep faces out.
+const prints = [cathedral, heels, pearls, green, shadow, morning];
 
 const Shot = ({ of: p, sizes, first }: { of: typeof ribbon; sizes: string; first?: boolean }) => (
   <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes={sizes} quality={82} priority={first} />
@@ -36,39 +20,31 @@ const Shot = ({ of: p, sizes, first }: { of: typeof ribbon; sizes: string; first
 
 const ask = '/contact/#boudoir';
 const description =
-  'Private boudoir and bridal boudoir photos in Los Angeles by Brandon Bibbins. No faces on the website, and nothing posted without written permission.';
+  'Boudoir photographer in Los Angeles and the South Bay. Private portraits for yourself, a wedding or a couple. No faces online, nothing posted without your yes.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Boudoir & Bridal Boudoir Photographer in Los Angeles' },
+  title: { absolute: 'Boudoir Photographer in Los Angeles and the South Bay' },
   description,
   alternates: { canonical: '/boudoir/' },
-  openGraph: share({ ...curtain, c: '' }, curtain.alt),
+  openGraph: share(curtain, curtain.alt),
 };
 
 const questions: Question[] = [
-  {
-    q: 'Will my photos be on your website?',
-    a: 'No, not unless you say yes in writing. Even then I leave out your face.',
-  },
-  {
-    q: 'When should I do it if it is a wedding gift?',
-    a: 'Two or three months before the wedding is comfortable. That leaves time to choose the photos and print an album.',
-  },
-  {
-    q: 'Can we do it as a couple?',
-    a: 'Yes. Both of you need to want it, and both of you need to be 18 or older.',
-  },
-  {
-    q: 'What should I wear?',
-    a: ['Whatever makes you feel good. The boudoir guide has more on clothes, places and privacy.', [['boudoir guide', '/blog/what-is-boudoir-photography/']]],
-  },
+  { q: 'Will my photos be on your website?', a: 'No, not unless you say yes in writing. Even then I leave out your face.' },
+  { q: 'Who will be in the room?', a: 'You, me and anyone you choose to bring. If you book hair and makeup, they can leave before we start.' },
+  { q: 'I’m nervous. Is that normal?', a: 'Yes. We start with the easy photos, in a robe or a shirt, and go only as far as you want. I tell you where to sit, where to look and what to do with your hands.' },
+  { q: 'Do I need to be in shape or know how to pose?', a: 'No to both. The light and the direction are my job.' },
+  { q: 'Can we do it as a couple?', a: 'Yes. Both of you need to want it, and both of you need to be 18 or older.' },
+  { q: 'What should I wear?', a: ['Whatever makes you feel good. The clothes guide has more, from lingerie to a favorite shirt.', [['clothes guide', '/guides/what-to-wear-for-boudoir-photos/']]] },
+  { q: 'What does it cost?', a: ['I send a quote for each shoot, because the room and the hours change it. The cost guide explains what goes into a price.', [['The cost guide', '/guides/boudoir-photography-cost-los-angeles/']]] },
+  { q: 'When should I do it if it is a wedding gift?', a: ['Two or three months before the wedding is comfortable. There is a plan on the bridal boudoir page.', [['bridal boudoir page', '/boudoir/bridal/']]] },
 ];
 
 export default function Boudoir() {
   return (
     <div className="boudoir">
       <Studio label="Boudoir" prints={prints} line="You decide how much you show.">
-        <h1 className="hush">Boudoir and bridal boudoir photographer in Los Angeles</h1>
+        <h1 className="hush">Boudoir photographer in Los Angeles and the South Bay</h1>
         <div className="thing leads" style={at(0, 0, 1)}>
           <span className="word" aria-hidden="true">
             BOUDOIR
@@ -85,11 +61,19 @@ export default function Boudoir() {
         </div>
       </Studio>
 
+      <section className="sitters">
+        <h2>Boudoir photography in Los Angeles and the South Bay</h2>
+        <p>Private portraits, for you or for someone you love. Nobody sees them unless you say so.</p>
+        <Link className="button" href={ask}>
+          Ask about a date
+        </Link>
+      </section>
+
       <section className="veil">
         <Shot of={curtain} sizes="(max-aspect-ratio: 4 / 5) 170vw, 100vw" />
         <h2>Bridal boudoir</h2>
-        <Link className="button veil-ask" href={ask}>
-          Ask about a date
+        <Link className="button veil-ask" href="/boudoir/bridal/">
+          See bridal boudoir
         </Link>
       </section>
 
@@ -111,12 +95,30 @@ export default function Boudoir() {
         <Shot of={red} sizes="(max-width: 800px) 100vw, 50vw" />
       </div>
 
+      <section className="sitters">
+        <h2>From a Google review</h2>
+        <p>“If you are on the hunt for a photographer (wedding, family, engagement, professional, boudoir, studio, or outdoor) look no further!!!”</p>
+      </section>
+
       <div className="facts">
+        <section>
+          <h2>Who takes them</h2>
+          <Linked>
+            {[
+              'I do. I’m Brandon Bibbins, a photographer from Carson. I shoot weddings, portraits and fashion, and I bring the same light to this. You can see my face and read more about me before you write.',
+              [
+                ['weddings', '/weddings/'],
+                ['portraits and fashion', '/portrait-branding/'],
+                ['read more about me', '/about/'],
+              ],
+            ]}
+          </Linked>
+        </section>
         <section>
           <h2>How it works</h2>
           <ol>
             <li>We talk first, about what you want and what is off limits.</li>
-            <li>We shoot. You can bring someone you trust, and you can stop at any time.</li>
+            <li>We shoot, one outfit at a time. You can bring someone you trust, and you can stop at any time.</li>
             <li>You choose your photos in a private gallery.</li>
           </ol>
         </section>
@@ -134,7 +136,22 @@ export default function Boudoir() {
         </section>
         <section>
           <h2>Where we shoot</h2>
-          <Linked>A studio with big windows, a hotel room or your own home. Somewhere with a door that closes and soft light is enough.</Linked>
+          <dl className="rows">
+            <div>
+              <dt>A hotel room</dt>
+              <dd>Big windows, a clean bed and nothing of yours to tidy.</dd>
+            </div>
+            <div>
+              <dt>A studio</dt>
+              <dd>The most control over the light, and a private place to change.</dd>
+            </div>
+            <div>
+              <dt>Your home</dt>
+              <dd>
+                <Linked>{['No room to pay for, and the most relaxed. I come to you in Los Angeles, Manhattan Beach and the rest of the South Bay.', [['Los Angeles', '/los-angeles-photographer/'], ['Manhattan Beach', '/manhattan-beach-photographer/'], ['the South Bay', '/south-bay-photographer/']]]}</Linked>
+              </dd>
+            </div>
+          </dl>
         </section>
       </div>
 
@@ -144,12 +161,15 @@ export default function Boudoir() {
         <section>
           <h2>Questions</h2>
           <Questions of={questions} />
-          <Link className="button" href={ask}>
-            Ask about a date
-          </Link>
+          <p className="facts-go">
+            <Link className="button" href={ask}>
+              Ask about a date
+            </Link>{' '}
+            <Link href="/blog/what-is-boudoir-photography/">What boudoir is</Link>
+          </p>
         </section>
       </div>
-      <p className="mood-note">The images on this page are mood images, not client photos, to protect their privacy.</p>
+      <p className="mood-note">{MOOD_NOTE}</p>
       <Data of={service('Boudoir photography', '/boudoir/')} />
       <Data of={crumbs(['Boudoir', '/boudoir/'])} />
     </div>

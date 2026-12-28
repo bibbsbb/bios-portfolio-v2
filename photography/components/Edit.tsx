@@ -59,7 +59,7 @@ export default function Edit({ sets }: { sets: PhotoSet[] }) {
           Fashion, portraits and branding, in the studio and around Los Angeles. I’ve photographed <Link href="/commercial-events/vinexpo-new-york/">Martha Stewart</Link>, Steve Nash, Boris Kodjoe, Amber Borzotra, Harrison Barnes, Lindsey Pelas
           and Nikki Howard.{' '}
           <span>
-            I also shoot <Link href="/boudoir/">boudoir and bridal boudoir</Link>, kept private.
+            I also shoot <Link href="/boudoir/">boudoir</Link> and <Link href="/boudoir/bridal/">bridal boudoir</Link>, kept private.
           </span>{' '}
           <span>
             Some of it is on <Link href="/film/">medium format film</Link>.

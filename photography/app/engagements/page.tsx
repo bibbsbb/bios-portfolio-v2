@@ -131,7 +131,8 @@ export default function Engagements() {
             </Link>{' '}
             <Link href="/weddings/">Weddings</Link>{' '}
             <Link href={ROCKS}>An engagement at Vasquez Rocks</Link>{' '}
-            <Link href="/blog/angeles-forest-engagement/">Forest engagement photos in the Angeles pines</Link>
+            <Link href="/blog/angeles-forest-engagement/">Forest engagement photos in the Angeles pines</Link>{' '}
+            <Link href="/boudoir/bridal/">Bridal boudoir</Link>
           </p>
         </section>
       </div>

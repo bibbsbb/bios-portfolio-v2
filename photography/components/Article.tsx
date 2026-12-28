@@ -11,6 +11,7 @@ import type { Guide } from '@/lib/guides';
 import { story } from '@/lib/places';
 import { changed } from '@/lib/changed';
 import { located } from '@/lib/geo';
+import { MOOD_NOTE } from '@/lib/mood';
 import { AUTHOR, crumbs, pictures, PUBLISHER } from '@/lib/schema';
 import { photoUrl, SITE, type Photo } from '@/lib/site';
 
@@ -88,6 +89,7 @@ export default function Article({ page, list: [name, base, back], near, about }:
       </div>
       {near && <More title="More places" of={near} />}
       {page.more && <MoreStories of={page.more.map(story)} />}
+      {page.mood && <p className="mood-note">{MOOD_NOTE}</p>}
       {base === '/blog/' && <Byline published={page.published} updated={changed(href)} />}
       <Data
         of={{

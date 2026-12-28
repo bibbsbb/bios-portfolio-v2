@@ -3,6 +3,7 @@ import { located } from '@/lib/geo';
 import { sharedWith, takenAt } from '@/lib/photo-places';
 import { places } from '@/lib/places';
 import type { Clip } from '@/lib/press';
+import { MOOD } from '@/lib/mood';
 import { photoUrl, PROFILES, SITE, STUDIO, type Photo, type PhotoSet } from '@/lib/site';
 
 // Facts for search engines and AI assistants. Only what the pages also say in words.
@@ -19,6 +20,8 @@ const services = [
   ['Corporate headshot photography', '/corporate-headshots/'],
   ['Fashion and editorial photography', '/portrait-branding/'],
   ['Film photography', '/film/'],
+  ['Boudoir photography', '/boudoir/'],
+  ['Bridal boudoir photography', '/boudoir/bridal/'],
   ['Aerial photography', '/aerials/'],
   ['Event photography', '/commercial-events/#event'],
   ['Product photography', '/commercial-events/#product'],
@@ -171,7 +174,8 @@ export const pictures = (photos: { photo?: Shot; alt?: string }[]) => {
   return {
     '@context': 'https://schema.org',
     '@graph': photos.flatMap(({ photo, alt }) => {
-      if (!photo || seen.has(photo.src)) return [];
+      // Mood images are not Brandon's photos, so nothing here may credit them.
+      if (!photo || seen.has(photo.src) || (alt ?? photo.alt)?.startsWith(MOOD)) return [];
       seen.add(photo.src);
       return [image(photo, alt)];
     }),

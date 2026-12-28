@@ -1321,6 +1321,13 @@ html[data-intro='on'] .stage {
 .facts li + li {
   margin-top: 0.7em;
 }
+.facts section > div > :is(dl.rows, ul) + p {
+  margin-top: 1.2em;
+}
+.facts section > dl.rows {
+  width: 100%;
+  margin-top: 0;
+}
 .facts ol {
   padding-left: 1.3em;
   list-style: decimal;
@@ -1337,6 +1344,9 @@ html[data-intro='on'] .stage {
   color: var(--quiet);
   font-size: 0.75rem;
   font-style: italic;
+}
+.story > .mood-note {
+  padding-top: 64px;
 }
 @media (max-aspect-ratio: 4 / 5) {
   /* One above the other, stepped, so both are seen whole. */
@@ -1439,7 +1449,7 @@ html[data-intro='on'] .stage {
   height: 100%;
   object-fit: cover;
 }
-.boudoir .veil h2 {
+.boudoir .veil :is(h1, h2) {
   font-size: clamp(3.4rem, 8.2vw, 10rem);
 }
 @media (max-aspect-ratio: 4 / 5) {
@@ -1458,11 +1468,11 @@ html[data-intro='on'] .stage {
     background: linear-gradient(transparent, rgb(0 0 0 / 0.75) 60%);
     pointer-events: none;
   }
-  .boudoir .veil h2 {
+  .boudoir .veil :is(h1, h2) {
     z-index: 1;
   }
 }
-.veil h2 {
+.veil :is(h1, h2) {
   position: absolute;
   inset: auto var(--edge) 104px;
   color: #fff;
@@ -2321,24 +2331,24 @@ html[data-intro='on'] .stage {
   padding: var(--air) var(--edge) 0;
   font-size: 0.75rem;
 }
-.story-body dl {
+:is(.story-body dl, .facts dl.rows) {
   display: grid;
   gap: 0.35em;
 }
-.story-body dl div {
+:is(.story-body dl, .facts dl.rows) div {
   display: grid;
   grid-template-columns: 9.5em 1fr;
   gap: 1em;
 }
-.story-body dt {
+:is(.story-body dl, .facts dl.rows) dt {
   color: var(--quiet);
 }
 
-.story-body dl.rows {
+:is(.story-body, .facts) dl.rows {
   gap: 0;
   margin-top: 1.2em;
 }
-.story-body dl.rows div {
+:is(.story-body, .facts) dl.rows div {
   padding: 10px 0 11px;
   border-bottom: 1px solid #c9c9c9;
 }
@@ -3389,7 +3399,7 @@ input[type='date']::-webkit-date-and-time-value {
   .veil-ask {
     bottom: 84px;
   }
-  .veil h2 {
+  .veil :is(h1, h2) {
     bottom: 160px;
   }
   .spread-a,
@@ -3474,7 +3484,7 @@ input[type='date']::-webkit-date-and-time-value {
   .stories img {
     max-height: none;
   }
-  .story-body dl div {
+  :is(.story-body dl, .facts dl.rows) div {
     grid-template-columns: 7.5em minmax(0, 1fr);
     overflow-wrap: anywhere;
   }

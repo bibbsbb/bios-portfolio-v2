@@ -42,7 +42,7 @@ export const AFTER: Record<string, After> = {
   },
   Boudoir: {
     key: 'other',
-    todo: ['Save a few photos that feel like you.', 'Write down anything that is off limits.', 'Pick two or three things you love wearing.'],
+    todo: ['Save a few photos that feel like you.', 'Write down anything I should know before we talk.', 'Pick two or three things you love wearing.'],
     // Nothing here names the shoot, because the email may be seen by the person the photos are for.
     guide: { href: '/guides/portrait-and-branding-shoot-prep/', label: 'Get ready for your shoot' },
   },

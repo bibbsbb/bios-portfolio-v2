@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function Guides() {
-  const [timeline, ...rest] = newGuides.map(({ slug, name, line, cover, alt }) => ({ slug, name, place: line, cover, alt, href: `/guides/${slug}/` }));
+  const [timeline, ...rest] = newGuides.filter((g) => !g.mood).map(({ slug, name, line, cover, alt }) => ({ slug, name, place: line, cover, alt, href: `/guides/${slug}/` }));
   const engagement = { slug: 'engagement', name: 'Engagement sessions', place: 'From outfits to poses', cover: coverOf(story('vasquez-rocks-engagement'))!, href: GUIDE };
   return (
     <>
@@ -27,6 +27,10 @@ export default function Guides() {
           How to plan the day, what to wear and when the light is best. Looking for a place? See the{' '}
           <Link href="/photoshoot-locations/">photoshoot locations</Link> and{' '}
           <Link href="/wedding-venues/">wedding venues</Link>.
+        </p>
+        <p>
+          For boudoir, read <Link href="/guides/what-to-wear-for-boudoir-photos/">what to wear</Link> and{' '}
+          <Link href="/guides/boudoir-photography-cost-los-angeles/">what it costs</Link>.
         </p>
       </PageHead>
       <div className="guides-list">

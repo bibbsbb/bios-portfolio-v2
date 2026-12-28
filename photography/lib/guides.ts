@@ -1,6 +1,7 @@
 import { coverOf, photosOf } from '@/lib/content';
 import type { Metadata } from 'next';
 import { BEACH_PHOTOS, BEACH_RULES, BEACH_WEDDINGS, EL_SEGUNDO_FILM, GUIDE, from, story, type Para, type Question } from '@/lib/places';
+import { green, heels, pearls, tuxedo } from '@/lib/mood';
 import { share } from '@/lib/share';
 import { pageTitle, type Photo } from '@/lib/site';
 import {
@@ -34,6 +35,8 @@ export type Guide = {
   /** Wedding stories to show at the end, or the gallery that fits better. */
   more?: [string, string];
   gallery?: { label: string; href: string };
+  /** Shows mood images, so it ends with the line that says so. */
+  mood?: true;
   ask: { label: string; href: string };
 };
 
@@ -46,6 +49,7 @@ export const articleMeta = (page: Guide, base: string): Metadata => ({
 
 const adamson = photosOf(story('the-adamson-house-wedding'));
 const millwick = photosOf(story('millwick-wedding-venue'));
+const rooms = photosOf(story('what-is-boudoir-photography'));
 const FAA = 'https://www.faa.gov/uas/getting_started/laanc';
 const FILMLA = 'https://filmla.com/?p=18683';
 
@@ -811,5 +815,147 @@ export const newGuides: Guide[] = [
     ],
     more: ['virginia-country-club-wedding', 'millwick-wedding-venue'],
     ask: { label: 'Ask for a quote', href: '/contact/#wedding' },
+  },
+  {
+    slug: 'boudoir-photography-cost-los-angeles',
+    name: 'What boudoir photography costs in Los Angeles',
+    line: 'The national average, what moves the price and what to ask',
+    description: 'What boudoir photography costs in Los Angeles: the national average, what changes a quote, what to check is included and how to spend less.',
+    cover: rooms[2],
+    alt: rooms[2].alt!,
+    mood: true,
+    published: '2026-12-28',
+    parts: [
+      {
+        p: [
+          [
+            'A boudoir shoot in the United States costs $338 on average, and most cost between $245 and $467, according to Thumbtack in October 2026. Los Angeles is an expensive city, so I would plan for more than that here.',
+            [['Thumbtack', 'https://www.thumbtack.com/p/boudoir-photography-prices']],
+          ],
+          'Thumbtack doesn’t say if those prices include the photos, an album, or hair and makeup. That is why two quotes can look so far apart. One may be for the time only, and the other for everything.',
+        ],
+      },
+      {
+        h: 'What moves the price',
+        rows: [
+          ['Time', 'One outfit takes less time than four'],
+          ['The room', 'Your home is free. A studio or a hotel is not'],
+          ['Hair and makeup', 'A second professional, usually paid separately'],
+          ['How many photos', 'Some prices include all of them, some only a few'],
+          ['An album or prints', 'Often extra, and often the point if it is a gift'],
+          ['Speed', 'A rush before a wedding can cost more'],
+        ],
+        photo: pearls,
+        alt: pearls.alt,
+      },
+      {
+        h: 'What to ask before you book',
+        list: [
+          'Is the room included?',
+          'How many finished photos do I get, and can I download them?',
+          'Do I have to buy an album or prints afterward?',
+          'Who will be in the room?',
+          'Where are my photos kept, and who can see them?',
+          'Can you put in writing that nothing is posted without my yes?',
+          'What happens if I need to move the date?',
+        ],
+      },
+      {
+        h: 'Ways to spend less',
+        list: [
+          'Shoot at home, near your biggest window.',
+          'Bring two outfits you love in place of five you like.',
+          'Do your own hair and makeup, the way you wear it on a good night.',
+          'Start with one framed print and make the album later.',
+        ],
+      },
+      {
+        h: 'What I charge',
+        p: [
+          [
+            'I send a quote for each shoot, because the room and the hours change it. Tell me what you have in mind, and I will reply with a price. The boudoir page explains how a session works and how I keep it private.',
+            [
+              ['Tell me what you have in mind', '/contact/#boudoir'],
+              ['The boudoir page', '/boudoir/'],
+            ],
+          ],
+        ],
+      },
+    ],
+    questions: [
+      { q: 'Is bridal boudoir more expensive?', a: ['Not because of the wedding. The album and a short deadline are what add to it. See when to book bridal boudoir.', [['when to book bridal boudoir', '/boudoir/bridal/']]] },
+      { q: 'Does it cost more for a couple?', a: 'It can, if you need more time. Ask for a price for two from the start.' },
+      { q: 'Do I need a studio?', a: 'No. A quiet room with a big window works. A studio helps if you want full control of the light, or if home isn’t private.' },
+    ],
+    ask: { label: 'Ask for a quote', href: '/contact/#boudoir' },
+  },
+  {
+    slug: 'what-to-wear-for-boudoir-photos',
+    name: 'What to wear for boudoir photos',
+    line: 'Lace, silk, a shirt or something of theirs',
+    description: 'What to wear for boudoir photos: outfits that work, what to bring for bridal boudoir, how to avoid strap marks, and what to do the day before.',
+    cover: heels,
+    at: '50% 60%',
+    alt: heels.alt,
+    mood: true,
+    published: '2026-12-28',
+    parts: [
+      { p: ['Wear what already makes you feel good. Two or three outfits are plenty: one with lace or silk, one soft and simple, and one that is just you.'] },
+      {
+        h: 'What works',
+        rows: [
+          ['Lace', 'The pattern shows best with light coming from the side'],
+          ['Silk or satin', 'It moves and catches the light. Steam it first'],
+          ['A robe', 'An easy way to start, and you can keep it on'],
+          ['A white shirt', 'Yours or theirs, a size too big'],
+          ['A knit or a T-shirt', 'Good if lingerie isn’t you'],
+          ['Jeans', 'With a simple top, for something less dressed up'],
+        ],
+        photo: green,
+        alt: green.alt,
+      },
+      {
+        h: 'Getting the fit right',
+        list: [
+          'Try everything on at home, sitting down as well as standing.',
+          'Buy the size that fits today. Something too small digs in and shows.',
+          'Cut the tags out and tuck the straps in.',
+          'If you order something new, order early enough to send it back.',
+        ],
+      },
+      {
+        h: 'Colors',
+        p: ['Black and white always work. Deep green, wine red and champagne look rich in soft light. Very bright colors throw their color onto your skin, so keep those for a detail.'],
+        photo: tuxedo,
+        alt: tuxedo.alt,
+      },
+      {
+        h: 'For bridal boudoir',
+        p: [
+          [
+            'Bring the veil, your shoes, the ring and the robe for the wedding morning. Leave the dress at home if it is a surprise. The bridal boudoir page has the full list and a plan for when to do it.',
+            [['The bridal boudoir page', '/boudoir/bridal/']],
+          ],
+        ],
+      },
+      {
+        h: 'The day before and the day itself',
+        list: [
+          'Don’t try a new skin product that week.',
+          'Tidy your nails. Hands are in a lot of the photos.',
+          'Wear loose clothes on the way. Tight waistbands and straps leave marks that take a while to fade.',
+          'Eat something and drink water.',
+          'Pack it all in one bag, with a robe on top for in between.',
+        ],
+      },
+    ],
+    questions: [
+      { q: 'How many outfits should I bring?', a: 'Two or three. Bring one extra if you can’t decide, and we can choose together.' },
+      { q: 'Do I have to wear lingerie?', a: 'No. A shirt, a slip or a robe is just as good. You decide how much you show.' },
+      { q: 'Should I get my hair and makeup done?', a: 'If you like that. Ask for a little more than you wear on a normal day, but still you.' },
+      { q: 'What should we wear as a couple?', a: 'Keep it simple and close in tone, like black with white, or denim with bare feet.' },
+    ],
+    gallery: { label: 'See the boudoir page', href: '/boudoir/' },
+    ask: { label: 'Ask about a date', href: '/contact/#boudoir' },
   },
 ];
