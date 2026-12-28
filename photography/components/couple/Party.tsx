@@ -11,13 +11,17 @@ import type { Extra, Pack } from '@/lib/couples';
 import { money, total } from '@/lib/guide-sums';
 import { photoUrl } from '@/lib/site';
 
-type Galleries = { lunch: Shot[]; party: Shot[] };
+type Galleries = { dinner: Shot[]; lunch: Shot[]; birthday: Shot[] };
 
-/** Which photos stand on the page itself, by their number in the set. The first fills the screen. */
+/** Which photos stand on the page itself, by their number in the set. The first fills the width. */
 const SETS: { of: keyof Galleries; name: string; words: string; show: number[] }[] = [
-  { of: 'lunch', name: 'Lunch in the garden', words: 'A bridal shower around an outdoor kitchen, from the empty tables to the toast.', show: [20, 15, 6, 25, 35, 5, 30, 31, 40, 14] },
-  { of: 'party', name: 'Hats, games and family', words: 'Another bridal shower, with a game on the lawn and a lot of family portraits.', show: [49, 47, 17, 13, 46, 23, 33, 45, 5, 51] },
+  { of: 'dinner', name: 'Dinner at the vineyard', words: 'A welcome dinner before a wedding. Live music, pizza from the oven and toasts from the family.', show: [60, 16, 27, 77, 58, 43, 14, 52, 23, 20, 63, 64, 48] },
+  { of: 'lunch', name: 'Lunch in the garden', words: 'A bridal shower, from the empty tables to the toast.', show: [16, 14, 6, 21, 5, 17, 18, 27] },
+  { of: 'birthday', name: 'A 30th by the pool', words: 'Everyone together for a few portraits, then the party.', show: [2, 12, 22, 10, 45, 18, 34, 6, 46, 54, 49, 26, 52] },
 ];
+
+/** The opening photo, by its number in the dinner set. */
+const COVER = 59;
 
 /** The private page for a birthday or another party: photos first, then the plan, the price and a way to book. */
 export default function Party(g: {
@@ -36,6 +40,7 @@ export default function Party(g: {
   days: string[];
   times: string[];
   galleries: Galleries;
+  star: Shot;
   praise: { who: string; text: string };
 }) {
   const [adds, setAdds] = useState<string[]>([]);
@@ -43,7 +48,7 @@ export default function Party(g: {
   const [big, setBig] = useState<{ of: keyof Galleries; at: number } | null>(null);
   const [open, setOpen] = useState<(typeof SETS)[number] | null>(null);
   const sum = total(g.pack, g.extras, adds);
-  const cover = g.galleries.lunch[g.galleries.lunch.length - 1];
+  const cover = g.galleries.dinner[COVER - 1];
 
   return (
     <div className="guide">
@@ -106,6 +111,11 @@ export default function Party(g: {
           </section>
         );
       })}
+
+      <figure className="fete-star">
+        <Image src={photoUrl(g.star)} alt={g.star.alt} width={g.star.w} height={g.star.h} sizes="100vw" />
+        <figcaption className="big">Martha Stewart at Vinexpo New York</figcaption>
+      </figure>
 
       <section className="fete-plan">
         <h2>Your afternoon</h2>
