@@ -7,6 +7,7 @@ const EVERY_PAGE = '2026-12-25';
  */
 const CHANGED: Record<string, string> = {
   '/': '2026-12-26',
+  '/about/': '2026-12-27',
   '/blog/angeles-forest-engagement/': '2026-12-26',
   '/blog/the-adamson-house-wedding/': '2026-12-26',
   '/portrait-branding/': '2026-12-26',

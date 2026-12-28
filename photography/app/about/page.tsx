@@ -42,7 +42,7 @@ export default function About() {
           </p>
           <p>
             I started in 2011 with road trips, photographing my college basketball teammates. One of them asked me to
-            shoot his wedding that year. By 2019 I had photographed more than 120. I told{' '}
+            shoot his wedding that year. I have photographed around 500 since. I told{' '}
             <a href={interview.href}>Voyage LA</a> the whole story.
           </p>
           <p>
