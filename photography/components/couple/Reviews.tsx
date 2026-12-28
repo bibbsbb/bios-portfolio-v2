@@ -1,22 +1,17 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { GoogleMark, Stars } from '@/components/couple/Google';
 import reviews from '@/content/google-reviews.json';
 import { PROFILES } from '@/lib/site';
 
 /** How many reviews the Google listing had, all five stars, when these were copied on December 27, 2026. */
 const COUNT = 90;
 
-function Stars() {
-  return (
-    <span className="stars" role="img" aria-label="Five stars">
-      ★★★★★
-    </span>
-  );
-}
+const married = (r: (typeof reviews)[number]) => /(my|our|their) wedding|wedding day/i.test(r.text) && !/my business/i.test(r.text);
 
-/** Google reviews, word for word, first names only. */
-export default function Reviews({ onClose }: { onClose: () => void }) {
+/** Google reviews, word for word, first names only. For a couple, the ones about a wedding come first. */
+export default function Reviews({ weddings, onClose }: { weddings: boolean; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = dialog.current;
@@ -28,7 +23,9 @@ export default function Reviews({ onClose }: { onClose: () => void }) {
   return (
     <dialog ref={dialog} className="album reviews" tabIndex={-1} aria-label="Google reviews" onClose={onClose}>
       <div className="album-bar">
-        <h2>Google reviews</h2>
+        <h2>
+          <GoogleMark /> Google reviews
+        </h2>
         <button type="button" onClick={() => dialog.current?.close()}>
           Close
         </button>
@@ -40,7 +37,7 @@ export default function Reviews({ onClose }: { onClose: () => void }) {
         </a>
       </p>
       <div className="reviews-all">
-        {reviews.map((r) => (
+        {(weddings ? [...reviews.filter(married), ...reviews.filter((r) => !married(r))] : reviews).map((r) => (
           <figure key={r.text}>
             <Stars />
             <blockquote>{r.text}</blockquote>

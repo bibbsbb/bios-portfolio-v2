@@ -94,6 +94,7 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
       extras={book.extras}
       moments={moments(lightOn(couple.date)?.sunset)}
       albums={albums}
+      seen={<SeenIn title="Seen in" />}
       praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /)[0] }}
     />
   );

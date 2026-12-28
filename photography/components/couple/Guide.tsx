@@ -7,6 +7,7 @@ import Albums, { type Album } from '@/components/couple/Albums';
 import Book from '@/components/couple/Book';
 import Day, { clock, type Moment } from '@/components/couple/Day';
 import Opened from '@/components/couple/Opened';
+import Praise from '@/components/couple/Praise';
 import type { Extra, Pack } from '@/lib/couples';
 import { WORDS, better, hoursOf, later, money, total } from '@/lib/guide-sums';
 
@@ -29,6 +30,8 @@ export default function Guide(g: {
   moments: Moment[];
   albums: Album[];
   praise: { who: string; text: string };
+  /** The logos of the publications, made on the server. */
+  seen: React.ReactNode;
 }) {
   const [hours, setHours] = useState(g.pick);
   const [adds, setAdds] = useState<string[]>([]);
@@ -171,10 +174,9 @@ export default function Guide(g: {
 
       <Albums albums={g.albums} />
 
-      <blockquote className="praise">
-        <p>“{g.praise.text}”</p>
-        <cite>{g.praise.who}</cite>
-      </blockquote>
+      <Praise {...g.praise} weddings />
+
+      {g.seen}
 
       <Book id={g.id} first={g.first} date={g.date} pack={pack} extras={g.extras} adds={adds} days={g.days} times={g.times} way={way} onWay={setWay} preview={g.preview} />
     </div>
