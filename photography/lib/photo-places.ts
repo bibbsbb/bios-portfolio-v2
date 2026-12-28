@@ -22,6 +22,8 @@ const SMOKY: Taken = { name: 'Smoky Hollow Studios', city: 'El Segundo' };
 
 const ROCKS: Taken = { name: 'Vasquez Rocks', city: 'Agua Dulce', at: 'vasquez-rocks' };
 
+const MARAVILLA: Taken = { name: 'Maravilla Gardens', city: 'Camarillo' };
+
 const STORIES: Record<string, Taken> = {
   'la-arboretum-wedding': { name: 'Los Angeles Arboretum', city: 'Arcadia', at: 'la-arboretum-wedding' },
   'tivoli-italian-villa-wedding-fallbrook': { name: 'Tivoli Italian Villa', city: 'Fallbrook', at: 'tivoli-italian-villa-wedding-fallbrook' },
@@ -60,6 +62,8 @@ const FILES: [start: string, taken: Taken][] = [
   ['norris-room', { name: 'Norris Pavilion', city: 'Rolling Hills Estates' }],
   ['catalina-walk', { name: 'Catalina View Gardens', city: 'Rancho Palos Verdes' }],
   ['library-sunset', VETERANS],
+  ['veil-at-sunset', MARAVILLA],
+  ['rope-swing', MARAVILLA],
   ['library-', OLD_LIBRARY],
   ['bay-', { name: 'Bel-Air Bay Club', city: 'Pacific Palisades', at: 'bel-air-bay-club' }],
   ['arboretum-', { name: 'Los Angeles Arboretum', city: 'Arcadia', at: 'la-arboretum' }],

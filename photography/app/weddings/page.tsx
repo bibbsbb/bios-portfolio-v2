@@ -190,9 +190,15 @@ export default function Weddings() {
 
       <Moving>
         <Spread
-          shape="row"
+          shape="wide"
+          label="By the swing"
+          pics={[shot('set-34', 1, 'A groom in a pale pink suit kissing his smiling bride on the temple beside a rope swing, in golden light', '44% 45%')]}
+        />
+        <Spread
+          shape="left"
           label="At sunset"
           pics={[
+            shot('set-34', 0, 'A couple cheek to cheek at sunset, her veil sweeping across them'),
             shot('set-3', 0, 'A couple walking hand in hand through tall grass above the hills at sunset'),
             shot('set-28', 0, 'A couple in white holding each other on the beach at sunset'),
           ]}
