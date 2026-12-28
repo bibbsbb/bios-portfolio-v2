@@ -41,7 +41,7 @@ const moments = (sunset?: string): Moment[] => [
 
 /** What each sample wedding is called here, and the photo on its cover. */
 const COVERS: Record<string, { name: string; place: string; cover: number | string; keep: string }> = {
-  'the-odonnell-house-wedding-palm-springs': { name: 'Kia and Sean', place: 'The O’Donnell House, Palm Springs', cover: 50, keep: '50% 60%' },
+  'the-odonnell-house-wedding-palm-springs': { name: 'Kia and Sean', place: 'The O’Donnell House, Palm Springs', cover: '-58-', keep: '50% 60%' },
   'black-tie': { name: 'Black tie', place: 'A garden estate, black gowns and tuxedos', cover: '-47-', keep: '50% 45%' },
   'golden-hour': { name: 'Golden hour', place: 'A garden ceremony and a night of dancing', cover: '-44-', keep: '50% 50%' },
   'among-the-trees': { name: 'Among the trees', place: 'A forest ceremony and dinner outside', cover: '-35-', keep: '50% 40%' },
@@ -56,7 +56,7 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
   const [, month, day] = longDate(couple.date).match(/, (\w+) (\d+),/)!;
   const albums: Album[] = couple.albums.map((slug) => {
     const { name, place, cover, keep } = COVERS[slug];
-    const own = slug in weddings ? weddings[slug as 'black-tie' | 'golden-hour' | 'among-the-trees'] : photosOf(story(slug));
+    const own = slug in weddings ? weddings[slug as Exclude<keyof typeof weddings, 'hours'>] : photosOf(story(slug));
     const photos = own.map((p) => ({ ...p, alt: p.alt ?? '' }));
     return { name, place, keep, cover: typeof cover === 'number' ? photos[cover] : photos.find((p) => p.src.includes(cover))!, photos };
   });
