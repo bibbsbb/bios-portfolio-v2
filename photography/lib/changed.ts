@@ -12,6 +12,7 @@ const CHANGED: Record<string, string> = {
   '/blog/the-adamson-house-wedding/': '2026-12-26',
   '/portrait-branding/': '2026-12-26',
   '/portrait-branding/mac/': '2026-12-26',
+  '/privacy/': '2026-12-27',
 };
 
 /** The day a page last changed, for its data, its byline and the sitemap. */

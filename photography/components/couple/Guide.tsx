@@ -1,0 +1,182 @@
+'use client';
+
+import Image from 'next/image';
+import { useState } from 'react';
+import Mark from '@/components/Mark';
+import Albums, { type Album } from '@/components/couple/Albums';
+import Book from '@/components/couple/Book';
+import Day, { clock, type Moment } from '@/components/couple/Day';
+import Opened from '@/components/couple/Opened';
+import type { Extra, Pack } from '@/lib/couples';
+import { WORDS, better, hoursOf, later, money, total } from '@/lib/guide-sums';
+
+/** The guide a couple gets instead of a PDF. What they pick anywhere on the page is picked everywhere. */
+export default function Guide(g: {
+  id: string;
+  preview: boolean;
+  month: string;
+  day: string;
+  date: string;
+  first: string;
+  venue: string;
+  letter: string[];
+  pick: number;
+  why: string;
+  packs: Pack[];
+  extras: Extra[];
+  days: string[];
+  times: string[];
+  moments: Moment[];
+  albums: Album[];
+  praise: { who: string; text: string };
+}) {
+  const [hours, setHours] = useState(g.pick);
+  const [adds, setAdds] = useState<string[]>([]);
+  const [way, setWay] = useState<'accept' | 'talk'>('accept');
+  const pack = g.packs.find((p) => p.hours === hours)!;
+  const sum = total(pack, g.extras, adds);
+  const also = later(pack, g.extras, adds);
+  const all = WORDS[hoursOf(pack, adds)];
+  const swap = better(g.packs, pack, g.extras, adds);
+
+  return (
+    <div className="guide">
+      <Opened id={g.id} />
+      <header className="guide-bar">
+        <span className="guide-name">
+          <Mark />
+          <span className="hush">Brandon Bibbins</span>
+        </span>
+        <p aria-live="polite">
+          {all} hours, {sum}
+        </p>
+        <a href="#book" onClick={() => setWay('talk')}>
+          Talk first
+        </a>
+        <a className="button" href="#book" onClick={() => setWay('accept')}>
+          Book
+        </a>
+      </header>
+
+      <section className="cover">
+        <div className="cover-words">
+          <h1>
+            <span>{g.month}</span> <span>{g.day}</span>
+          </h1>
+          <p className="big">
+            {g.first}, this is how I’d photograph your day at {g.venue}.
+            <a href="#packages">See packages and prices</a>
+          </p>
+        </div>
+        <div className="cover-photo">
+          <Image src="/images/weddings/veil-at-sunset.jpg" alt="A couple cheek to cheek at sunset, her veil sweeping across them" width={1400} height={2100} sizes="(max-width: 800px) 100vw, 50vw" quality={82} loading="eager" fetchPriority="high" />
+        </div>
+      </section>
+
+      <section className="letter">
+        <Image src="https://8zs6ejuohswzs6ld.public.blob.vercel-storage.com/elementfield/06571422/BB-bio-22-bb00c86f.jpg" alt="Brandon crouched on the beach with a camera in his hands" width={2500} height={3125} sizes="(max-width: 800px) 100vw, 40vw" quality={82} />
+        <div>
+          <h2>Hi {g.first},</h2>
+          {g.letter.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+          <p>Brandon</p>
+        </div>
+      </section>
+
+      <Day moments={g.moments} packs={g.packs} pack={pack} adds={adds} price={sum} onPick={setHours} />
+
+      <section className="duo" aria-label="Portraits">
+        <Image src="/images/weddings/stone-stairs.jpg" alt="A couple on a curved stone staircase, her train and veil spread down the steps, in black and white" width={1400} height={2100} sizes="50vw" quality={82} />
+        <Image src="/images/weddings/white-dinner-jacket.jpg" alt="A smiling groom in a white dinner jacket and black bow tie in a stone doorway" width={1400} height={2100} sizes="50vw" quality={82} />
+      </section>
+
+      <section className="packs" id="packages">
+        <header>
+          <h2>Packages</h2>
+          <p className="big">{g.why}</p>
+        </header>
+        <fieldset className="packs-row">
+          <legend className="hush">Choose your hours</legend>
+          {g.packs.map((p) => (
+            <label key={p.hours}>
+              <input type="radio" name="hours" checked={p === pack} onChange={() => setHours(p.hours)} />
+              <span className="packs-hours" aria-hidden="true">
+                {p.hours}
+              </span>
+              <span className="packs-price">{money(p.price)}</span>
+              <span className="packs-time">
+                {WORDS[p.hours]} hours, {clock(p.from).toLowerCase()} to {clock(p.to)}
+              </span>
+              <span>{p.words}</span>
+              {p.hours === g.pick && <span className="packs-pick">What I’d choose for you</span>}
+            </label>
+          ))}
+        </fieldset>
+        <div className="packs-more">
+          <fieldset>
+            <legend>To add</legend>
+            {g.extras.map((e) => {
+              const held = pack.holds.includes(e.id);
+              return (
+                <label key={e.id} data-held={held || undefined}>
+                  <input type="checkbox" checked={held || adds.includes(e.id)} disabled={held} onChange={() => setAdds((was) => (was.includes(e.id) ? was.filter((x) => x !== e.id) : [...was, e.id]))} />
+                  <span>{e.name}</span>
+                  <span>{held ? 'Included' : `${e.atLeast ? 'from ' : ''}${money(e.price)}`}</span>
+                </label>
+              );
+            })}
+          </fieldset>
+          <div>
+            <h3>In every package</h3>
+            <ul>
+              <li>A second photographer alongside me</li>
+              <li>A call before the day to plan the times and the family photos</li>
+              <li>Digital photos, with some on film</li>
+              <li>Natural editing on every photo</li>
+              <li>Your own online gallery, with full-size files to download and prints to order</li>
+            </ul>
+          </div>
+        </div>
+        {swap && (
+          <p className="packs-swap big" role="status">
+            {WORDS[swap.hours]} hours includes all of this for {money(swap.price)}.{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setHours(swap.hours);
+                setAdds(swap.keep);
+              }}
+            >
+              Switch to {WORDS[swap.hours].toLowerCase()} hours
+            </button>
+          </p>
+        )}
+        <div className="packs-total">
+          <p>
+            <span>
+              {all} hours on {g.month} {g.day}
+            </span>{' '}
+            <b key={sum}>{sum}</b>
+            {also && <span>{also}, depending on its size</span>}
+          </p>
+          <a className="button" href="#book" onClick={() => setWay('accept')}>
+            Book this
+          </a>
+          <a href="#book" onClick={() => setWay('talk')}>
+            Talk first
+          </a>
+        </div>
+      </section>
+
+      <Albums albums={g.albums} />
+
+      <blockquote className="praise">
+        <p>“{g.praise.text}”</p>
+        <cite>{g.praise.who}</cite>
+      </blockquote>
+
+      <Book id={g.id} first={g.first} date={g.date} pack={pack} extras={g.extras} adds={adds} days={g.days} times={g.times} way={way} onWay={setWay} preview={g.preview} />
+    </div>
+  );
+}

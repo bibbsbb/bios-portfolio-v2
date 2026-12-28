@@ -51,10 +51,12 @@ function shell(rows: string, preview: string, pictures: Pictures, card = true) {
 
 const signature = `Brandon Bibbins<br>${small(`<a href="${SITE}/" style="color:#6a6a6a">brandonbibbins.com</a>`)}`;
 
+const calendarOf = (day: string) => `https://calendar.google.com/calendar/r/day/${day.split('-').map(Number).join('/')}`;
+
 /** What Brandon gets when someone books. Everything typed into the form is escaped. */
 export function inquiryEmail(q: { name: string; first: string; email: string; type: string; date: string; day: string; place: string; message: string; light?: Light | null }) {
   const mail = `mailto:${encodeURIComponent(q.email).replace('%40', '@')}?subject=${encodeURIComponent(`Your ${['Not specified', 'Something else', 'Boudoir'].includes(q.type) ? '' : `${q.type.toLowerCase()} `}photos`)}`;
-  const calendar = q.day && `https://calendar.google.com/calendar/r/day/${q.day.split('-').map(Number).join('/')}`;
+  const calendar = q.day && calendarOf(q.day);
   const rows = [
     picture(online('masthead.png'), 'Brandon Bibbins'),
     row(`${small('New inquiry')}<br>${heading(q.name, 48)}`, `28px ${EDGE} 0`),
@@ -72,6 +74,27 @@ export function inquiryEmail(q: { name: string; first: string; email: string; ty
     row(`${button(q.first ? `Reply to ${q.first}` : 'Reply', mail)}${calendar ? button('Check that day', calendar, false) : ''}`, `34px ${EDGE} 32px`),
   ].join('');
   return shell(rows, `${q.type}, ${q.date}`, online);
+}
+
+/** What Brandon gets when a couple's private guide is opened. */
+export function openedEmail(q: { first: string; email: string; when: string; date: string; day: string; place: string }) {
+  const rows = [
+    picture(online('masthead.png'), 'Brandon Bibbins'),
+    row(`${small('Private guide')}<br>${heading(`${q.first}’s guide was opened`, 48)}`, `28px ${EDGE} 0`),
+    row(
+      facts([
+        ['Opened', esc(q.when)],
+        ['Wedding', esc(q.date)],
+        ['Place', esc(q.place)],
+        ['Email', `<a href="mailto:${esc(q.email)}" style="color:#000">${esc(q.email)}</a>`],
+      ]),
+      `22px ${EDGE} 0`,
+    ),
+    row(p('Someone with the private link opened it. It could be the couple, or anyone they shared it with.'), `30px ${EDGE} 0`),
+    row(`${button(`Write to ${q.first}`, `mailto:${q.email}`)}${button('Check that day', calendarOf(q.day), false)}`, `34px ${EDGE} 0`),
+    row(small('You get this once a day at most for each couple.'), `14px ${EDGE} 32px`),
+  ].join('');
+  return shell(rows, `Opened ${q.when}`, online);
 }
 
 /** The automatic note to a client. It holds nothing they typed apart from a safe first name and a real date. */

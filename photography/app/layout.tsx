@@ -4,6 +4,7 @@ import Chat from '@/components/Chat';
 import Data from '@/components/Data';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Open from '@/components/Open';
 import Track from '@/components/Track';
 import { INTRO_SCRIPT } from '@/lib/intro';
 import { site } from '@/lib/schema';
@@ -39,12 +40,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to the page
         </a>
-        <Header />
+        <Open>
+          <Header />
+        </Open>
         <main id="main">{children}</main>
-        <Footer />
-        <Chat />
+        <Open>
+          <Footer />
+          <Chat />
+          <Track />
+        </Open>
         <Data of={site} />
-        <Track />
       </body>
     </html>
   );

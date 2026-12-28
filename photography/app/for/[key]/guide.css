@@ -1,0 +1,945 @@
+/* A couple's private guide. White page, black type, and the photographs do the rest. */
+html:has(.guide) {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+}
+html:has(.album[open]) {
+  overflow: hidden;
+}
+.guide,
+html:has(.guide) {
+  --bar: 68px;
+}
+.guide h2 {
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  line-height: 1;
+}
+.guide section {
+  position: relative;
+}
+
+/* Always in reach: what is chosen, and the two ways forward. */
+.guide-bar {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  height: var(--bar);
+  padding: 0 var(--edge);
+  background: #fff;
+}
+.guide-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+.guide-name svg {
+  width: 36px;
+  height: 36px;
+}
+.guide-name .lockup {
+  display: grid;
+  font: 400 1.0625rem/0.95 var(--display);
+}
+.guide-bar > a:not(.button) {
+  padding: 12px 0;
+}
+.guide-bar .button {
+  padding: 10px 26px 11px;
+}
+
+/* The date, as large as it will go. */
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100svh;
+  min-height: 560px;
+  padding-top: var(--bar);
+}
+.cover-words {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(12px, 3vh, 40px) var(--edge) clamp(24px, 5vh, 56px);
+}
+.cover h1 {
+  display: grid;
+  line-height: 0.82;
+}
+.cover h1 span:first-child {
+  font-size: min(13vw, 20svh);
+  margin-left: -0.03em;
+}
+.cover h1 span:last-child {
+  font-size: min(38vw, 57svh);
+  letter-spacing: -0.05em;
+  margin: 0.08em 0 0 -0.07em;
+}
+.cover .big {
+  max-width: 24ch;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.3;
+}
+.cover .big a {
+  display: block;
+  width: fit-content;
+  padding: 14px 0 6px;
+  font-size: 1.125rem;
+}
+.cover-photo {
+  overflow: hidden;
+}
+.cover-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.letter {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 7vw, 120px);
+  align-items: center;
+  padding: var(--air) var(--edge);
+}
+.letter img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-view-box: inset(20% 14% 4% 14%);
+}
+.letter div {
+  max-width: 36rem;
+}
+.letter p {
+  margin-top: 1.1em;
+  font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  line-height: 1.55;
+}
+
+/* The day. Each photo fills the screen; the line at the foot is noon to ten. */
+.day {
+  height: calc(var(--n) * 78svh + 60svh);
+  background: #000;
+  color: #fff;
+}
+.day-stage {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
+  overflow: hidden;
+}
+.hour {
+  position: absolute;
+  inset: 0;
+  opacity: var(--show);
+}
+.hour img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.06 + clamp(-1, var(--far, 0), 1) * 0.04));
+  transition: filter 0.6s;
+}
+.hour[data-out] img {
+  filter: grayscale(1) brightness(0.68);
+}
+.hour figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.day-stage::after {
+  content: '';
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.72));
+  pointer-events: none;
+}
+.day-words {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--edge) 168px;
+}
+.day-clock {
+  font: 400 clamp(5.5rem, 14vw, 14rem) / 0.86 var(--display);
+  font-variation-settings: 'opsz' 28;
+  letter-spacing: -0.045em;
+  margin-left: -0.04em;
+  animation: rise 0.7s var(--slow) both;
+}
+.day-what {
+  max-width: 30ch;
+  margin-top: 16px;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  line-height: 1.3;
+  animation: rise 0.7s 0.06s var(--slow) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+.day-foot {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--edge) 26px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px 24px;
+  align-items: center;
+}
+.day-line {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 2px;
+  margin-bottom: 26px;
+  background: rgb(255 255 255 / 0.35);
+}
+.day-line i {
+  position: absolute;
+  inset: -2px 0;
+  background: #fff;
+  transition: left 0.7s var(--slow), right 0.7s var(--slow);
+}
+.day-line em {
+  position: absolute;
+  top: -8px;
+  left: var(--now, 0%);
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #000;
+}
+.day-line span {
+  position: absolute;
+  top: 12px;
+  translate: -50% 0;
+  font-size: 0.9375rem;
+  transition: left 0.7s var(--slow);
+}
+.day-line span:last-child {
+  translate: -100% 0;
+}
+.day-line span[style='left: 0%;'],
+.day-line span[style='left:0%'] {
+  translate: 0 0;
+}
+.day-pick {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.day-pick label {
+  position: relative;
+  cursor: pointer;
+}
+.day-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.day-pick span {
+  display: block;
+  padding: 11px 20px 12px;
+  border: 1px solid #fff;
+  margin-left: -1px;
+}
+.day-pick input:checked + span {
+  background: #fff;
+  color: #000;
+}
+.day-pick input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.duo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Packages: the hours are the picture. The one you choose turns black. */
+.packs {
+  padding: var(--air) var(--edge) clamp(56px, 7vw, 110px);
+}
+.packs header,
+.albums header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(24px, 5vw, 80px);
+  align-items: end;
+}
+.packs header p,
+.albums header p {
+  max-width: 34ch;
+}
+.packs fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.packs .packs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(40px, 5vw, 80px);
+  border: 1px solid #000;
+}
+.packs-row label {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  align-content: start;
+  padding: clamp(20px, 2.4vw, 40px);
+  cursor: pointer;
+  transition: background-color 0.35s, color 0.35s;
+}
+.packs-row label + label {
+  border-left: 1px solid #000;
+}
+.packs-row label:has(:checked) {
+  background: #000;
+  color: #fff;
+}
+.packs-row label:has(:focus-visible) {
+  outline: 2px solid #000;
+  outline-offset: 4px;
+}
+.packs-row input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.packs-hours {
+  font: 400 clamp(8rem, 17vw, 17rem) / 0.8 var(--display);
+  letter-spacing: -0.06em;
+  margin: 0.04em 0 0.14em -0.04em;
+}
+.packs-price {
+  font: 400 clamp(2rem, 3.2vw, 3.4rem) / 1.1 var(--display);
+  font-variation-settings: 'opsz' 24;
+  letter-spacing: -0.02em;
+}
+.packs-time {
+  margin: 6px 0 16px;
+  font-weight: 600;
+}
+.packs-pick {
+  justify-self: start;
+  margin-top: 24px;
+  border-bottom: 1px solid;
+}
+.packs-more {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(24px, 5vw, 80px);
+  margin-top: clamp(48px, 5vw, 80px);
+}
+.packs-more :is(legend, h3) {
+  padding: 0 0 14px;
+  font: 400 clamp(1.8rem, 2.6vw, 2.6rem) / 1.1 var(--display);
+}
+.packs-more label {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  min-height: 58px;
+  border-top: 1px solid #000;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.packs-more label[data-held] {
+  cursor: default;
+}
+.packs-more label:last-child,
+.packs-more li:last-child {
+  border-bottom: 1px solid #000;
+}
+.packs-more input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #000;
+}
+.packs-more li {
+  padding: 15px 0 16px;
+  border-top: 1px solid #000;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.packs-swap {
+  margin-top: 36px;
+}
+.packs-swap button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.packs-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 20px 32px;
+  margin-top: clamp(48px, 5vw, 80px);
+}
+.packs-total p {
+  display: grid;
+  margin-right: auto;
+  font-size: 1.125rem;
+}
+.packs-total b {
+  font: 400 clamp(3.6rem, 9vw, 9rem) / 1 var(--display);
+  font-variation-settings: 'opsz' 40;
+  letter-spacing: -0.03em;
+  animation: rise 0.5s var(--slow) both;
+}
+.packs-total a:not(.button) {
+  padding: 15px 0 16px;
+}
+.packs-total .button {
+  margin-bottom: 0;
+}
+
+/* Whole weddings. */
+.albums {
+  padding: var(--air) 0;
+}
+.albums header {
+  padding: 0 var(--edge);
+}
+.albums-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 4vw, 64px) 12px;
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.albums-row button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.albums-row button:first-child {
+  grid-column: 1 / -1;
+}
+.albums-photo {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+.albums-row button:first-child .albums-photo {
+  aspect-ratio: auto;
+  height: min(86svh, 60vw);
+}
+.albums-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--slow);
+}
+.albums-row button:hover img {
+  scale: 1.03;
+}
+.albums-name {
+  padding: 18px 0 0 var(--edge);
+  font: 400 clamp(1.6rem, 3vw, 3rem) / 1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+.albums-place {
+  grid-column: 1;
+  padding-left: var(--edge);
+}
+.albums-count {
+  grid-area: 2 / 2;
+  align-self: end;
+  padding-right: var(--edge);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.album {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 12px 12px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.album:focus {
+  outline: none;
+}
+.album-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 -12px;
+  padding: 12px var(--edge);
+  background: #fff;
+}
+.guide .album-bar h2 {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+}
+.album-bar button {
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.album-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.album-photos::after {
+  content: '';
+  flex-grow: 1;
+}
+.album-photos button {
+  flex: calc(var(--r) * 100) 1 calc(var(--r) * clamp(260px, 27vw, 460px));
+  padding: 0;
+  border: 0;
+  aspect-ratio: var(--r);
+}
+.album-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.praise {
+  padding: 0 var(--edge) var(--air);
+}
+.praise p {
+  max-width: 22ch;
+  font: 400 clamp(2rem, 5vw, 5rem) / 1.08 var(--display);
+  letter-spacing: -0.02em;
+}
+.praise cite {
+  display: block;
+  margin-top: 28px;
+  font-style: normal;
+}
+
+/* The end: yes, or talk first. */
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px clamp(24px, 7vw, 120px);
+  align-content: start;
+  min-height: 100svh;
+  padding: clamp(110px, 11vw, 170px) var(--edge);
+  background: #000;
+  color: #fff;
+}
+.book h2 {
+  font-size: clamp(3.2rem, 8.4vw, 9rem);
+}
+.book-ways {
+  grid-column: 1;
+  display: grid;
+  align-content: start;
+}
+.book-ways button {
+  padding: 20px 0 21px;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.5);
+  background: none;
+  color: #fff;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  text-align: left;
+  transition: padding 0.35s var(--slow), background-color 0.25s, color 0.25s;
+}
+.book-ways button:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.5);
+}
+.book-ways button:hover {
+  padding-left: 12px;
+}
+.book-ways button[aria-pressed='true'] {
+  padding-left: 20px;
+  background: #fff;
+  color: #000;
+}
+.book-form {
+  grid-area: 1 / 2 / span 3 / auto;
+  margin-top: 0;
+  align-content: start;
+}
+.book .form label {
+  color: rgb(255 255 255 / 0.75);
+}
+.book .form input {
+  border-color: rgb(255 255 255 / 0.6);
+  color: #fff;
+}
+.book .form input:focus-visible {
+  border-color: #fff;
+  box-shadow: 0 1px 0 #fff;
+}
+.book .button {
+  background: #fff;
+  color: #000;
+}
+.book .button:hover {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+}
+.book-sum div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0 15px;
+  border-top: 1px solid rgb(255 255 255 / 0.5);
+  font-size: 1.125rem;
+}
+.book-sum div:last-child {
+  align-items: baseline;
+  border-bottom: 1px solid rgb(255 255 255 / 0.5);
+}
+.book-sum div:last-child dd {
+  white-space: nowrap;
+  font: 400 clamp(2.2rem, 3.4vw, 3.4rem) / 1.1 var(--display);
+  font-variation-settings: 'opsz' 24;
+}
+.book-change {
+  justify-self: start;
+  margin-top: -16px;
+}
+.book fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.book legend {
+  padding: 0 0 12px;
+  color: rgb(255 255 255 / 0.75);
+}
+.book-days {
+  grid-template-columns: repeat(4, 1fr);
+}
+.book-times {
+  grid-template-columns: repeat(4, 1fr);
+}
+.book .form :is(.book-days, .book-times) label {
+  position: relative;
+  margin: 0 0 -1px -1px;
+  color: #fff;
+  cursor: pointer;
+}
+.book :is(.book-days, .book-times) input {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.book :is(.book-days, .book-times) span {
+  display: grid;
+  justify-items: center;
+  padding: 14px 6px 15px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  text-align: center;
+}
+.book-days b {
+  font: 400 2.4rem/1.1 var(--display);
+  font-variation-settings: 'opsz' 24;
+}
+.book-days small {
+  font-size: 0.9375rem;
+}
+.book :is(.book-days, .book-times) input:checked + span {
+  background: #fff;
+  color: #000;
+}
+.book :is(.book-days, .book-times) input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.book-note {
+  color: rgb(255 255 255 / 0.75);
+}
+.form-send .book-note:not(:empty) {
+  margin-top: 16px;
+}
+.book-done {
+  grid-column: 1 / -1;
+  align-self: center;
+}
+.book-done:focus {
+  outline: none;
+}
+.book-done h2,
+.book-done p {
+  animation: rise 0.9s var(--slow) both;
+}
+.book-done .big {
+  max-width: 40ch;
+  margin-top: 32px;
+}
+.book-done .book-note {
+  margin-top: 40px;
+}
+.book-again {
+  margin-top: 28px;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+@media (max-width: 800px) {
+  .guide,
+  html:has(.guide) {
+    --bar: 60px;
+  }
+  .guide-bar > p,
+  .guide-name .lockup {
+    display: none;
+  }
+  /* The photo fills the phone, with the date in its sky. */
+  .cover {
+    display: block;
+  }
+  .cover-photo {
+    position: absolute;
+    inset: var(--bar) 0 0;
+  }
+  .cover-photo img {
+    object-position: 50% 0;
+  }
+  .cover-words {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding-block: 14px 28px;
+  }
+  .cover h1 {
+    display: block;
+    white-space: nowrap;
+  }
+  .cover h1 span:first-child,
+  .cover h1 span:last-child {
+    font-size: 25.5vw;
+    margin: 0;
+    letter-spacing: -0.04em;
+  }
+  .cover .big {
+    color: #000;
+  }
+  .letter {
+    grid-template-columns: 1fr;
+    padding-top: 64px;
+  }
+  .packs header,
+  .albums header,
+  .packs-more {
+    grid-template-columns: 1fr;
+  }
+  .day {
+    height: calc(var(--n) * 52svh + 60svh);
+  }
+  .day-words {
+    bottom: 186px;
+  }
+  .day-foot {
+    grid-template-columns: 1fr;
+  }
+  .day-pick label {
+    flex: 1;
+    text-align: center;
+  }
+  .day-pick span {
+    padding-inline: 6px;
+  }
+  .packs .packs-row {
+    grid-template-columns: 1fr;
+  }
+  .packs-row label {
+    grid-template: auto auto 1fr auto / minmax(112px, 36%) 1fr;
+    gap: 0 14px;
+  }
+  .packs-row label > * {
+    grid-column: 2;
+  }
+  .packs-row label + label {
+    border: 0;
+    border-top: 1px solid #000;
+  }
+  .packs-hours {
+    grid-area: 1 / 1 / span 4 / auto !important;
+    font-size: 8rem;
+  }
+  .packs-total .button {
+    width: 100%;
+    text-align: center;
+  }
+  .albums-row {
+    grid-template-columns: 1fr;
+  }
+  .albums-row button,
+  .albums-row button:first-child {
+    grid-template-columns: 1fr;
+  }
+  .albums-row button:first-child .albums-photo {
+    aspect-ratio: 4 / 5;
+    height: auto;
+  }
+  .albums-count {
+    grid-area: auto;
+    padding: 8px 0 0 var(--edge);
+    justify-self: start;
+  }
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .book-form {
+    grid-area: auto;
+    margin-top: 16px;
+  }
+  .book-times {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-photo {
+    animation: open 1.4s 0.1s var(--slow) both;
+  }
+  .cover h1 span {
+    animation: rise 1.1s 0.35s var(--slow) both;
+  }
+  .cover h1 span:last-child {
+    animation-delay: 0.45s;
+  }
+  .cover .big {
+    animation: rise 1s 0.7s var(--slow) both;
+  }
+  @keyframes open {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .letter img {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    .duo img {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .duo img + img {
+      animation-range: entry 20% entry 110%;
+    }
+    .albums-photo {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    @keyframes unveil {
+      from {
+        clip-path: inset(100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes widen {
+      from {
+        clip-path: inset(0 8%);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+  }
+}
+
+/* Without motion the day is a plain list of photos, each with its hour. */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.guide) {
+    scroll-behavior: auto;
+  }
+  .guide * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .day {
+    height: auto;
+  }
+  .day-stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding-bottom: 130px;
+  }
+  .day-stage::after,
+  .day-words,
+  .day-foot > p,
+  .day-line em {
+    display: none;
+  }
+  .hour {
+    position: relative;
+    opacity: 1;
+  }
+  .hour img {
+    height: auto;
+    transform: none;
+  }
+  .hour figcaption {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    padding: 14px var(--edge) 36px;
+    font-size: 1.125rem;
+  }
+}

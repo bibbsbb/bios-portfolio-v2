@@ -43,6 +43,8 @@ export default function Privacy() {
           your visit is not counted at all. You can also turn the counting off here:
         </p>
         <Uncount />
+        <h2>Private guides</h2>
+        <p>If I send you a private page with my packages, I get an email when it is opened, with the time. The settings above turn that off too.</p>
         <h2>Client galleries</h2>
         <p>
           Finished photos are delivered through Pixieset, which has{' '}

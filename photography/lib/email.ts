@@ -38,9 +38,16 @@ async function send(mail: { to: string | string[]; subject: string; text: string
   return 'failed';
 }
 
-export async function sendToBrandon(mail: { subject: string; text: string; html: string; replyTo: string }): Promise<SendResult> {
+export async function sendToBrandon(mail: { subject: string; text: string; html: string; replyTo: string; onceKey?: string }): Promise<SendResult> {
   const to = (process.env.CONTACT_TO ?? '').split(',').map((a) => a.trim()).filter(Boolean);
   return to.length ? send({ ...mail, to }) : 'not_configured';
+}
+
+/** A copy for a couple of what they chose in their private guide. The same words go out once a day at most. */
+export async function sendToCouple(mail: { to: string; subject: string; paragraphs: string[]; html: string }): Promise<SendResult> {
+  if (FROM === SHARED) return 'not_configured';
+  const text = `${mail.paragraphs.join('\n\n')}\n\nBrandon Bibbins\n${SITE}`;
+  return send({ to: mail.to, subject: mail.subject, text, html: mail.html, replyTo: EMAIL, onceKey: `guide-${createHash('sha256').update(mail.to + text).digest('hex')}` });
 }
 
 // Different spellings that reach the same inbox: capitals, +tags, and dots in Gmail addresses.
