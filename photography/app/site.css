@@ -2406,9 +2406,12 @@ html[data-intro='on'] .stage {
 }
 .about > img {
   width: 100%;
-  height: 100%;
-  min-height: 100svh;
+  /* Starts below the bar, which would cover the top of his head. */
+  height: calc(100% - 74px);
+  min-height: calc(100svh - 74px);
+  margin-top: 74px;
   object-fit: cover;
+  object-position: 52% 0;
 }
 .about-text {
   align-self: end;
@@ -3322,8 +3325,11 @@ input[type='date']::-webkit-date-and-time-value {
     grid-template-columns: 1fr;
   }
   .about > img {
+    height: auto;
     min-height: 0;
-    max-height: 120vw;
+    margin-top: 66px;
+    aspect-ratio: 1;
+    object-position: 52% 0;
   }
   .about-text {
     padding: 44px var(--edge) 0;

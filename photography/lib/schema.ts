@@ -67,7 +67,7 @@ export const site = {
       name: 'Brandon Bibbins',
       jobTitle: 'Photographer',
       url: `${SITE}/about/`,
-      image: `${SITE}/images/share/brandon-bibbins-photographer-beach-camera.jpg`,
+      image: `${SITE}/images/share/brandon-bibbins-film-photographer.jpg`,
       worksFor: { '@id': BUSINESS },
       knowsAbout: ['Wedding photography', 'Editorial photography', 'Fashion photography', 'Portrait photography', 'Medium format film photography', 'Aerial photography'],
     },

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Brandon Bibbins grew up in the South Bay and photographs weddings, families, fashion, portraits and commercial work in Los Angeles, on film and digital.',
   alternates: { canonical: '/about/' },
-  openGraph: shareCrop('brandon-bibbins-photographer-beach-camera', 'Brandon crouched on the beach, looking through a camera'),
+  openGraph: shareCrop('brandon-bibbins-film-photographer', 'Brandon in a black cap and sweater, laughing and holding a film camera, in black and white'),
 };
 
 const interview = clips.find((c) => c.kind === 'interview')!;
@@ -23,10 +23,10 @@ export default function About() {
     <>
       <article className="about">
         <Image
-          src={photoUrl({ src: 'elementfield/06571422/BB-bio-22-bb00c86f.jpg' })}
-          alt="Brandon crouched on the beach with a camera in his hands"
-          width={2500}
-          height={3125}
+          src={photoUrl({ src: '/images/about/brandon-bibbins-film-photographer.jpg' })}
+          alt="Brandon in a black cap and sweater, laughing and holding a film camera, in black and white"
+          width={2000}
+          height={2000}
           sizes="(max-width: 900px) 100vw, 50vw"
           priority
         />

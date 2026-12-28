@@ -74,7 +74,7 @@ export default function Guide(g: {
       </section>
 
       <section className="letter">
-        <Image src="https://8zs6ejuohswzs6ld.public.blob.vercel-storage.com/elementfield/06571422/BB-bio-22-bb00c86f.jpg" alt="Brandon crouched on the beach with a camera in his hands" width={2500} height={3125} sizes="(max-width: 800px) 100vw, 40vw" quality={82} />
+        <Image src="/images/about/brandon-bibbins-film-photographer.jpg" alt="Brandon in a black cap and sweater, laughing and holding a film camera, in black and white" width={2000} height={2000} sizes="(max-width: 800px) 100vw, 40vw" quality={82} />
         <div>
           <h2>Hi {g.first},</h2>
           {g.letter.map((t) => (

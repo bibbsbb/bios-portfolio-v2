@@ -112,7 +112,7 @@ html:has(.guide) {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-view-box: inset(20% 14% 4% 14%);
+  object-position: 52% 0;
 }
 .letter div {
   max-width: 36rem;
