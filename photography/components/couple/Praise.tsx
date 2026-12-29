@@ -3,19 +3,19 @@
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { GoogleMark, GoogleWord, Stars } from '@/components/couple/Google';
+import Quotes from '@/components/couple/Quotes';
+import type { Quote } from '@/lib/praise';
+import './reviews.css';
 
 /** Fetched when it is opened: it is a lot of words. */
 const Reviews = dynamic(() => import('@/components/couple/Reviews'), { ssr: false });
 
-/** One review in large type, and a way to read the others without leaving the page. */
-export default function Praise({ who, text, weddings = false }: { who: string; text: string; weddings?: boolean }) {
+/** A few lines from reviews, one at a time, and a way to read the full ones without leaving the page. */
+export default function Praise({ quotes, weddings = false, dark = false }: { quotes: Quote[]; weddings?: boolean; dark?: boolean }) {
   const [read, setRead] = useState(false);
   return (
-    <section className="praise" aria-label="Reviews">
-      <blockquote>
-        <p>“{text}”</p>
-        <cite>{who}</cite>
-      </blockquote>
+    <section className={dark ? 'praise dark' : 'praise'} aria-label="Reviews">
+      <Quotes quotes={quotes} hold={read} />
       <div>
         <div className="score">
           <GoogleMark />

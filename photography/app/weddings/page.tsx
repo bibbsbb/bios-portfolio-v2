@@ -6,7 +6,9 @@ import Moving from '@/components/Moving';
 import Questions from '@/components/Questions';
 import Spread from '@/components/Spread';
 import Venues from '@/components/Venues';
-import { Press, Quotes } from '@/components/Words';
+import Praise from '@/components/couple/Praise';
+import { Press } from '@/components/Words';
+import { WEDDINGS } from '@/lib/praise';
 import { coverOf, galleries, photosOf, stories, venueStories } from '@/lib/content';
 import type { Question } from '@/lib/places';
 import { crumbs, service } from '@/lib/schema';
@@ -135,7 +137,7 @@ export default function Weddings() {
         </p>
       </section>
 
-      <Quotes show={2} />
+      <Praise quotes={WEDDINGS} weddings />
 
       <Moving>
         <Spread

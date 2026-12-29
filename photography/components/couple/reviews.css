@@ -1,0 +1,254 @@
+/* Google reviews: a few lines that slide by, the score, and a window with the full ones. On the About page, the wedding pages and every private guide. */
+.praise {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px clamp(24px, 5vw, 80px);
+  align-items: start;
+  padding: 0 var(--edge) var(--air);
+}
+.praise p {
+  max-width: 34ch;
+  font: 400 clamp(1.375rem, 2.2vw, 2rem) / 1.45 var(--text);
+}
+.praise cite {
+  display: block;
+  margin-top: 20px;
+  font-style: normal;
+}
+
+/* The reviews slide by on the left, in the space of the longest one. All of them in full are a press away on the right. */
+.praise-lines {
+  min-width: 0;
+  touch-action: pan-y;
+}
+.praise-slides {
+  display: grid;
+  overflow: clip;
+}
+.praise-slides blockquote {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+}
+.praise-slides blockquote[data-is='first'],
+.praise-slides blockquote[data-is='on'] {
+  visibility: visible;
+}
+.praise-slides blockquote[data-is='on'] {
+  animation: quote-in 0.9s var(--slow) both;
+}
+.praise-slides blockquote[data-is='gone'] {
+  animation: quote-out 0.9s var(--slow) both;
+}
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--way) * 100%));
+  }
+}
+@keyframes quote-out {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(calc(var(--way) * -100%));
+  }
+}
+.praise-turn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 0 -14px;
+}
+.praise-turn button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.praise-turn svg {
+  display: block;
+  width: 22px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.praise-turn span {
+  min-width: 3.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.praise .big {
+  margin: 10px 0 24px;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+}
+.score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.score b {
+  font: 600 clamp(2.5rem, 3.4vw, 3.25rem) / 1 var(--text);
+  letter-spacing: -0.02em;
+}
+.score .stars {
+  font-size: clamp(1.7rem, 2.1vw, 2.2rem);
+}
+.google-mark {
+  flex: none;
+  width: clamp(36px, 3.2vw, 48px);
+}
+.google-word {
+  font-weight: 500;
+}
+.stars {
+  display: inline-flex;
+  gap: 0.08em;
+  color: #fbbc05;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.stars svg {
+  width: 1em;
+  height: 1em;
+}
+
+.sheets + .praise {
+  margin-top: var(--air);
+}
+
+/* A black panel, so the gold stars and Google's colors stand out. */
+.praise.dark {
+  align-items: center;
+  margin-top: var(--air);
+  padding-block: clamp(72px, 9vw, 150px);
+  background: #000;
+  color: #fff;
+}
+.praise.dark .praise-lines p {
+  font-size: clamp(1.5rem, 2.7vw, 2.6rem);
+  line-height: 1.35;
+}
+.praise.dark .button {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+.praise.dark .button:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* The window, also used for a full wedding. */
+html:has(.album[open]) {
+  overflow: hidden;
+}
+.album {
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 12px 12px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.album:focus {
+  outline: none;
+}
+.album-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 -12px;
+  padding: 12px var(--edge);
+  background: #fff;
+}
+.album .album-bar h2 {
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+}
+.album-bar button {
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.reviews > .big {
+  max-width: 44ch;
+  padding: clamp(20px, 3vw, 48px) calc(var(--edge) - 12px) clamp(28px, 4vw, 64px);
+}
+.reviews > .big a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.reviews-all {
+  columns: 3 320px;
+  column-gap: clamp(24px, 4vw, 64px);
+  padding: 0 calc(var(--edge) - 12px) 48px;
+}
+.reviews-all figure {
+  margin: 0;
+  padding: 0 0 clamp(36px, 4vw, 56px);
+  break-inside: avoid;
+}
+.reviews .google-mark {
+  display: inline-block;
+  width: 0.85em;
+  margin-right: 0.18em;
+  vertical-align: -0.08em;
+}
+.reviews-all blockquote {
+  margin: 10px 0 12px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.reviews-all figcaption {
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .praise {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stars.grow svg {
+    color: #dadce0;
+  }
+  .stars.grow[data-on] svg {
+    animation: star 0.6s calc(0.15s + var(--i) * 0.16s) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+  @keyframes star {
+    from {
+      color: #dadce0;
+      transform: scale(0.5) rotate(-35deg);
+    }
+    45% {
+      color: #fbbc05;
+      transform: scale(1.4) rotate(8deg);
+    }
+    to {
+      color: #fbbc05;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .praise * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

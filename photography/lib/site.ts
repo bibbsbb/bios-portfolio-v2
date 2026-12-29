@@ -65,18 +65,3 @@ export const PROFILES = [
   'https://www.theknot.com/marketplace/brandon-bibbins-photography-el-segundo-ca-1045679',
   PINTEREST,
 ];
-
-export const quotes = [
-  {
-    who: 'Katie & Christian',
-    text: 'Working with Brandon for our wedding was one of the best decisions we made in the entire planning process. He was fantastic to work with and fit the colorful and natural style we were dreaming of. He was able to guide our wedding guests, bridal party, family and other vendors through the day to make sure we were capturing everything we wanted in a fun and kind way. He truly has a vision for space, lighting and movement.',
-  },
-  {
-    who: 'Brianna',
-    text: 'I’ve worked with Brandon on multiple occasions including my wedding engagement shoot, my wedding and several lifestyle shoots. He’s incredibly professional, talented and delivers exceptional work. I ONLY recommend Brandon for photography whenever asked- there is no one better.',
-  },
-  {
-    who: 'Lucas & Sam',
-    text: 'Brandon, in my opinion, is the best photographer in Southern California. He has done work multiple times for both personal (family) and my business. The work he does is of both high quality and the value he provides goes above and beyond my expectations every single time.',
-  },
-];

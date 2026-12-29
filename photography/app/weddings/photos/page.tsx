@@ -3,7 +3,8 @@ import Link from 'next/link';
 import Data from '@/components/Data';
 import PageHead from '@/components/PageHead';
 import Sheets from '@/components/Sheets';
-import { Quotes } from '@/components/Words';
+import Praise from '@/components/couple/Praise';
+import { WEDDINGS } from '@/lib/praise';
 import { coverOf, galleries, stories } from '@/lib/content';
 import { crumbs, gallery } from '@/lib/schema';
 import { share } from '@/lib/share';
@@ -25,7 +26,7 @@ export default function WeddingPhotos() {
         </p>
       </PageHead>
       <Sheets sets={galleries.weddings} subject="Wedding" moving />
-      <Quotes />
+      <Praise quotes={WEDDINGS} weddings />
       <Data of={gallery('Wedding photos', '/weddings/photos/', galleries.weddings)} />
       <Data of={crumbs(['Weddings', '/weddings/'], ['Photos', '/weddings/photos/'])} />
     </>

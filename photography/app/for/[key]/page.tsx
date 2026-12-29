@@ -10,8 +10,8 @@ import vinexpo from '@/content/vinexpo.json';
 import weddings from '@/content/guide-weddings.json';
 import { photosOf, stories } from '@/lib/content';
 import { coupleOf, talkDays } from '@/lib/couples';
+import { PARTIES, WEDDINGS } from '@/lib/praise';
 import { longDate } from '@/lib/dates';
-import { quotes } from '@/lib/site';
 import { lightOn } from '@/lib/sun';
 import './guide.css';
 
@@ -73,8 +73,7 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
     times: book.talk.times,
   };
   if (couple.party) {
-    const praise = quotes[2];
-    return <Party {...shared} {...couple.party} galleries={parties} star={vinexpo.bottle} seen={<SeenIn title="Seen in" />} praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /).slice(0, 2).join(' ') }} />;
+    return <Party {...shared} {...couple.party} galleries={parties} star={vinexpo.bottle} seen={<SeenIn title="Seen in" />} praise={PARTIES} />;
   }
   const albums: Album[] = couple.albums.map((slug) => {
     const { name, place, cover, keep } = COVERS[slug];
@@ -82,7 +81,6 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
     const photos = own.map((p) => ({ ...p, alt: p.alt ?? '' }));
     return { name, place, keep, cover: typeof cover === 'number' ? photos[cover] : photos.find((p) => p.src.includes(cover))!, photos };
   });
-  const praise = quotes[0];
 
   return (
     <Guide
@@ -95,7 +93,7 @@ export default async function CoupleGuide({ params }: PageProps<'/for/[key]'>) {
       moments={moments(lightOn(couple.date)?.sunset)}
       albums={albums}
       seen={<SeenIn title="Seen in" />}
-      praise={{ who: praise.who, text: praise.text.split(/(?<=\.) /)[0] }}
+      praise={WEDDINGS}
     />
   );
 }

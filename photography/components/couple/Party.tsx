@@ -8,6 +8,7 @@ import { Whole } from '@/components/couple/Albums';
 import Book from '@/components/couple/Book';
 import Opened from '@/components/couple/Opened';
 import Praise from '@/components/couple/Praise';
+import type { Quote } from '@/lib/praise';
 import type { Extra, Pack } from '@/lib/couples';
 import { money, total } from '@/lib/guide-sums';
 import { photoUrl } from '@/lib/site';
@@ -42,7 +43,7 @@ export default function Party(g: {
   times: string[];
   galleries: Galleries;
   star: Shot;
-  praise: { who: string; text: string };
+  praise: Quote[];
   /** The logos of the publications, made on the server. */
   seen: React.ReactNode;
 }) {
@@ -157,7 +158,7 @@ export default function Party(g: {
         </div>
       </section>
 
-      <Praise {...g.praise} />
+      <Praise quotes={g.praise} />
 
       {g.seen}
 

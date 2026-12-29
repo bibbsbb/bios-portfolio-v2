@@ -950,14 +950,8 @@ html[data-intro='on'] .stage {
 .page-moves > * + * {
   margin-top: var(--air);
 }
-.page-moves > :is(.sitters, .facts, .press, .quotes, .venues) {
+.page-moves > :is(.sitters, .facts, .press, .praise, .venues) {
   padding-block: 0;
-}
-@media (min-width: 801px) {
-  .page-moves .quotes {
-    grid-template-columns: repeat(2, 1fr);
-    font-size: 1.1875rem;
-  }
 }
 .facts-go {
   display: flex;
@@ -1782,18 +1776,6 @@ html[data-intro='on'] .stage {
     grid-template-columns: minmax(0, 1fr);
     padding: 0;
   }
-}
-
-.quotes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(32px, 6vw, 110px);
-  padding: var(--air) var(--edge) 0;
-}
-.quotes figcaption {
-  margin-top: 1em;
-  font: 400 1.5rem/1.2 var(--display);
-  letter-spacing: -0.01em;
 }
 /* Page titles */
 .head {
@@ -3330,8 +3312,7 @@ input[type='date']::-webkit-date-and-time-value {
 @media (max-width: 900px) {
   .head,
   .contact,
-  .about,
-  .quotes {
+  .about {
     grid-template-columns: 1fr;
   }
   .about > img {

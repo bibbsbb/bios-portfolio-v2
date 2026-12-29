@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Data from '@/components/Data';
-import { Press, Quotes } from '@/components/Words';
+import Praise from '@/components/couple/Praise';
+import { Press } from '@/components/Words';
+import { EVERYONE } from '@/lib/praise';
 import { clips } from '@/lib/press';
 import { crumbs, PERSON, published } from '@/lib/schema';
 import { shareCrop } from '@/lib/share';
@@ -67,7 +69,7 @@ export default function About() {
           </p>
         </div>
       </article>
-      <Quotes />
+      <Praise quotes={EVERYONE} dark />
       <Press />
       <Data
         of={{

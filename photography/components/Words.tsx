@@ -1,22 +1,6 @@
 import Link from 'next/link';
 import Kern from '@/components/Kern';
 import { featured, logos } from '@/lib/press';
-import { quotes } from '@/lib/site';
-
-export function Quotes({ show = quotes.length }: { show?: number }) {
-  return (
-    <section className="quotes" aria-label="What clients say">
-      {quotes.slice(0, show).map((q) => (
-        <figure key={q.who}>
-          <blockquote>
-            <p>“{q.text}”</p>
-          </blockquote>
-          <figcaption>{q.who}</figcaption>
-        </figure>
-      ))}
-    </section>
-  );
-}
 
 export function Press() {
   return (

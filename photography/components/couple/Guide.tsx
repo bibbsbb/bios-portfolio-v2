@@ -8,6 +8,7 @@ import Book from '@/components/couple/Book';
 import Day, { clock, type Moment } from '@/components/couple/Day';
 import Opened from '@/components/couple/Opened';
 import Praise from '@/components/couple/Praise';
+import type { Quote } from '@/lib/praise';
 import type { Extra, Pack } from '@/lib/couples';
 import { WORDS, better, hoursOf, later, money, total } from '@/lib/guide-sums';
 
@@ -32,7 +33,7 @@ export default function Guide(g: {
   times: string[];
   moments: Moment[];
   albums: Album[];
-  praise: { who: string; text: string };
+  praise: Quote[];
   /** The logos of the publications, made on the server. */
   seen: React.ReactNode;
 }) {
@@ -177,7 +178,7 @@ export default function Guide(g: {
 
       <Albums albums={g.albums} />
 
-      <Praise {...g.praise} weddings />
+      <Praise quotes={g.praise} weddings />
 
       {g.seen}
 
