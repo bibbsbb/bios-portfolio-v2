@@ -550,13 +550,12 @@ html:has(.guide) {
   padding: 0 var(--edge) var(--air);
 }
 .praise p {
-  max-width: 22ch;
-  font: 400 clamp(2rem, 5vw, 5rem) / 1.08 var(--display);
-  letter-spacing: -0.02em;
+  max-width: 34ch;
+  font: 400 clamp(1.375rem, 2.2vw, 2rem) / 1.45 var(--text);
 }
 .praise cite {
   display: block;
-  margin-top: 28px;
+  margin-top: 20px;
   font-style: normal;
 }
 
@@ -566,8 +565,8 @@ html:has(.guide) {
 }
 .praise .big {
   margin: 10px 0 24px;
-  font: 400 clamp(1.125rem, 1.6vw, 1.5rem) / 1.4 var(--text);
-  letter-spacing: 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
 }
 .score {
   display: flex;
@@ -632,10 +631,11 @@ html:has(.guide) {
 }
 .reviews-all blockquote {
   margin: 10px 0 12px;
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 .reviews-all figcaption {
-  font: 400 1.5rem / 1.1 var(--display);
+  font-weight: 500;
 }
 
 /* A birthday or another party. The date on one line, and the whole table under it. */
